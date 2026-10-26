@@ -8,7 +8,8 @@ Kelime soruda geçmez: model cümleyi boşluklu görür, kelimeyi önbellekten b
 
 Sütunlar:
     cevap         modelin ürettiği ilk satır
-    secilen       dogru (bu sürümün kelimesi), karsi (çiftin öbür sürümünün kelimesi) ya da diger
+    secilen       dogru (bu sürümün kelimesi), karsi (çiftin öbür sürümünün kelimesi),
+                  kismi (kelimenin baştan bir parçası, örn. Rize'de yerine Rize) ya da diger
     kritik_dogru  (yalnızca --gorev ayir; kelime yanlışsa 0)
                   olumsuzluk: "ma/me" ayrı bir parça olarak var mı, sürüme uygun mu
                   hal_eki:    son parça bu sürümün eki mi (depo-ya / depo-dan)
@@ -158,7 +159,9 @@ def main():
             if args.gorev == "bul":
                 parca = [normal(cevap.split()[0])] if cevap.split() else []
             kelime = "".join(parca)
-            secilen = "dogru" if kelime == kelimeler[satir["surum"]] else "karsi" if kelime == kelimeler[karsi] else "diger"
+            hedef = kelimeler[satir["surum"]]
+            secilen = ("dogru" if kelime == hedef else "karsi" if kelime == kelimeler[karsi]
+                       else "kismi" if len(kelime) >= 3 and hedef.startswith(kelime) else "diger")
             yazici.writerow({
                 "cift_id": satir["cift_id"], "kategori": satir["kategori"], "surum": satir["surum"],
                 "etiket": satir["etiket"], "yontem": yontem, "butce": butce or "", "kalan_token": kalan,
@@ -178,7 +181,7 @@ def main():
     for yontem, butce in kosullar:
         alt = [x for x in r if x["yontem"] == yontem and x["butce"] == str(butce or "")]
         print(f"{yontem} {butce or ''}: doğru kelime {sum(x['secilen'] == 'dogru' for x in alt)}/{len(alt)}, "
-              f"karşı sürüm {sum(x['secilen'] == 'karsi' for x in alt)}"
+              f"eki eksik {sum(x['secilen'] == 'kismi' for x in alt)}, karşı sürüm {sum(x['secilen'] == 'karsi' for x in alt)}"
               + (f", doğru ayırma {sum(x['kritik_dogru'] == '1' for x in alt)}/{len(alt)}" if args.gorev == "ayir" else ""))
 
 
