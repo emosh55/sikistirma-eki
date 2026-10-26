@@ -22,7 +22,7 @@ YONTEMLER = {"random": RandomPress, "snapkv": SnapKVPress, "streaming": Streamin
 KONUM_ARALIGI = {"bas": (0.10, 0.20), "orta": (0.45, 0.55), "son": (0.80, 0.90)}
 ALANLAR = [
     "cift_id", "sablon_id", "kategori", "surum", "etiket", "dil", "konum", "yontem", "butce",
-    "baglam_token", "kalan_token", "igne_tok_bas", "igne_tok_son", "igne_tutulan", "igne_pencerede",
+    "baglam_token", "kalan_token", "igne_tok_bas", "igne_tok_son", "igne_tutulan", "kritik_tutulan", "igne_pencerede",
     "p_dogru", "p_secenek0", "kutle", "dogru_mu", "sure_sn",
 ]
 
@@ -55,14 +55,14 @@ def sohbet_parcalari(tok, metin):
     return baglam_str, soru_eki
 
 
-def igne_tokenleri(tok, baglam_str, metin, kar_bas, kar_son):
-    on = len(baglam_str) - len(metin)
-    enc = tok(baglam_str, add_special_tokens=False, return_offsets_mapping=True)
-    tokenler = [i for i, (b, s) in enumerate(enc["offset_mapping"]) if s > on + kar_bas and b < on + kar_son]
-    return enc["input_ids"], tokenler[0], tokenler[-1] + 1
+def token_araligi(ofsetler, on, kar_bas, kar_son):
+    tokenler = [i for i, (b, s) in enumerate(ofsetler) if s > on + kar_bas and b < on + kar_son]
+    return tokenler[0], tokenler[-1] + 1
 
 
-def press_kur(yontem, butce, k_len, igne_bas, igne_son, kayit, elle):
+def press_kur(yontem, butce, k_len, araliklar, kayit, elle):
+    """araliklar: {"igne": (bas, son), "kritik": (bas, son) ya da None}; kayit her katman için tutulan oranı toplar."""
+    igne_bas, igne_son = araliklar["igne"]
     oran = 1 - (butce + 0.5) / k_len
     press = YONTEMLER[yontem](compression_ratio=oran, **({"seed": butce} if yontem == "random" else {}))
     asil = press.score
@@ -70,9 +70,10 @@ def press_kur(yontem, butce, k_len, igne_bas, igne_son, kayit, elle):
     def score(module, hidden_states, keys, values, attentions, kwargs):
         s = asil(module, hidden_states, keys, values, attentions, kwargs)
         idx = s.topk(compute_n_kept(keys.shape[2], press.compression_ratio), dim=-1).indices
-        if igne_bas is not None:
-            tutulan = ((idx >= igne_bas) & (idx < igne_son)).sum(-1).float()
-            kayit.append((tutulan / (igne_son - igne_bas)).mean().item())
+        for ad, aralik in araliklar.items():
+            if aralik is not None:
+                tutulan = ((idx >= aralik[0]) & (idx < aralik[1])).sum(-1).float()
+                kayit.setdefault(ad, []).append((tutulan / (aralik[1] - aralik[0])).mean().item())
         if elle and module.layer_idx == 0:
             secilen = idx[0, 0].sort().values.tolist()
             yakin = [i for i in secilen if igne_bas is not None and igne_bas - 3 <= i < igne_son + 3]
@@ -82,6 +83,11 @@ def press_kur(yontem, butce, k_len, igne_bas, igne_son, kayit, elle):
 
     press.score = score
     return press
+
+
+def oran(kayit, ad):
+    """Katmanlar üzerinden ortalama tutulma oranı; sıkıştırma yoksa 1."""
+    return round(sum(kayit[ad]) / len(kayit[ad]), 4) if kayit.get(ad) else 1.0
 
 
 def soru_metni(soru, a, b):
@@ -168,8 +174,15 @@ def main():
 
         metin, kar_bas = igne_yerlestir(samanlik, satir["igne"], konum)
         baglam_str, soru_eki = sohbet_parcalari(tok, metin)
-        ids, igne_bas, igne_son = igne_tokenleri(tok, baglam_str, metin, kar_bas, kar_bas + len(satir["igne"]))
-        ids = torch.tensor([ids], device=model.device)
+        on = len(baglam_str) - len(metin)
+        enc = tok(baglam_str, add_special_tokens=False, return_offsets_mapping=True)
+        igne_bas, igne_son = token_araligi(enc["offset_mapping"], on, kar_bas, kar_bas + len(satir["igne"]))
+        kritik = None
+        if satir.get("kritik_aralik"):
+            k0, k1 = satir["kritik_aralik"]
+            kritik = token_araligi(enc["offset_mapping"], on, kar_bas + k0, kar_bas + k1)
+        araliklar = {"igne": (igne_bas, igne_son), "kritik": kritik}
+        ids = torch.tensor([enc["input_ids"]], device=model.device)
         k_len = ids.shape[1]
         sorular = [
             torch.tensor([tok.encode(soru_metni(satir["soru"], a, b) + soru_eki, add_special_tokens=False)],
@@ -182,10 +195,10 @@ def main():
             anahtar = (str(ortak["cift_id"]), str(ortak["surum"]), konum, yontem, str(butce or ""))
             if anahtar in yapilan:
                 continue
-            kayit = []
+            kayit = {}
             press = None
             if butce is not None:
-                press = press_kur(yontem, butce, k_len, igne_bas, igne_son, kayit, elle_kalan > 0)
+                press = press_kur(yontem, butce, k_len, araliklar, kayit, elle_kalan > 0)
                 elle_kalan -= 1
             t = time.time()
             sonuclar, kalan = calistir(model, tok, ids, sorular, press, id_a, id_b)
@@ -196,13 +209,14 @@ def main():
             yazici.writerow({
                 **ortak, "yontem": yontem, "butce": butce or "", "baglam_token": k_len, "kalan_token": kalan,
                 "igne_tok_bas": igne_bas, "igne_tok_son": igne_son,
-                "igne_tutulan": round(sum(kayit) / len(kayit), 4) if kayit else 1.0,
+                "igne_tutulan": oran(kayit, "igne"), "kritik_tutulan": oran(kayit, "kritik") if kritik else "",
                 "igne_pencerede": pencerede, "p_dogru": round(p_dogru, 4), "p_secenek0": round(p0, 4),
                 "kutle": round(kutle, 4), "dogru_mu": int(p_dogru > 0.5), "sure_sn": round(time.time() - t, 2),
             })
             dosya.flush()
             print(f"{ortak['cift_id']} {ortak['surum']} {konum} {yontem} {butce or ''}: "
-                  f"p_dogru={p_dogru:.3f} kütle={kutle:.2f} iğne_tutulan={sum(kayit) / len(kayit) if kayit else 1:.2f}")
+                  f"p_dogru={p_dogru:.3f} kütle={kutle:.2f} iğne_tutulan={oran(kayit, 'igne'):.2f}"
+                  + (f" kritik_tutulan={oran(kayit, 'kritik'):.2f}" if kritik else ""))
 
         # İğnesiz kontrol: çift başına bir kez, tam önbellek, aynı soru
         anahtar = (str(ortak["cift_id"]), "", konum, "ignesiz", "")
@@ -215,7 +229,7 @@ def main():
             p_dogru, p0, kutle = puanla(sonuclar, satir["secenekler"], satir["dogru"])
             yazici.writerow({
                 **ortak, "surum": "", "etiket": "", "yontem": "ignesiz", "butce": "", "baglam_token": ids0.shape[1],
-                "kalan_token": kalan, "igne_tok_bas": "", "igne_tok_son": "", "igne_tutulan": "",
+                "kalan_token": kalan, "igne_tok_bas": "", "igne_tok_son": "", "igne_tutulan": "", "kritik_tutulan": "",
                 "igne_pencerede": "", "p_dogru": "", "p_secenek0": round(p0, 4), "kutle": round(kutle, 4),
                 "dogru_mu": "", "sure_sn": round(time.time() - t, 2),
             })
