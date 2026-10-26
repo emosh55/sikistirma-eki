@@ -1,0 +1,61 @@
+cift_id,surum,kategori,kelime,tokenler,etiketler,ek_ayri,fark_v1,fark_v2,govde_ayni,parca_farki
+olm-001,v1,olumsuzluk,satıldı, sat|ıldı,kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+olm-001,v2,olumsuzluk,satılmadı, sat|ılm|ad|ı,kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+olm-002,v1,olumsuzluk,kuruldu, kur|ul|du,kok|kok|kok (ek yok),,du,mad|ı,1,1
+olm-002,v2,olumsuzluk,kurulmadı, kur|ul|mad|ı,kok|kok|karisik|kok,0,du,mad|ı,1,1
+olm-003,v1,olumsuzluk,paylaşıldı, pay|la|şı|ld|ı,kok|kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+olm-003,v2,olumsuzluk,paylaşılmadı, pay|la|şı|lm|ad|ı,kok|kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+olm-004,v1,olumsuzluk,dağıtıldı, dağı|tı|ld|ı,kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+olm-004,v2,olumsuzluk,dağıtılmadı, dağı|tı|lm|ad|ı,kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+olm-005,v1,olumsuzluk,onarıldı, on|arı|ld|ı,kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+olm-005,v2,olumsuzluk,onarılmadı, on|arı|lm|ad|ı,kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+olm-006,v1,olumsuzluk,duyuruldu, duy|ur|ul|du,kok|kok|kok|kok (ek yok),,du,mad|ı,1,1
+olm-006,v2,olumsuzluk,duyurulmadı, duy|ur|ul|mad|ı,kok|kok|kok|karisik|kok,0,du,mad|ı,1,1
+olm-007,v1,olumsuzluk,yatırıldı, yat|ır|ıldı,kok|kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+olm-007,v2,olumsuzluk,yatırılmadı, yat|ır|ılm|ad|ı,kok|kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+olm-008,v1,olumsuzluk,açıldı, aç|ıldı,kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+olm-008,v2,olumsuzluk,açılmadı, aç|ılm|ad|ı,kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+olm-009,v1,olumsuzluk,dolduruldu, d|old|ur|ul|du,kok|kok|kok|kok|kok (ek yok),,du,mad|ı,1,1
+olm-009,v2,olumsuzluk,doldurulmadı, d|old|ur|ul|mad|ı,kok|kok|kok|kok|karisik|kok,0,du,mad|ı,1,1
+olm-010,v1,olumsuzluk,durdu, dur|du,kok|kok (ek yok),,du,mad|ı,1,1
+olm-010,v2,olumsuzluk,durmadı, dur|mad|ı,kok|karisik|kok,0,du,mad|ı,1,1
+hal-001,v1,hal_eki,depoya, dep|oya,kok|karisik,0,oya,od|an,1,1
+hal-001,v2,hal_eki,depodan, dep|od|an,kok|karisik|ek,0,oya,od|an,1,1
+hal-002,v1,hal_eki,fabrikaya, fab|rik|aya,kok|kok|karisik,0,aya,adan,1,0
+hal-002,v2,hal_eki,fabrikadan, fab|rik|adan,kok|kok|karisik,0,aya,adan,1,0
+hal-003,v1,hal_eki,hastaneye, hast|an|eye,kok|kok|karisik,0,eye,eden,1,0
+hal-003,v2,hal_eki,hastaneden, hast|an|eden,kok|kok|karisik,0,eye,eden,1,0
+hal-004,v1,hal_eki,şantiyeye, ş|anti|y|eye,kok|kok|kok|karisik,0,eye,eden,1,0
+hal-004,v2,hal_eki,şantiyeden, ş|anti|y|eden,kok|kok|kok|karisik,0,eye,eden,1,0
+hal-005,v1,hal_eki,köprüye, kö|prü|ye,kok|kok|ek,1,ye,den,1,0
+hal-005,v2,hal_eki,köprüden, kö|prü|den,kok|kok|ek,1,ye,den,1,0
+hal-006,v1,hal_eki,kasaya, kas|aya,kok|karisik,0,aya,adan,1,0
+hal-006,v2,hal_eki,kasadan, kas|adan,kok|karisik,0,aya,adan,1,0
+hal-007,v1,hal_eki,limana, lim|ana,kok|karisik,0,ana,andan,1,0
+hal-007,v2,hal_eki,limandan, lim|andan,kok|karisik,0,ana,andan,1,0
+hal-008,v1,hal_eki,otoparka, o|top|ark|a,kok|kok|kok|ek,1,a,tan,1,0
+hal-008,v2,hal_eki,otoparktan, o|top|ark|tan,kok|kok|kok|ek,1,a,tan,1,0
+hal-009,v1,hal_eki,müzeye, mü|z|eye,kok|kok|karisik,0,eye,eden,1,0
+hal-009,v2,hal_eki,müzeden, mü|z|eden,kok|kok|karisik,0,eye,eden,1,0
+hal-010,v1,hal_eki,tanka, tank|a,kok|ek,1,a,tan,1,0
+hal-010,v2,hal_eki,tanktan, tank|tan,kok|ek,1,a,tan,1,0
+kok-001,v1,kok,Bursa'da, B|urs|a|'d|a,kok|kok|kok|ek|ek,1, B|urs|a, Mu|ğ|la,1,0
+kok-001,v2,kok,Muğla'da, Mu|ğ|la|'d|a,kok|kok|kok|ek|ek,1, B|urs|a, Mu|ğ|la,1,0
+kok-002,v1,kok,Edirne'de, Ed|ir|ne|'d|e,kok|kok|kok|ek|ek,1, Ed|ir|ne, E|ski|şehir,1,0
+kok-002,v2,kok,Eskişehir'de, E|ski|şehir|'d|e,kok|kok|kok|ek|ek,1, Ed|ir|ne, E|ski|şehir,1,0
+kok-003,v1,kok,Antalya'da, Ant|aly|a|'d|a,kok|kok|kok|ek|ek,1, Ant|aly|a, S|ams|un,1,0
+kok-003,v2,kok,Samsun'da, S|ams|un|'d|a,kok|kok|kok|ek|ek,1, Ant|aly|a, S|ams|un,1,0
+kok-004,v1,kok,Bolu'da, Bol|u|'d|a,kok|kok|ek|ek,1, Bol|u, Or|du,1,0
+kok-004,v2,kok,Ordu'da, Or|du|'d|a,kok|kok|ek|ek,1, Bol|u, Or|du,1,0
+kok-005,v1,kok,Kayseri'de, Kay|ser|i|'d|e,kok|kok|kok|ek|ek,1, Kay|ser|i, Den|iz|li,1,0
+kok-005,v2,kok,Denizli'de, Den|iz|li|'d|e,kok|kok|kok|ek|ek,1, Kay|ser|i, Den|iz|li,1,0
+kok-006,v1,kok,Trabzon'da, Tr|ab|zon|'d|a,kok|kok|kok|ek|ek,1, Tr|ab|zon, Mal|at|ya,1,0
+kok-006,v2,kok,Malatya'da, Mal|at|ya|'d|a,kok|kok|kok|ek|ek,1, Tr|ab|zon, Mal|at|ya,1,0
+kok-007,v1,kok,Kütahya'da, K|üt|ah|ya|'d|a,kok|kok|kok|kok|ek|ek,1, K|üt|ah|ya, Er|z|ur|um,1,0
+kok-007,v2,kok,Erzurum'da, Er|z|ur|um|'d|a,kok|kok|kok|kok|ek|ek,1, K|üt|ah|ya, Er|z|ur|um,1,0
+kok-008,v1,kok,Çorum'da, Ç|orum|'d|a,kok|kok|ek|ek,1, Ç|orum, Sak|arya,1,0
+kok-008,v2,kok,Sakarya'da, Sak|arya|'d|a,kok|kok|ek|ek,1, Ç|orum, Sak|arya,1,0
+kok-009,v1,kok,Mersin'de, M|ers|in|'d|e,kok|kok|kok|ek|ek,1, M|ers|in, D|üz|ce,1,0
+kok-009,v2,kok,Düzce'de, D|üz|ce|'d|e,kok|kok|kok|ek|ek,1, M|ers|in, D|üz|ce,1,0
+kok-010,v1,kok,Hatay'da, Hat|ay|'d|a,kok|kok|ek|ek,1, Hat|ay, Man|isa,1,0
+kok-010,v2,kok,Manisa'da, Man|isa|'d|a,kok|kok|ek|ek,1, Hat|ay, Man|isa,1,0

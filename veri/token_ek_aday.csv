@@ -1,0 +1,137 @@
+cift_id,surum,kategori,kelime,tokenler,etiketler,ek_ayri,fark_v1,fark_v2,govde_ayni,parca_farki
+aday-olm-01,v1,olumsuzluk,kesildi, kes|ild|i,kok|kok|kok (ek yok),,ild|i,il|medi,0,0
+aday-olm-01,v2,olumsuzluk,kesilmedi, kes|il|medi,kok|kok|karisik,0,ild|i,il|medi,0,0
+aday-olm-02,v1,olumsuzluk,verildi, ver|ild|i,kok|kok|kok (ek yok),,ild|i,il|medi,0,0
+aday-olm-02,v2,olumsuzluk,verilmedi, ver|il|medi,kok|kok|karisik,0,ild|i,il|medi,0,0
+aday-olm-03,v1,olumsuzluk,satıldı, sat|ıldı,kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+aday-olm-03,v2,olumsuzluk,satılmadı, sat|ılm|ad|ı,kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+aday-olm-04,v1,olumsuzluk,kapatıldı, k|apat|ıldı,kok|kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+aday-olm-04,v2,olumsuzluk,kapatılmadı, k|apat|ılm|ad|ı,kok|kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+aday-olm-05,v1,olumsuzluk,boyandı, boy|and|ı,kok|kok|kok (ek yok),,and,an|mad,0,1
+aday-olm-05,v2,olumsuzluk,boyanmadı, boy|an|mad|ı,kok|kok|karisik|kok,0,and,an|mad,0,1
+aday-olm-06,v1,olumsuzluk,temizlendi, tem|iz|l|endi,kok|kok|kok|kok (ek yok),,l|endi,len|medi,0,0
+aday-olm-06,v2,olumsuzluk,temizlenmedi, tem|iz|len|medi,kok|kok|kok|karisik,0,l|endi,len|medi,0,0
+aday-olm-07,v1,olumsuzluk,yıkandı, yık|and|ı,kok|kok|kok (ek yok),, yık|and, yı|kan|mad,0,1
+aday-olm-07,v2,olumsuzluk,yıkanmadı, yı|kan|mad|ı,kok|kok|karisik|kok,0, yık|and, yı|kan|mad,0,1
+aday-olm-08,v1,olumsuzluk,bitirildi, bit|ir|ild|i,kok|kok|kok|kok (ek yok),,ild|i,il|medi,0,0
+aday-olm-08,v2,olumsuzluk,bitirilmedi, bit|ir|il|medi,kok|kok|kok|karisik,0,ild|i,il|medi,0,0
+aday-olm-09,v1,olumsuzluk,sulandı, sul|and|ı,kok|kok|kok (ek yok),,and,an|mad,0,1
+aday-olm-09,v2,olumsuzluk,sulanmadı, sul|an|mad|ı,kok|kok|karisik|kok,0,and,an|mad,0,1
+aday-olm-10,v1,olumsuzluk,toplandı, to|pl|and|ı,kok|kok|kok|kok (ek yok),,pl|and,plan|mad,0,0
+aday-olm-10,v2,olumsuzluk,toplanmadı, to|plan|mad|ı,kok|kok|karisik|kok,0,pl|and,plan|mad,0,0
+aday-olm-11,v1,olumsuzluk,basıldı, bas|ıldı,kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+aday-olm-11,v2,olumsuzluk,basılmadı, bas|ılm|ad|ı,kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+aday-olm-12,v1,olumsuzluk,okundu, ok|und|u,kok|kok|kok (ek yok),,und|u,un|mad|ı,0,1
+aday-olm-12,v2,olumsuzluk,okunmadı, ok|un|mad|ı,kok|kok|karisik|kok,0,und|u,un|mad|ı,0,1
+aday-olm-13,v1,olumsuzluk,yazıldı, yaz|ıldı,kok|kok (ek yok),, yaz|ıldı, yazı|lm|ad|ı,0,2
+aday-olm-13,v2,olumsuzluk,yazılmadı, yazı|lm|ad|ı,kok|karisik|karisik|kok,0, yaz|ıldı, yazı|lm|ad|ı,0,2
+aday-olm-14,v1,olumsuzluk,seçildi, seç|ild|i,kok|kok|kok (ek yok),, seç|ild|i, seçil|medi,0,-1
+aday-olm-14,v2,olumsuzluk,seçilmedi, seçil|medi,kok|karisik,0, seç|ild|i, seçil|medi,0,-1
+aday-olm-15,v1,olumsuzluk,çekildi, çek|ild|i,kok|kok|kok (ek yok),, çek|ild|i, çekil|medi,0,-1
+aday-olm-15,v2,olumsuzluk,çekilmedi, çekil|medi,kok|karisik,0, çek|ild|i, çekil|medi,0,-1
+aday-olm-16,v1,olumsuzluk,düzeltildi, düz|elt|ild|i,kok|kok|kok|kok (ek yok),, düz|elt|ild|i, dü|zel|til|medi,0,0
+aday-olm-16,v2,olumsuzluk,düzeltilmedi, dü|zel|til|medi,kok|kok|kok|karisik,0, düz|elt|ild|i, dü|zel|til|medi,0,0
+aday-olm-17,v1,olumsuzluk,kuruldu, kur|ul|du,kok|kok|kok (ek yok),,du,mad|ı,1,1
+aday-olm-17,v2,olumsuzluk,kurulmadı, kur|ul|mad|ı,kok|kok|karisik|kok,0,du,mad|ı,1,1
+aday-olm-18,v1,olumsuzluk,söküldü, sö|kü|ld|ü,kok|kok|kok|kok (ek yok),,kü|ld|ü,k|ül|medi,0,0
+aday-olm-18,v2,olumsuzluk,sökülmedi, sö|k|ül|medi,kok|kok|kok|karisik,0,kü|ld|ü,k|ül|medi,0,0
+aday-olm-19,v1,olumsuzluk,taşındı, ta|ş|ınd|ı,kok|kok|kok|kok (ek yok),,ınd,ın|mad,0,1
+aday-olm-19,v2,olumsuzluk,taşınmadı, ta|ş|ın|mad|ı,kok|kok|kok|karisik|kok,0,ınd,ın|mad,0,1
+aday-olm-20,v1,olumsuzluk,paylaşıldı, pay|la|şı|ld|ı,kok|kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+aday-olm-20,v2,olumsuzluk,paylaşılmadı, pay|la|şı|lm|ad|ı,kok|kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+aday-olm-21,v1,olumsuzluk,ölçüldü, ölçü|ld|ü,kok|kok|kok (ek yok),, ölçü|ld|ü, ölç|ül|medi,0,0
+aday-olm-21,v2,olumsuzluk,ölçülmedi, ölç|ül|medi,kok|kok|karisik,0, ölçü|ld|ü, ölç|ül|medi,0,0
+aday-olm-22,v1,olumsuzluk,tartıldı, tart|ıldı,kok|kok (ek yok),,ıldı,ılm|ad|ı,1,2
+aday-olm-22,v2,olumsuzluk,tartılmadı, tart|ılm|ad|ı,kok|karisik|karisik|kok,0,ıldı,ılm|ad|ı,1,2
+aday-olm-23,v1,olumsuzluk,sayıldı, say|ıldı,kok|kok (ek yok),, say|ıldı, sayı|lm|ad|ı,0,2
+aday-olm-23,v2,olumsuzluk,sayılmadı, sayı|lm|ad|ı,kok|karisik|karisik|kok,0, say|ıldı, sayı|lm|ad|ı,0,2
+aday-olm-24,v1,olumsuzluk,dağıtıldı, dağı|tı|ld|ı,kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+aday-olm-24,v2,olumsuzluk,dağıtılmadı, dağı|tı|lm|ad|ı,kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+aday-olm-25,v1,olumsuzluk,yüklendi, yü|kl|endi,kok|kok|kok (ek yok),, yü|kl|endi, yük|len|medi,0,0
+aday-olm-25,v2,olumsuzluk,yüklenmedi, yük|len|medi,kok|kok|karisik,0, yü|kl|endi, yük|len|medi,0,0
+aday-olm-26,v1,olumsuzluk,indirildi, ind|ir|ild|i,kok|kok|kok|kok (ek yok),,ild|i,il|medi,0,0
+aday-olm-26,v2,olumsuzluk,indirilmedi, ind|ir|il|medi,kok|kok|kok|karisik,0,ild|i,il|medi,0,0
+aday-olm-27,v1,olumsuzluk,onarıldı, on|arı|ld|ı,kok|kok|kok|kok (ek yok),,ld,lm|ad,1,1
+aday-olm-27,v2,olumsuzluk,onarılmadı, on|arı|lm|ad|ı,kok|kok|karisik|karisik|kok,0,ld,lm|ad,1,1
+aday-olm-28,v1,olumsuzluk,değiştirildi, değiştir|ild|i,kok|kok|kok (ek yok),,ild|i,il|medi,0,0
+aday-olm-28,v2,olumsuzluk,değiştirilmedi, değiştir|il|medi,kok|kok|karisik,0,ild|i,il|medi,0,0
+aday-olm-29,v1,olumsuzluk,aşılandı, a|şı|landı,kok|kok|kok (ek yok),,landı,lan|mad|ı,0,2
+aday-olm-29,v2,olumsuzluk,aşılanmadı, a|şı|lan|mad|ı,kok|kok|kok|karisik|kok,0,landı,lan|mad|ı,0,2
+aday-olm-30,v1,olumsuzluk,duyuruldu, duy|ur|ul|du,kok|kok|kok|kok (ek yok),,du,mad|ı,1,1
+aday-olm-30,v2,olumsuzluk,duyurulmadı, duy|ur|ul|mad|ı,kok|kok|kok|karisik|kok,0,du,mad|ı,1,1
+aday-olm-31,v1,olumsuzluk,ertelendi,ert|el|endi,kok|kok|kok (ek yok),,el|endi,elen|medi,0,0
+aday-olm-31,v2,olumsuzluk,ertelenmedi,ert|elen|medi,kok|kok|karisik,0,el|endi,elen|medi,0,0
+aday-olm-32,v1,olumsuzluk,tamamlandı, tam|am|landı,kok|kok|kok (ek yok),,am|landı,aml|an|mad|ı,0,2
+aday-olm-32,v2,olumsuzluk,tamamlanmadı, tam|aml|an|mad|ı,kok|kok|kok|karisik|kok,0,am|landı,aml|an|mad|ı,0,2
+aday-olm-33,v1,olumsuzluk,dolduruldu, d|old|ur|ul|du,kok|kok|kok|kok|kok (ek yok),,du,mad|ı,1,1
+aday-olm-33,v2,olumsuzluk,doldurulmadı, d|old|ur|ul|mad|ı,kok|kok|kok|kok|karisik|kok,0,du,mad|ı,1,1
+aday-olm-34,v1,olumsuzluk,bağlandı, bağ|landı,kok|kok (ek yok),,landı,lan|mad|ı,0,2
+aday-olm-34,v2,olumsuzluk,bağlanmadı, bağ|lan|mad|ı,kok|kok|karisik|kok,0,landı,lan|mad|ı,0,2
+aday-olm-35,v1,olumsuzluk,uygulandı, u|yg|ul|and|ı,kok|kok|kok|kok|kok (ek yok),,ul|and,ulan|mad,0,0
+aday-olm-35,v2,olumsuzluk,uygulanmadı, u|yg|ulan|mad|ı,kok|kok|kok|karisik|kok,0,ul|and,ulan|mad,0,0
+aday-olm-36,v1,olumsuzluk,işaretlendi, işaret|l|endi,kok|kok|kok (ek yok),,l|endi,len|medi,0,0
+aday-olm-36,v2,olumsuzluk,işaretlenmedi, işaret|len|medi,kok|kok|karisik,0,l|endi,len|medi,0,0
+aday-olm-37,v1,olumsuzluk,bitti, b|itti,kok|kok (ek yok),, b|itti, bit|medi,0,0
+aday-olm-37,v2,olumsuzluk,bitmedi, bit|medi,kok|karisik,0, b|itti, bit|medi,0,0
+aday-olm-38,v1,olumsuzluk,kaldı, kaldı,kok (ek yok),, kaldı, k|alm|ad|ı,0,3
+aday-olm-38,v2,olumsuzluk,kalmadı, k|alm|ad|ı,kok|karisik|karisik|kok,0, kaldı, k|alm|ad|ı,0,3
+aday-olm-39,v1,olumsuzluk,başladı, başladı,kok (ek yok),, başladı, baş|lam|ad|ı,0,3
+aday-olm-39,v2,olumsuzluk,başlamadı, baş|lam|ad|ı,kok|karisik|karisik|kok,0, başladı, baş|lam|ad|ı,0,3
+aday-olm-40,v1,olumsuzluk,durdu, dur|du,kok|kok (ek yok),,du,mad|ı,1,1
+aday-olm-40,v2,olumsuzluk,durmadı, dur|mad|ı,kok|karisik|kok,0,du,mad|ı,1,1
+aday-hal-01,v1,hal_eki,garaja, gar|aja,kok|karisik,0,aja,aj|dan,0,1
+aday-hal-01,v2,hal_eki,garajdan, gar|aj|dan,kok|kok|ek,1,aja,aj|dan,0,1
+aday-hal-02,v1,hal_eki,fabrikaya, fab|rik|aya,kok|kok|karisik,0,aya,adan,1,0
+aday-hal-02,v2,hal_eki,fabrikadan, fab|rik|adan,kok|kok|karisik,0,aya,adan,1,0
+aday-hal-03,v1,hal_eki,okula, ok|ula,kok|karisik,0,ula,ul|dan,0,1
+aday-hal-03,v2,hal_eki,okuldan, ok|ul|dan,kok|kok|ek,1,ula,ul|dan,0,1
+aday-hal-04,v1,hal_eki,hastaneye, hast|an|eye,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-04,v2,hal_eki,hastaneden, hast|an|eden,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-05,v1,hal_eki,istasyona, ist|asy|ona,kok|kok|karisik,0,ona,ond|an,1,1
+aday-hal-05,v2,hal_eki,istasyondan, ist|asy|ond|an,kok|kok|karisik|ek,0,ona,ond|an,1,1
+aday-hal-06,v1,hal_eki,merkeze, mer|ke|ze,kok|kok|karisik,0,ze,z|den,0,1
+aday-hal-06,v2,hal_eki,merkezden, mer|ke|z|den,kok|kok|kok|ek,1,ze,z|den,0,1
+aday-hal-07,v1,hal_eki,ofise, of|ise,kok|karisik,0,ise,isten,1,0
+aday-hal-07,v2,hal_eki,ofisten, of|isten,kok|karisik,0,ise,isten,1,0
+aday-hal-08,v1,hal_eki,müzeye, mü|z|eye,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-08,v2,hal_eki,müzeden, mü|z|eden,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-09,v1,hal_eki,köprüye, kö|prü|ye,kok|kok|ek,1,ye,den,1,0
+aday-hal-09,v2,hal_eki,köprüden, kö|prü|den,kok|kok|ek,1,ye,den,1,0
+aday-hal-10,v1,hal_eki,adaya, ad|aya,kok|karisik,0,aya,adan,1,0
+aday-hal-10,v2,hal_eki,adadan, ad|adan,kok|karisik,0,aya,adan,1,0
+aday-hal-11,v1,hal_eki,kampa, k|ampa,kok|karisik,0, k|ampa, kam|pt|an,0,1
+aday-hal-11,v2,hal_eki,kamptan, kam|pt|an,kok|karisik|ek,0, k|ampa, kam|pt|an,0,1
+aday-hal-12,v1,hal_eki,atölyeye, at|ö|ly|eye,kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-12,v2,hal_eki,atölyeden, at|ö|ly|eden,kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-13,v1,hal_eki,pazara, paz|ara,kok|karisik,0, paz|ara, p|azard|an,0,1
+aday-hal-13,v2,hal_eki,pazardan, p|azard|an,kok|karisik|ek,0, paz|ara, p|azard|an,0,1
+aday-hal-14,v1,hal_eki,bahçeye, bah|ç|eye,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-14,v2,hal_eki,bahçeden, bah|ç|eden,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-15,v1,hal_eki,salona, sal|ona,kok|karisik,0,ona,ond|an,1,1
+aday-hal-15,v2,hal_eki,salondan, sal|ond|an,kok|karisik|ek,0,ona,ond|an,1,1
+aday-hal-16,v1,hal_eki,sahile, sa|h|ile,kok|kok|karisik,0,ile,ilden,1,0
+aday-hal-16,v2,hal_eki,sahilden, sa|h|ilden,kok|kok|karisik,0,ile,ilden,1,0
+aday-hal-17,v1,hal_eki,terminale, termin|ale,kok|karisik,0, termin|ale, terminal|den,0,0
+aday-hal-17,v2,hal_eki,terminalden, terminal|den,kok|ek,1, termin|ale, terminal|den,0,0
+aday-hal-18,v1,hal_eki,kütüphaneye, k|üt|ü|phan|eye,kok|kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-18,v2,hal_eki,kütüphaneden, k|üt|ü|phan|eden,kok|kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-19,v1,hal_eki,belediyeye, be|led|iy|eye,kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-19,v2,hal_eki,belediyeden, be|led|iy|eden,kok|kok|kok|karisik,0,eye,eden,1,0
+aday-hal-20,v1,hal_eki,karakola, kar|ak|ola,kok|kok|karisik,0,ola,old|an,1,1
+aday-hal-20,v2,hal_eki,karakoldan, kar|ak|old|an,kok|kok|karisik|ek,0,ola,old|an,1,1
+aday-hal-21,v1,hal_eki,meclise, me|cl|ise,kok|kok|karisik,0,ise,isten,1,0
+aday-hal-21,v2,hal_eki,meclisten, me|cl|isten,kok|kok|karisik,0,ise,isten,1,0
+aday-hal-22,v1,hal_eki,şubeye, ş|ub|eye,kok|kok|karisik,0,eye,eden,1,0
+aday-hal-22,v2,hal_eki,şubeden, ş|ub|eden,kok|kok|karisik,0,eye,eden,1,0
+aday-kok-01,v1,kok,Konya'da, K|ony|a|'d|a,kok|kok|kok|ek|ek,1, K|ony|a, Ç|orum,1,-1
+aday-kok-01,v2,kok,Çorum'da, Ç|orum|'d|a,kok|kok|ek|ek,1, K|ony|a, Ç|orum,1,-1
+aday-kok-02,v1,kok,Kütahya'da, K|üt|ah|ya|'d|a,kok|kok|kok|kok|ek|ek,1, K|üt|ah|ya, Am|asy|a,1,-1
+aday-kok-02,v2,kok,Amasya'da, Am|asy|a|'d|a,kok|kok|kok|ek|ek,1, K|üt|ah|ya, Am|asy|a,1,-1
+aday-kok-03,v1,kok,Erzurum'da, Er|z|ur|um|'d|a,kok|kok|kok|kok|ek|ek,1, Er|z|ur|um, G|ires|un,1,-1
+aday-kok-03,v2,kok,Giresun'da, G|ires|un|'d|a,kok|kok|kok|ek|ek,1, Er|z|ur|um, G|ires|un,1,-1
+aday-kok-04,v1,kok,Isparta'da, I|sp|arta|'d|a,kok|kok|kok|ek|ek,1, I|sp|arta, Sak|arya,1,-1
+aday-kok-04,v2,kok,Sakarya'da, Sak|arya|'d|a,kok|kok|ek|ek,1, I|sp|arta, Sak|arya,1,-1
+aday-kok-05,v1,kok,Kırşehir'de, K|ır|şehir|'d|e,kok|kok|kok|ek|ek,1, K|ır, Nev,1,-1
+aday-kok-05,v2,kok,Nevşehir'de, Nev|şehir|'d|e,kok|kok|ek|ek,1, K|ır, Nev,1,-1
+aday-kok-06,v1,kok,Niğde'de, Ni|ğ|de|'d|e,kok|kok|kok|ek|ek,1, Ni|ğ|de|'d|e, El|az|ığ|'d|a,0,0
+aday-kok-06,v2,kok,Elazığ'da, El|az|ığ|'d|a,kok|kok|kok|ek|ek,1, Ni|ğ|de|'d|e, El|az|ığ|'d|a,0,0
