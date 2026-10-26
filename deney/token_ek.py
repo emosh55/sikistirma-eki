@@ -7,7 +7,9 @@ Sütunlar:
     tokenler, etiketler  kritik kelimenin token'ları ve her birinin etiketi (kok, ek, karisik; olumlu sürümde ek "yok")
     ek_ayri              kritik kısım tek başına token'lara düşüyor mu (karışık token yok)
     fark_v1, fark_v2     iki sürümde birbirinden farklı olan token'lar
-    temiz                farklı token'ların hepsi kritik kısma değiyor mu (gövde iki sürümde aynı bölünüyor mu)
+    govde_ayni           kritik kısmın dışındaki token'lar iki sürümde aynı mı bölünüyor
+                         (ek kategorilerinde kritik kısımdan önceki token'lar, kök kategorisinde sonrakiler)
+    parca_farki          kritik kelimenin token sayısı farkı (v2 - v1)
 """
 
 import argparse
@@ -58,8 +60,12 @@ def fark(t1, t2):
     return t1[p:len(t1) - s], t2[p:len(t2) - s]
 
 
-def degiyor(tokenler, aralik):
-    return all(b < aralik[1] and s > aralik[0] for _, b, s in tokenler)
+def govde(tokenler, kelime, kritik, kategori):
+    """Kritik kısma değmeyen, kelime içindeki token'lar: ek kategorilerinde öncesi, kökte sonrası."""
+    ic = [(m, b, s) for m, b, s in tokenler if s > kelime[0] and b < kelime[1]]
+    if kategori == "kok":
+        return [m for m, b, s in ic if b >= kritik[1]]
+    return [m for m, b, s in ic if s <= kritik[0]]
 
 
 def main():
@@ -92,10 +98,11 @@ def main():
                 bas = sum(len(w) + 1 for w in r["igne"].split(" ")[:sira])
                 kelimeler[ad] = kelime_araligi(r["igne"], bas)
         f1, f2 = fark(t1, t2)
-        temiz = all(
-            degiyor(f, r["kritik_aralik"]) if r["kritik_aralik"] else degiyor(f, kelimeler[ad])
-            for ad, f, r in (("v1", f1, v1), ("v2", f2, v2))
-        )
+        # Olumlu sürümde ek yok: gövdeyi v2'nin kritik başlangıcına denk gelen yere kadar al
+        k2 = v2["kritik_aralik"]
+        k1 = v1["kritik_aralik"] or [kelimeler["v1"][0] + (k2[0] - kelimeler["v2"][0])] * 2
+        govde_ayni = govde(t1, kelimeler["v1"], k1, v1["kategori"]) == govde(t2, kelimeler["v2"], k2, v2["kategori"])
+        parca = {ad: sum(1 for _, b, s in t if s > kelimeler[ad][0] and b < kelimeler[ad][1]) for ad, t in (("v1", t1), ("v2", t2))}
         for ad, r, t in (("v1", v1, t1), ("v2", v2, t2)):
             et = etiketle(t, kelimeler[ad], r["kritik_aralik"], r["kategori"])
             satirlar.append({
@@ -105,7 +112,7 @@ def main():
                 "etiketler": "|".join(e for _, e in et) + ("" if r["kritik_aralik"] else " (ek yok)"),
                 "ek_ayri": "" if not r["kritik_aralik"] else int(all(e != "karisik" for _, e in et)),
                 "fark_v1": "|".join(m for m, _, _ in f1), "fark_v2": "|".join(m for m, _, _ in f2),
-                "temiz": int(temiz),
+                "govde_ayni": int(govde_ayni), "parca_farki": parca["v2"] - parca["v1"],
             })
 
     with open(args.cikti, "w", encoding="utf-8", newline="") as fh:
@@ -115,9 +122,9 @@ def main():
 
     for r in satirlar:
         print(f"{r['cift_id']} {r['surum']} {r['kelime']:<16} {r['tokenler']:<28} {r['etiketler']:<28} "
-              f"ek_ayri={r['ek_ayri'] if r['ek_ayri'] != '' else '-'} temiz={r['temiz']}")
+              f"ek_ayri={r['ek_ayri'] if r['ek_ayri'] != '' else '-'} govde_ayni={r['govde_ayni']} parca_farki={r['parca_farki']}")
     cift = [r for r in satirlar if r["surum"] == "v2"]
-    print(f"\n{sum(r['temiz'] for r in cift)}/{len(cift)} çift temiz; "
+    print(f"\n{sum(r['govde_ayni'] for r in cift)}/{len(cift)} çiftte gövde aynı bölünüyor; "
           f"{sum(r['ek_ayri'] == 1 for r in cift)}/{len(cift)} çiftte v2'nin kritik kısmı ayrı token'da")
 
 
