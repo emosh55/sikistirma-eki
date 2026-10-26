@@ -1,0 +1,9 @@
+cift_id,sablon_id,kategori,surum,etiket,dil,konum,yontem,butce,baglam_token,kalan_token,igne_tok_bas,igne_tok_son,igne_tutulan,igne_pencerede,p_dogru,p_secenek0,kutle,dogru_mu,sure_sn
+soru-1,olm-s07,olumsuzluk,v1,1,tr,orta,tam,,8010,8010,3333,3340,1.0,,1.0,1.0,1.0,1,1.47
+soru-1,olm-s07,olumsuzluk,,,tr,orta,ignesiz,,8003,8003,,,,,,0.0118,1.0,,1.11
+soru-2,olm-s07,olumsuzluk,v1,1,tr,orta,tam,,8010,8010,3333,3340,1.0,,1.0,1.0,1.0,1,1.12
+soru-2,olm-s07,olumsuzluk,,,tr,orta,ignesiz,,8003,8003,,,,,,0.0,1.0,,1.18
+soru-3,olm-s07,olumsuzluk,v1,1,tr,orta,tam,,8010,8010,3333,3340,1.0,,1.0,1.0,1.0,1,1.15
+soru-3,olm-s07,olumsuzluk,,,tr,orta,ignesiz,,8003,8003,,,,,,0.0115,1.0,,1.14
+soru-4,olm-s07,olumsuzluk,v1,1,tr,orta,tam,,8010,8010,3333,3340,1.0,,1.0,1.0,1.0,1,1.12
+soru-4,olm-s07,olumsuzluk,,,tr,orta,ignesiz,,8003,8003,,,,,,0.0038,1.0,,1.13
