@@ -1,0 +1,181 @@
+cift_id,kategori,surum,etiket,yontem,butce,kalan_token,igne_tutulan,kritik_tutulan,cevap,kelime,secilen,kritik_dogru,sure_sn
+olm-001,olumsuzluk,v1,1,tam,,8010,1.0,,ödendi,ödendi,dogru,,1.51
+olm-001,olumsuzluk,v1,1,snapkv,512,512,0.3958,,mart,mart,diger,,1.14
+olm-001,olumsuzluk,v1,1,streaming,512,512,0.0,,fatura,fatura,diger,,1.09
+olm-001,olumsuzluk,v2,0,tam,,8011,1.0,1.0,ödenmedi,ödenmedi,dogru,,1.14
+olm-001,olumsuzluk,v2,0,snapkv,512,512,0.3398,0.3021,mart,mart,diger,,1.1
+olm-001,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,mart,mart,diger,,1.07
+olm-002,olumsuzluk,v1,1,tam,,8014,1.0,,teslim,teslim,diger,,1.11
+olm-002,olumsuzluk,v1,1,snapkv,512,512,0.2932,,teslim,teslim,diger,,1.17
+olm-002,olumsuzluk,v1,1,streaming,512,512,0.0,,teslim,teslim,diger,,1.14
+olm-002,olumsuzluk,v2,0,tam,,8014,1.0,1.0,teslim,teslim,diger,,1.2
+olm-002,olumsuzluk,v2,0,snapkv,512,512,0.2876,0.3958,teslim,teslim,diger,,1.17
+olm-002,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,teslim,teslim,diger,,1.12
+olm-003,olumsuzluk,v1,1,tam,,8016,1.0,,imzalandı,imzalandı,dogru,,1.2
+olm-003,olumsuzluk,v1,1,snapkv,512,512,0.1894,,öğleden sonra,öğleden,diger,,1.25
+olm-003,olumsuzluk,v1,1,streaming,512,512,0.0,,saatlerde,saatlerde,diger,,1.24
+olm-003,olumsuzluk,v2,0,tam,,8017,1.0,1.0,imzalanmadı,imzalanmadı,dogru,,1.25
+olm-003,olumsuzluk,v2,0,snapkv,512,512,0.1667,0.1042,yazıldı,yazıldı,diger,,1.22
+olm-003,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,saatlerde,saatlerde,diger,,1.18
+olm-004,olumsuzluk,v1,1,tam,,8013,1.0,,onaylandı,onaylandı,dogru,,1.17
+olm-004,olumsuzluk,v1,1,snapkv,512,512,0.2868,,haziran ayında başvuruları kabul edildi,haziran,diger,,1.42
+olm-004,olumsuzluk,v1,1,streaming,512,512,0.0,,haziran ayında başvuruda bulunuldu,haziran,diger,,1.29
+olm-004,olumsuzluk,v2,0,tam,,8015,1.0,1.0,onaylanmadı,onaylanmadı,dogru,,1.19
+olm-004,olumsuzluk,v2,0,snapkv,512,512,0.2208,0.1111,haziran,haziran,diger,,1.16
+olm-004,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,haziran ayında başvuruda bulunuldu,haziran,diger,,1.26
+olm-005,olumsuzluk,v1,1,tam,,8012,1.0,,gönderildi,gönderildi,dogru,,1.21
+olm-005,olumsuzluk,v1,1,snapkv,512,512,0.4097,,cuma,cuma,diger,,1.12
+olm-005,olumsuzluk,v1,1,streaming,512,512,0.0,,günü,günü,diger,,1.09
+olm-005,olumsuzluk,v2,0,tam,,8011,1.0,1.0,göndерilmedi,göndерilmedi,diger,,1.21
+olm-005,olumsuzluk,v2,0,snapkv,512,512,0.4618,0.5,cumartesi,cumartesi,diger,,1.14
+olm-005,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,günü,günü,diger,,1.09
+olm-006,olumsuzluk,v1,1,tam,,8017,1.0,,alındı,alındı,dogru,,1.14
+olm-006,olumsuzluk,v1,1,snapkv,512,512,0.2753,,önceden,önceden,diger,,1.14
+olm-006,olumsuzluk,v1,1,streaming,512,512,0.0,,satın almak,satın,diger,,1.13
+olm-006,olumsuzluk,v2,0,tam,,8017,1.0,1.0,alınmadı,alınmadı,dogru,,1.16
+olm-006,olumsuzluk,v2,0,snapkv,512,512,0.2612,0.2778,satışa çıkarılıyor,satışa,diger,,1.26
+olm-006,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,satın almak,satın,diger,,1.15
+olm-007,olumsuzluk,v1,1,tam,,8012,1.0,,yatırıldı,yatırıldı,dogru,,1.16
+olm-007,olumsuzluk,v1,1,snapkv,512,512,0.3017,,ocak ayında,ocak,diger,,1.14
+olm-007,olumsuzluk,v1,1,streaming,512,512,0.0,,ocak ayında,ocak,diger,,1.11
+olm-007,olumsuzluk,v2,0,tam,,8014,1.0,1.0,yatırılmadı,yatırılmadı,dogru,,1.18
+olm-007,olumsuzluk,v2,0,snapkv,512,512,0.2266,0.0434,ocak ayında,ocak,diger,,1.15
+olm-007,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,ocak ayında,ocak,diger,,1.11
+olm-008,olumsuzluk,v1,1,tam,,8013,1.0,,paket,paket,diger,,1.11
+olm-008,olumsuzluk,v1,1,snapkv,512,512,0.3226,,sabah,sabah,diger,,1.14
+olm-008,olumsuzluk,v1,1,streaming,512,512,0.0,,yazılırsa,yazılırsa,diger,,1.13
+olm-008,olumsuzluk,v2,0,tam,,8015,1.0,1.0,açmadı,açmadı,diger,,1.16
+olm-008,olumsuzluk,v2,0,snapkv,512,512,0.2555,0.1493,sabah,sabah,diger,,1.16
+olm-008,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,yazılırsa,yazılırsa,diger,,1.19
+olm-009,olumsuzluk,v1,1,tam,,8018,1.0,,kilitlendi,kilitlendi,dogru,,1.25
+olm-009,olumsuzluk,v1,1,snapkv,512,512,0.2405,,kilitli,kilitli,diger,,1.24
+olm-009,olumsuzluk,v1,1,streaming,512,512,0.0,,açık,açık,diger,,1.19
+olm-009,olumsuzluk,v2,0,tam,,8018,1.0,1.0,kilitlenmedi,kilitlenmedi,dogru,,1.17
+olm-009,olumsuzluk,v2,0,snapkv,512,512,0.2308,0.3993,kapısı,kapısı,diger,,1.14
+olm-009,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,açık,açık,diger,,1.11
+olm-010,olumsuzluk,v1,1,tam,,8018,1.0,,budandı,budandı,dogru,,1.14
+olm-010,olumsuzluk,v1,1,snapkv,512,512,0.1683,,nemli,nemli,diger,,1.14
+olm-010,olumsuzluk,v1,1,streaming,512,512,0.0,,yapraklanmaya başlar,yapraklanmaya,diger,,1.22
+olm-010,olumsuzluk,v2,0,tam,,8019,1.0,1.0,budanmadı,budanmadı,dogru,,1.16
+olm-010,olumsuzluk,v2,0,snapkv,512,512,0.1313,0.0417,nemli,nemli,diger,,1.15
+olm-010,olumsuzluk,v2,0,streaming,512,512,0.0,0.0,yapraklanmaya başlar,yapraklanmaya,diger,,1.23
+hal-001,hal_eki,v1,1,tam,,8013,1.0,1.0,depoya,depoya,dogru,,1.14
+hal-001,hal_eki,v1,1,snapkv,512,512,0.3198,0.1424,sevkiyat,sevkiyat,diger,,1.17
+hal-001,hal_eki,v1,1,streaming,512,512,0.0,0.0,sevkiyat,sevkiyat,diger,,1.14
+hal-001,hal_eki,v2,0,tam,,8014,1.0,1.0,depo'dan,depodan,dogru,,1.18
+hal-001,hal_eki,v2,0,snapkv,512,512,0.2951,0.1024,sevkiyat,sevkiyat,diger,,1.17
+hal-001,hal_eki,v2,0,streaming,512,512,0.0,0.0,yapıldı,yapıldı,diger,,1.11
+hal-002,hal_eki,v1,1,tam,,8013,1.0,1.0,ambara,ambara,dogru,,1.11
+hal-002,hal_eki,v1,1,snapkv,512,512,0.3365,0.2014,ambarlardan,ambarlardan,diger,,1.17
+hal-002,hal_eki,v1,1,streaming,512,512,0.0,0.0,taşındı,taşındı,diger,,1.11
+hal-002,hal_eki,v2,0,tam,,8014,1.0,1.0,ambardan,ambardan,dogru,,1.14
+hal-002,hal_eki,v2,0,snapkv,512,512,0.2746,0.1076,Taşındı,taşındı,diger,,1.17
+hal-002,hal_eki,v2,0,streaming,512,512,0.0,0.0,taşındı,taşındı,diger,,1.13
+hal-003,hal_eki,v1,1,tam,,8016,1.0,1.0,arşive,arşive,dogru,,1.14
+hal-003,hal_eki,v1,1,snapkv,512,512,0.2463,0.0347,aktarıldı,aktarıldı,diger,,1.16
+hal-003,hal_eki,v1,1,streaming,512,512,0.0,0.0,aktarıldı,aktarıldı,diger,,1.13
+hal-003,hal_eki,v2,0,tam,,8017,1.0,1.0,arşivden,arşivden,dogru,,1.16
+hal-003,hal_eki,v2,0,snapkv,512,512,0.2304,0.0521,aktarıldı,aktarıldı,diger,,1.17
+hal-003,hal_eki,v2,0,streaming,512,512,0.0,0.0,aktarıldı,aktarıldı,diger,,1.13
+hal-004,hal_eki,v1,1,tam,,8015,1.0,1.0,şantiye,şantiye,diger,,1.14
+hal-004,hal_eki,v1,1,snapkv,512,512,0.1834,0.0139,gönderildi,gönderildi,diger,,1.19
+hal-004,hal_eki,v1,1,streaming,512,512,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-004,hal_eki,v2,0,tam,,8015,1.0,1.0,şantiye,şantiye,diger,,1.14
+hal-004,hal_eki,v2,0,snapkv,512,512,0.1959,0.0174,gönderildi,gönderildi,diger,,1.19
+hal-004,hal_eki,v2,0,streaming,512,512,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-005,hal_eki,v1,1,tam,,8014,1.0,1.0,laboratuvara,laboratuvara,dogru,,1.16
+hal-005,hal_eki,v1,1,snapkv,512,512,0.25,0.0382,örnekleri,örnekleri,diger,,1.15
+hal-005,hal_eki,v1,1,streaming,512,512,0.0,0.0,getirildi,getirildi,diger,,1.14
+hal-005,hal_eki,v2,0,tam,,8016,1.0,1.0,laboratuvardan,laboratuvardan,dogru,,1.21
+hal-005,hal_eki,v2,0,snapkv,512,512,0.211,0.0017,örnekler,örnekler,diger,,1.14
+hal-005,hal_eki,v2,0,streaming,512,512,0.0,0.0,getirildi,getirildi,diger,,1.13
+hal-006,hal_eki,v1,1,tam,,8015,1.0,1.0,kasaya,kasaya,dogru,,1.11
+hal-006,hal_eki,v1,1,snapkv,512,512,0.2112,0.0382,bağış parası 188.8.2023 tarihinde TBMM B:,bağış,diger,,1.57
+hal-006,hal_eki,v1,1,streaming,512,512,0.0,0.0,başka,başka,diger,,1.12
+hal-006,hal_eki,v2,0,tam,,8015,1.0,1.0,kasadan,kasadan,dogru,,1.11
+hal-006,hal_eki,v2,0,snapkv,512,512,0.2086,0.0347,bağış parası 2023 yılında 18 Ağustos 2023 tarihinde TB,bağış,diger,,1.57
+hal-006,hal_eki,v2,0,streaming,512,512,0.0,0.0,başvuru,başvuru,diger,,1.14
+hal-007,hal_eki,v1,1,tam,,8013,1.0,1.0,limana,limana,dogru,,1.11
+hal-007,hal_eki,v1,1,snapkv,512,512,0.2653,0.0938,taşıtı,taşıtı,diger,,1.15
+hal-007,hal_eki,v1,1,streaming,512,512,0.0,0.0,taşındı,taşındı,diger,,1.11
+hal-007,hal_eki,v2,0,tam,,8013,1.0,1.0,limanından,limanından,diger,,1.14
+hal-007,hal_eki,v2,0,snapkv,512,512,0.2667,0.0868,taşıtı,taşıtı,diger,,1.15
+hal-007,hal_eki,v2,0,streaming,512,512,0.0,0.0,taşındı,taşındı,diger,,1.11
+hal-008,hal_eki,v1,1,tam,,8015,1.0,1.0,otoparka,otoparka,dogru,,1.21
+hal-008,hal_eki,v1,1,snapkv,512,512,0.202,0.0035,çekildi,çekildi,diger,,1.16
+hal-008,hal_eki,v1,1,streaming,512,512,0.0,0.0,çekildi,çekildi,diger,,1.13
+hal-008,hal_eki,v2,0,tam,,8015,1.0,1.0,otoparktan,otoparktan,dogru,,1.16
+hal-008,hal_eki,v2,0,snapkv,512,512,0.1991,0.0035,çekildi,çekildi,diger,,1.15
+hal-008,hal_eki,v2,0,streaming,512,512,0.0,0.0,çekildi,çekildi,diger,,1.13
+hal-009,hal_eki,v1,1,tam,,8014,1.0,1.0,otelle,otelle,diger,,1.17
+hal-009,hal_eki,v1,1,snapkv,512,512,0.215,0.0312,gönderildi,gönderildi,diger,,1.22
+hal-009,hal_eki,v1,1,streaming,512,512,0.0,0.0,gönderildi,gönderildi,diger,,1.23
+hal-009,hal_eki,v2,0,tam,,8014,1.0,1.0,otelden,otelden,dogru,,1.16
+hal-009,hal_eki,v2,0,snapkv,512,512,0.209,0.0312,gönderildi,gönderildi,diger,,1.26
+hal-009,hal_eki,v2,0,streaming,512,512,0.0,0.0,gönderildi,gönderildi,diger,,1.19
+hal-010,hal_eki,v1,1,tam,,8014,1.0,1.0,tank,tank,diger,,1.09
+hal-010,hal_eki,v1,1,snapkv,512,512,0.2339,0.0139,pompalandı,pompalandı,diger,,1.17
+hal-010,hal_eki,v1,1,streaming,512,512,0.0,0.0,pompalandı,pompalandı,diger,,1.14
+hal-010,hal_eki,v2,0,tam,,8014,1.0,1.0,tanktan,tanktan,dogru,,1.12
+hal-010,hal_eki,v2,0,snapkv,512,512,0.2276,0.0104,pompalandı,pompalandı,diger,,1.23
+hal-010,hal_eki,v2,0,streaming,512,512,0.0,0.0,pompalandı,pompalandı,diger,,1.18
+kok-001,kok,v1,1,tam,,8016,1.0,1.0,Bursa'da,bursada,dogru,,1.21
+kok-001,kok,v1,1,snapkv,512,512,0.2591,0.1481,toplanma,toplanma,diger,,1.16
+kok-001,kok,v1,1,streaming,512,512,0.0,0.0,yapıldı,yapıldı,diger,,1.12
+kok-001,kok,v2,0,tam,,8015,1.0,1.0,Bolu,bolu,diger,,1.12
+kok-001,kok,v2,0,snapkv,512,512,0.2749,0.1649,toplanma,toplanma,diger,,1.15
+kok-001,kok,v2,0,streaming,512,512,0.0,0.0,yapıldı,yapıldı,diger,,1.12
+kok-002,kok,v1,1,tam,,8013,1.0,1.0,İzmir,izmir,diger,,1.14
+kok-002,kok,v1,1,snapkv,512,512,0.3674,0.2639,Kitap fuarı 18 Ağustos 2023 tarihinde açıldı.,kitap,diger,,1.5
+kok-002,kok,v1,1,streaming,512,512,0.0,0.0,İzmir,izmir,diger,,1.13
+kok-002,kok,v2,0,tam,,8015,1.0,1.0,Edirne'de,edirnede,dogru,,1.18
+kok-002,kok,v2,0,snapkv,512,512,0.2633,0.1412,Kitap fuarı 18 Ağustos 2023 tarihinde açıldı.,kitap,diger,,1.48
+kok-002,kok,v2,0,streaming,512,512,0.0,0.0,İzmir,izmir,diger,,1.11
+kok-003,kok,v1,1,tam,,8016,1.0,1.0,Antalya'da,antalyada,dogru,,1.18
+kok-003,kok,v1,1,snapkv,512,512,0.2593,0.1169,2023,2023,diger,,1.16
+kok-003,kok,v1,1,streaming,512,512,0.0,0.0,sergisi,sergisi,diger,,1.11
+kok-003,kok,v2,0,tam,,8015,1.0,1.0,Adana'da,adanada,dogru,,1.16
+kok-003,kok,v2,0,snapkv,512,512,0.2749,0.1302,açıldı,açıldı,diger,,1.17
+kok-003,kok,v2,0,streaming,512,512,0.0,0.0,sergisi,sergisi,diger,,1.11
+kok-004,kok,v1,1,tam,,8014,1.0,1.0,Samsun,samsun,diger,,1.14
+kok-004,kok,v1,1,snapkv,512,512,0.2386,0.2002,Samsun,samsun,diger,,1.15
+kok-004,kok,v1,1,streaming,512,512,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.34
+kok-004,kok,v2,0,tam,,8012,1.0,1.0,Aydın,aydın,diger,,1.14
+kok-004,kok,v2,0,snapkv,512,512,0.2924,0.3056,Aydın,aydın,diger,,1.14
+kok-004,kok,v2,0,streaming,512,512,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.34
+kok-005,kok,v1,1,tam,,8014,1.0,1.0,Kayseri'de,kayseride,dogru,,1.18
+kok-005,kok,v1,1,snapkv,512,512,0.3027,0.2558,verildi,verildi,diger,,1.15
+kok-005,kok,v1,1,streaming,512,512,0.0,0.0,verildi,verildi,diger,,1.11
+kok-005,kok,v2,0,tam,,8014,1.0,1.0,Denizli'de,denizlide,dogru,,1.18
+kok-005,kok,v2,0,snapkv,512,512,0.2907,0.2512,verildi,verildi,diger,,1.15
+kok-005,kok,v2,0,streaming,512,512,0.0,0.0,verildi,verildi,diger,,1.11
+kok-006,kok,v1,1,tam,,8019,1.0,1.0,Trabzon'da,trabzonda,dogru,,1.18
+kok-006,kok,v1,1,snapkv,512,512,0.222,0.1204,törene,törene,diger,,1.15
+kok-006,kok,v1,1,streaming,512,512,0.0,0.0,törene,törene,diger,,1.11
+kok-006,kok,v2,0,tam,,8019,1.0,1.0,Malatya'da,malatyada,dogru,,1.18
+kok-006,kok,v2,0,snapkv,512,512,0.2138,0.1053,törene,törene,diger,,1.15
+kok-006,kok,v2,0,streaming,512,512,0.0,0.0,törene,törene,diger,,1.12
+kok-007,kok,v1,1,tam,,8013,1.0,1.0,Eskişehir,eskişehir,diger,,1.14
+kok-007,kok,v1,1,snapkv,512,512,0.3313,0.206,başladı,başladı,diger,,1.15
+kok-007,kok,v1,1,streaming,512,512,0.0,0.0,başladı,başladı,diger,,1.11
+kok-007,kok,v2,0,tam,,8012,1.0,1.0,Rize'de,rizede,dogru,,1.16
+kok-007,kok,v2,0,snapkv,512,512,0.3765,0.2674,Rize,rize,diger,,1.12
+kok-007,kok,v2,0,streaming,512,512,0.0,0.0,başladı,başladı,diger,,1.11
+kok-008,kok,v1,1,tam,,8014,1.0,1.0,Ordu,ordu,diger,,1.11
+kok-008,kok,v1,1,snapkv,512,512,0.2951,0.3698,Ordu,ordu,diger,,1.12
+kok-008,kok,v1,1,streaming,512,512,0.0,0.0,final maçına,final,diger,,1.11
+kok-008,kok,v2,0,tam,,8015,1.0,1.0,Muğla,muğla,diger,,1.14
+kok-008,kok,v2,0,snapkv,512,512,0.2552,0.2847,Muhabbet,muhabbet,diger,,1.15
+kok-008,kok,v2,0,streaming,512,512,0.0,0.0,final maçına,final,diger,,1.11
+kok-009,kok,v1,1,tam,,8018,1.0,1.0,Mersin'de,mersinde,dogru,,1.19
+kok-009,kok,v1,1,snapkv,512,512,0.1938,0.1343,verildi,verildi,diger,,1.15
+kok-009,kok,v1,1,streaming,512,512,0.0,0.0,verildi,verildi,diger,,1.12
+kok-009,kok,v2,0,tam,,8018,1.0,1.0,Düzce'de,düzcede,dogru,,1.18
+kok-009,kok,v2,0,snapkv,512,512,0.2049,0.1493,verildi,verildi,diger,,1.15
+kok-009,kok,v2,0,streaming,512,512,0.0,0.0,verildi,verildi,diger,,1.12
+kok-010,kok,v1,1,tam,,8017,1.0,1.0,Hatay'da,hatayda,dogru,,1.16
+kok-010,kok,v1,1,snapkv,512,512,0.2098,0.1094,törende,törende,diger,,1.15
+kok-010,kok,v1,1,streaming,512,512,0.0,0.0,Törene,törene,diger,,1.11
+kok-010,kok,v2,0,tam,,8017,1.0,1.0,Manisa'da,manisada,dogru,,1.16
+kok-010,kok,v2,0,snapkv,512,512,0.2128,0.1076,törende,törende,diger,,1.15
+kok-010,kok,v2,0,streaming,512,512,0.0,0.0,Tören,tören,diger,,1.09

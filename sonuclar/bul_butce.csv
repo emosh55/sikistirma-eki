@@ -1,0 +1,421 @@
+cift_id,kategori,surum,etiket,yontem,butce,kalan_token,igne_tutulan,kritik_tutulan,cevap,kelime,secilen,kritik_dogru,sure_sn
+olm-001,olumsuzluk,v1,1,tam,,8010,1.0,,ödendi,ödendi,dogru,,1.5
+olm-001,olumsuzluk,v1,1,snapkv,4096,4096,0.9018,,ödendi,ödendi,dogru,,1.19
+olm-001,olumsuzluk,v1,1,snapkv,2048,2048,0.7822,,ödendi,ödendi,dogru,,1.18
+olm-001,olumsuzluk,v1,1,snapkv,1024,1024,0.6136,,mart,mart,diger,,1.15
+olm-001,olumsuzluk,v1,1,streaming,4096,4096,0.0,,mart,mart,diger,,1.15
+olm-001,olumsuzluk,v1,1,streaming,2048,2048,0.0,,mart,mart,diger,,1.08
+olm-001,olumsuzluk,v1,1,streaming,1024,1024,0.0,,mart,mart,diger,,1.1
+olm-001,olumsuzluk,v2,0,tam,,8011,1.0,1.0,ödenmedi,ödenmedi,dogru,,1.13
+olm-001,olumsuzluk,v2,0,snapkv,4096,4096,0.8885,0.9479,ödenmedi,ödenmedi,dogru,,1.16
+olm-001,olumsuzluk,v2,0,snapkv,2048,2048,0.7509,0.7951,ödenmedi,ödenmedi,dogru,,1.15
+olm-001,olumsuzluk,v2,0,snapkv,1024,1024,0.5525,0.5903,ödenmedi,ödenmedi,dogru,,1.15
+olm-001,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,mart,mart,diger,,1.08
+olm-001,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,mart,mart,diger,,1.08
+olm-001,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,mart,mart,diger,,1.07
+olm-002,olumsuzluk,v1,1,tam,,8014,1.0,,teslim,teslim,diger,,1.11
+olm-002,olumsuzluk,v1,1,snapkv,4096,4096,0.8573,,teslim,teslim,diger,,1.14
+olm-002,olumsuzluk,v1,1,snapkv,2048,2048,0.7071,,teslim,teslim,diger,,1.13
+olm-002,olumsuzluk,v1,1,snapkv,1024,1024,0.512,,teslim,teslim,diger,,1.12
+olm-002,olumsuzluk,v1,1,streaming,4096,4096,0.0,,teslim,teslim,diger,,1.11
+olm-002,olumsuzluk,v1,1,streaming,2048,2048,0.0,,teslim,teslim,diger,,1.1
+olm-002,olumsuzluk,v1,1,streaming,1024,1024,0.0,,teslim,teslim,diger,,1.09
+olm-002,olumsuzluk,v2,0,tam,,8014,1.0,1.0,teslim,teslim,diger,,1.11
+olm-002,olumsuzluk,v2,0,snapkv,4096,4096,0.8551,0.9167,teslim edilmedi,teslim,diger,,1.2
+olm-002,olumsuzluk,v2,0,snapkv,2048,2048,0.6995,0.8194,teslim,teslim,diger,,1.13
+olm-002,olumsuzluk,v2,0,snapkv,1024,1024,0.494,0.6354,teslim,teslim,diger,,1.13
+olm-002,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,teslim,teslim,diger,,1.11
+olm-002,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,teslim,teslim,diger,,1.1
+olm-002,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,teslim,teslim,diger,,1.09
+olm-003,olumsuzluk,v1,1,tam,,8016,1.0,,imzalandı,imzalandı,dogru,,1.16
+olm-003,olumsuzluk,v1,1,snapkv,4096,4096,0.8363,,imzalandı,imzalandı,dogru,,1.18
+olm-003,olumsuzluk,v1,1,snapkv,2048,2048,0.613,,imzalandı,imzalandı,dogru,,1.17
+olm-003,olumsuzluk,v1,1,snapkv,1024,1024,0.364,,öğleden sonra,öğleden,diger,,1.19
+olm-003,olumsuzluk,v1,1,streaming,4096,4096,0.0,,yazıldı,yazıldı,diger,,1.13
+olm-003,olumsuzluk,v1,1,streaming,2048,2048,0.0,,yazıldı,yazıldı,diger,,1.12
+olm-003,olumsuzluk,v1,1,streaming,1024,1024,0.0,,saatlerde,saatlerde,diger,,1.14
+olm-003,olumsuzluk,v2,0,tam,,8017,1.0,1.0,imzalanmadı,imzalanmadı,dogru,,1.18
+olm-003,olumsuzluk,v2,0,snapkv,4096,4096,0.8172,0.8924,imzalanmadı,imzalanmadı,dogru,,1.21
+olm-003,olumsuzluk,v2,0,snapkv,2048,2048,0.5657,0.6771,imzalanmadı,imzalanmadı,dogru,,1.19
+olm-003,olumsuzluk,v2,0,snapkv,1024,1024,0.3291,0.2951,öğleden sonra,öğleden,diger,,1.19
+olm-003,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,yazıldı,yazıldı,diger,,1.13
+olm-003,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,yazıldı,yazıldı,diger,,1.12
+olm-003,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,saatlerde,saatlerde,diger,,1.14
+olm-004,olumsuzluk,v1,1,tam,,8013,1.0,,onaylandı,onaylandı,dogru,,1.14
+olm-004,olumsuzluk,v1,1,snapkv,4096,4096,0.8854,,onaylandı,onaylandı,dogru,,1.16
+olm-004,olumsuzluk,v1,1,snapkv,2048,2048,0.7424,,onaylandı,onaylandı,dogru,,1.18
+olm-004,olumsuzluk,v1,1,snapkv,1024,1024,0.5045,,haziran ayında onaylandı,haziran,diger,,1.23
+olm-004,olumsuzluk,v1,1,streaming,4096,4096,0.0,,haziran ayında 2023 yılında yapılan başvuruya ilişkin soru ve Hazine ve Maliye Bakanı,haziran,diger,,1.6
+olm-004,olumsuzluk,v1,1,streaming,2048,2048,0.0,,haziran ayında 2023'te,haziran,diger,,1.4
+olm-004,olumsuzluk,v1,1,streaming,1024,1024,0.0,,haziran ayında 2023'te,haziran,diger,,1.34
+olm-004,olumsuzluk,v2,0,tam,,8015,1.0,1.0,onaylanmadı,onaylanmadı,dogru,,1.22
+olm-004,olumsuzluk,v2,0,snapkv,4096,4096,0.8588,0.8854,onaylanmadı,onaylanmadı,dogru,,1.24
+olm-004,olumsuzluk,v2,0,snapkv,2048,2048,0.6597,0.6667,onaylanmadı,onaylanmadı,dogru,,1.23
+olm-004,olumsuzluk,v2,0,snapkv,1024,1024,0.4094,0.2986,haziran ayında,haziran,diger,,1.17
+olm-004,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,haziran ayında 2023 yılında yapılan başvuruya ilişkin soru ve Hazine ve Maliye Bakanı,haziran,diger,,1.58
+olm-004,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,haziran ayında 2023'te,haziran,diger,,1.3
+olm-004,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,haziran ayında 2023'te,haziran,diger,,1.28
+olm-005,olumsuzluk,v1,1,tam,,8012,1.0,,gönderildi,gönderildi,dogru,,1.18
+olm-005,olumsuzluk,v1,1,snapkv,4096,4096,0.8812,,gönderildi,gönderildi,dogru,,1.2
+olm-005,olumsuzluk,v1,1,snapkv,2048,2048,0.7623,,gönderildi,gönderildi,dogru,,1.19
+olm-005,olumsuzluk,v1,1,snapkv,1024,1024,0.6269,,cuma,cuma,diger,,1.12
+olm-005,olumsuzluk,v1,1,streaming,4096,4096,0.0,,günü,günü,diger,,1.11
+olm-005,olumsuzluk,v1,1,streaming,2048,2048,0.0,,günü,günü,diger,,1.1
+olm-005,olumsuzluk,v1,1,streaming,1024,1024,0.0,,günü,günü,diger,,1.09
+olm-005,olumsuzluk,v2,0,tam,,8011,1.0,1.0,göndерilmedi,göndерilmedi,diger,,1.21
+olm-005,olumsuzluk,v2,0,snapkv,4096,4096,0.8915,0.9236,göndерilmedi,göndерilmedi,diger,,1.23
+olm-005,olumsuzluk,v2,0,snapkv,2048,2048,0.7852,0.8299,göndерilmedi,göndерilmedi,diger,,1.22
+olm-005,olumsuzluk,v2,0,snapkv,1024,1024,0.6597,0.7049,gönderilmedi,gönderilmedi,dogru,,1.19
+olm-005,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,günü,günü,diger,,1.11
+olm-005,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,günü,günü,diger,,1.1
+olm-005,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,günü,günü,diger,,1.1
+olm-006,olumsuzluk,v1,1,tam,,8017,1.0,,alındı,alındı,dogru,,1.14
+olm-006,olumsuzluk,v1,1,snapkv,4096,4096,0.8472,,alındı,alındı,dogru,,1.16
+olm-006,olumsuzluk,v1,1,snapkv,2048,2048,0.6786,,alındı,alındı,dogru,,1.15
+olm-006,olumsuzluk,v1,1,snapkv,1024,1024,0.4678,,önceden,önceden,diger,,1.15
+olm-006,olumsuzluk,v1,1,streaming,4096,4096,0.0,,satın alındı,satın,diger,,1.17
+olm-006,olumsuzluk,v1,1,streaming,2048,2048,0.0,,satın almak,satın,diger,,1.14
+olm-006,olumsuzluk,v1,1,streaming,1024,1024,0.0,,satın almak,satın,diger,,1.14
+olm-006,olumsuzluk,v2,0,tam,,8017,1.0,1.0,alınmadı,alınmadı,dogru,,1.16
+olm-006,olumsuzluk,v2,0,snapkv,4096,4096,0.8485,0.9028,alınmadı,alınmadı,dogru,,1.18
+olm-006,olumsuzluk,v2,0,snapkv,2048,2048,0.6778,0.7743,alınmadı,alınmadı,dogru,,1.17
+olm-006,olumsuzluk,v2,0,snapkv,1024,1024,0.4516,0.5382,alınmamış,alınmamış,diger,,1.19
+olm-006,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,satın almak,satın,diger,,1.15
+olm-006,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,satın almak,satın,diger,,1.14
+olm-006,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,satın almak,satın,diger,,1.14
+olm-007,olumsuzluk,v1,1,tam,,8012,1.0,,yatırıldı,yatırıldı,dogru,,1.14
+olm-007,olumsuzluk,v1,1,snapkv,4096,4096,0.8765,,yatırıldı,yatırıldı,dogru,,1.16
+olm-007,olumsuzluk,v1,1,snapkv,2048,2048,0.713,,ocak ayında,ocak,diger,,1.15
+olm-007,olumsuzluk,v1,1,snapkv,1024,1024,0.5027,,ocak ayında,ocak,diger,,1.15
+olm-007,olumsuzluk,v1,1,streaming,4096,4096,0.0,,ocak ayında,ocak,diger,,1.13
+olm-007,olumsuzluk,v1,1,streaming,2048,2048,0.0,,ocak ayında,ocak,diger,,1.12
+olm-007,olumsuzluk,v1,1,streaming,1024,1024,0.0,,ocak ayında,ocak,diger,,1.12
+olm-007,olumsuzluk,v2,0,tam,,8014,1.0,1.0,yatırılmadı,yatırılmadı,dogru,,1.18
+olm-007,olumsuzluk,v2,0,snapkv,4096,4096,0.8166,0.717,yatırılmadı,yatırılmadı,dogru,,1.2
+olm-007,olumsuzluk,v2,0,snapkv,2048,2048,0.6184,0.4288,yatırılmadı,yatırılmadı,dogru,,1.2
+olm-007,olumsuzluk,v2,0,snapkv,1024,1024,0.3971,0.158,ocak ayında,ocak,diger,,1.15
+olm-007,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,ocak ayında,ocak,diger,,1.13
+olm-007,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,ocak ayında,ocak,diger,,1.12
+olm-007,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,ocak ayında,ocak,diger,,1.12
+olm-008,olumsuzluk,v1,1,tam,,8013,1.0,,paket,paket,diger,,1.11
+olm-008,olumsuzluk,v1,1,snapkv,4096,4096,0.8809,,paket,paket,diger,,1.14
+olm-008,olumsuzluk,v1,1,snapkv,2048,2048,0.7247,,paket,paket,diger,,1.13
+olm-008,olumsuzluk,v1,1,snapkv,1024,1024,0.526,,sabah,sabah,diger,,1.15
+olm-008,olumsuzluk,v1,1,streaming,4096,4096,0.0,,sabah,sabah,diger,,1.13
+olm-008,olumsuzluk,v1,1,streaming,2048,2048,0.0,,sabah,sabah,diger,,1.12
+olm-008,olumsuzluk,v1,1,streaming,1024,1024,0.0,,sabah,sabah,diger,,1.11
+olm-008,olumsuzluk,v2,0,tam,,8015,1.0,1.0,açmadı,açmadı,diger,,1.16
+olm-008,olumsuzluk,v2,0,snapkv,4096,4096,0.8591,0.8542,açmadı,açmadı,diger,,1.18
+olm-008,olumsuzluk,v2,0,snapkv,2048,2048,0.6765,0.6597,açmadı,açmadı,diger,,1.17
+olm-008,olumsuzluk,v2,0,snapkv,1024,1024,0.4502,0.3837,sabah saatlerinde açılmadı,sabah,diger,,1.29
+olm-008,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,sabah,sabah,diger,,1.13
+olm-008,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,sabah,sabah,diger,,1.12
+olm-008,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,sabah,sabah,diger,,1.12
+olm-009,olumsuzluk,v1,1,tam,,8018,1.0,,kilitlendi,kilitlendi,dogru,,1.16
+olm-009,olumsuzluk,v1,1,snapkv,4096,4096,0.8319,,kilitlendi,kilitlendi,dogru,,1.18
+olm-009,olumsuzluk,v1,1,snapkv,2048,2048,0.6238,,kilitlendi,kilitlendi,dogru,,1.17
+olm-009,olumsuzluk,v1,1,snapkv,1024,1024,0.4204,,kilitlendi,kilitlendi,dogru,,1.17
+olm-009,olumsuzluk,v1,1,streaming,4096,4096,0.0,,kapısı,kapısı,diger,,1.11
+olm-009,olumsuzluk,v1,1,streaming,2048,2048,0.0,,kapısı,kapısı,diger,,1.1
+olm-009,olumsuzluk,v1,1,streaming,1024,1024,0.0,,kilitli,kilitli,diger,,1.12
+olm-009,olumsuzluk,v2,0,tam,,8018,1.0,1.0,kilitlenmedi,kilitlenmedi,dogru,,1.16
+olm-009,olumsuzluk,v2,0,snapkv,4096,4096,0.8308,0.9549,kilitlenmedi,kilitlenmedi,dogru,,1.18
+olm-009,olumsuzluk,v2,0,snapkv,2048,2048,0.6171,0.8299,kilitlenmedi,kilitlenmedi,dogru,,1.17
+olm-009,olumsuzluk,v2,0,snapkv,1024,1024,0.4076,0.6458,kilitlenmedi,kilitlenmedi,dogru,,1.17
+olm-009,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,kapısı,kapısı,diger,,1.11
+olm-009,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,kapısı,kapısı,diger,,1.1
+olm-009,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,kilitli,kilitli,diger,,1.12
+olm-010,olumsuzluk,v1,1,tam,,8018,1.0,,budandı,budandı,dogru,,1.14
+olm-010,olumsuzluk,v1,1,snapkv,4096,4096,0.8197,,budandı,budandı,dogru,,1.16
+olm-010,olumsuzluk,v1,1,snapkv,2048,2048,0.5685,,budandı,budandı,dogru,,1.15
+olm-010,olumsuzluk,v1,1,snapkv,1024,1024,0.3243,,budanır,budanır,diger,,1.15
+olm-010,olumsuzluk,v1,1,streaming,4096,4096,0.0,,çiçek açar,çiçek,diger,,1.15
+olm-010,olumsuzluk,v1,1,streaming,2048,2048,0.0,,çiçek açar,çiçek,diger,,1.14
+olm-010,olumsuzluk,v1,1,streaming,1024,1024,0.0,,yapraklanmaya başlar,yapraklanmaya,diger,,1.22
+olm-010,olumsuzluk,v2,0,tam,,8019,1.0,1.0,budanmadı,budanmadı,dogru,,1.16
+olm-010,olumsuzluk,v2,0,snapkv,4096,4096,0.8043,0.8333,budanmadı,budanmadı,dogru,,1.18
+olm-010,olumsuzluk,v2,0,snapkv,2048,2048,0.5271,0.4549,budanmadı,budanmadı,dogru,,1.18
+olm-010,olumsuzluk,v2,0,snapkv,1024,1024,0.2869,0.1632,budanmış,budanmış,diger,,1.15
+olm-010,olumsuzluk,v2,0,streaming,4096,4096,0.0,0.0,çiçek açar,çiçek,diger,,1.15
+olm-010,olumsuzluk,v2,0,streaming,2048,2048,0.0,0.0,çiçek açar,çiçek,diger,,1.14
+olm-010,olumsuzluk,v2,0,streaming,1024,1024,0.0,0.0,yapraklanmaya başlar,yapraklanmaya,diger,,1.22
+hal-001,hal_eki,v1,1,tam,,8013,1.0,1.0,depoya,depoya,dogru,,1.14
+hal-001,hal_eki,v1,1,snapkv,4096,4096,0.8545,0.8021,depoya,depoya,dogru,,1.16
+hal-001,hal_eki,v1,1,snapkv,2048,2048,0.7108,0.6111,depoya,depoya,dogru,,1.15
+hal-001,hal_eki,v1,1,snapkv,1024,1024,0.5358,0.3924,Sevkiyat depoya yapıldı.,sevkiyat,diger,,1.29
+hal-001,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,yapıldı,yapıldı,diger,,1.17
+hal-001,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,yapıldı,yapıldı,diger,,1.19
+hal-001,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,yapıldı,yapıldı,diger,,1.18
+hal-001,hal_eki,v2,0,tam,,8014,1.0,1.0,depo'dan,depodan,dogru,,1.16
+hal-001,hal_eki,v2,0,snapkv,4096,4096,0.8456,0.7934,depo'dan,depodan,dogru,,1.18
+hal-001,hal_eki,v2,0,snapkv,2048,2048,0.6866,0.5747,depo'dan,depodan,dogru,,1.17
+hal-001,hal_eki,v2,0,snapkv,1024,1024,0.5082,0.3438,sevkiyat,sevkiyat,diger,,1.17
+hal-001,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,yapıldı,yapıldı,diger,,1.13
+hal-001,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,yapıldı,yapıldı,diger,,1.12
+hal-001,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,yapıldı,yapıldı,diger,,1.12
+hal-002,hal_eki,v1,1,tam,,8013,1.0,1.0,ambara,ambara,dogru,,1.11
+hal-002,hal_eki,v1,1,snapkv,4096,4096,0.8681,0.8299,ambara,ambara,dogru,,1.14
+hal-002,hal_eki,v1,1,snapkv,2048,2048,0.7181,0.6701,ambara,ambara,dogru,,1.13
+hal-002,hal_eki,v1,1,snapkv,1024,1024,0.5378,0.4271,ambaradan,ambaradan,diger,,1.15
+hal-002,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,taşındı,taşındı,diger,,1.13
+hal-002,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-002,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-002,hal_eki,v2,0,tam,,8014,1.0,1.0,ambardan,ambardan,dogru,,1.14
+hal-002,hal_eki,v2,0,snapkv,4096,4096,0.8605,0.8142,ambardan,ambardan,dogru,,1.16
+hal-002,hal_eki,v2,0,snapkv,2048,2048,0.673,0.5781,ambardan,ambardan,dogru,,1.15
+hal-002,hal_eki,v2,0,snapkv,1024,1024,0.4716,0.2969,ambalajlı,ambalajlı,diger,,1.17
+hal-002,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,taşındı,taşındı,diger,,1.13
+hal-002,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-002,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-003,hal_eki,v1,1,tam,,8016,1.0,1.0,arşive,arşive,dogru,,1.14
+hal-003,hal_eki,v1,1,snapkv,4096,4096,0.8515,0.7951,arşive,arşive,dogru,,1.16
+hal-003,hal_eki,v1,1,snapkv,2048,2048,0.6944,0.5208,arşive,arşive,dogru,,1.15
+hal-003,hal_eki,v1,1,snapkv,1024,1024,0.4533,0.184,aktarıldı,aktarıldı,diger,,1.17
+hal-003,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,aktarıldı,aktarıldı,diger,,1.15
+hal-003,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,aktarıldı,aktarıldı,diger,,1.14
+hal-003,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,aktarıldı,aktarıldı,diger,,1.14
+hal-003,hal_eki,v2,0,tam,,8017,1.0,1.0,arşivden,arşivden,dogru,,1.16
+hal-003,hal_eki,v2,0,snapkv,4096,4096,0.8497,0.7882,arşivden,arşivden,dogru,,1.18
+hal-003,hal_eki,v2,0,snapkv,2048,2048,0.6853,0.5347,arşivden,arşivden,dogru,,1.18
+hal-003,hal_eki,v2,0,snapkv,1024,1024,0.4375,0.1979,aktarıldı,aktarıldı,diger,,1.17
+hal-003,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,aktarıldı,aktarıldı,diger,,1.15
+hal-003,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,aktarıldı,aktarıldı,diger,,1.14
+hal-003,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,aktarıldı,aktarıldı,diger,,1.14
+hal-004,hal_eki,v1,1,tam,,8015,1.0,1.0,şantiye,şantiye,kismi,,1.14
+hal-004,hal_eki,v1,1,snapkv,4096,4096,0.8351,0.7083,şantiye,şantiye,kismi,,1.16
+hal-004,hal_eki,v1,1,snapkv,2048,2048,0.6016,0.375,şantiye,şantiye,kismi,,1.15
+hal-004,hal_eki,v1,1,snapkv,1024,1024,0.3611,0.0972,gönderildi,gönderildi,diger,,1.19
+hal-004,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,gönderildi,gönderildi,diger,,1.17
+hal-004,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-004,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-004,hal_eki,v2,0,tam,,8015,1.0,1.0,şantiye,şantiye,kismi,,1.14
+hal-004,hal_eki,v2,0,snapkv,4096,4096,0.8333,0.7014,şantiye,şantiye,kismi,,1.16
+hal-004,hal_eki,v2,0,snapkv,2048,2048,0.5998,0.3472,şantiyeye,şantiyeye,karsi,,1.17
+hal-004,hal_eki,v2,0,snapkv,1024,1024,0.3608,0.0833,gönderildi,gönderildi,diger,,1.19
+hal-004,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,gönderildi,gönderildi,diger,,1.17
+hal-004,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-004,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-005,hal_eki,v1,1,tam,,8014,1.0,1.0,laboratuvara,laboratuvara,dogru,,1.16
+hal-005,hal_eki,v1,1,snapkv,4096,4096,0.8444,0.7153,laboratuvara,laboratuvara,dogru,,1.18
+hal-005,hal_eki,v1,1,snapkv,2048,2048,0.6282,0.3472,getirildi,getirildi,diger,,1.17
+hal-005,hal_eki,v1,1,snapkv,1024,1024,0.4252,0.1181,örnekleri,örnekleri,diger,,1.15
+hal-005,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,getirildi,getirildi,diger,,1.15
+hal-005,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,getirildi,getirildi,diger,,1.14
+hal-005,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,getirildi,getirildi,diger,,1.14
+hal-005,hal_eki,v2,0,tam,,8016,1.0,1.0,laboratuvardan,laboratuvardan,dogru,,1.21
+hal-005,hal_eki,v2,0,snapkv,4096,4096,0.8002,0.625,laboratuvardan,laboratuvardan,dogru,,1.23
+hal-005,hal_eki,v2,0,snapkv,2048,2048,0.5561,0.2396,labaratuvara,labaratuvara,diger,,1.17
+hal-005,hal_eki,v2,0,snapkv,1024,1024,0.3558,0.0469,örnekleri,örnekleri,diger,,1.15
+hal-005,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,getirildi,getirildi,diger,,1.15
+hal-005,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,getirildi,getirildi,diger,,1.14
+hal-005,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,getirildi,getirildi,diger,,1.14
+hal-006,hal_eki,v1,1,tam,,8015,1.0,1.0,kasaya,kasaya,dogru,,1.11
+hal-006,hal_eki,v1,1,snapkv,4096,4096,0.8293,0.7292,kasaya,kasaya,dogru,,1.14
+hal-006,hal_eki,v1,1,snapkv,2048,2048,0.5995,0.3611,kasaya,kasaya,dogru,,1.13
+hal-006,hal_eki,v1,1,snapkv,1024,1024,0.3718,0.1319,başvuru,başvuru,diger,,1.17
+hal-006,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,başka,başka,diger,,1.13
+hal-006,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,başvuru,başvuru,diger,,1.14
+hal-006,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,başvuru,başvuru,diger,,1.14
+hal-006,hal_eki,v2,0,tam,,8015,1.0,1.0,kasadan,kasadan,dogru,,1.11
+hal-006,hal_eki,v2,0,snapkv,4096,4096,0.8209,0.7083,kasadan,kasadan,dogru,,1.14
+hal-006,hal_eki,v2,0,snapkv,2048,2048,0.5755,0.3299,kasadan,kasadan,dogru,,1.13
+hal-006,hal_eki,v2,0,snapkv,1024,1024,0.3559,0.1111,başvuru,başvuru,diger,,1.17
+hal-006,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,başka,başka,diger,,1.13
+hal-006,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,başka,başka,diger,,1.12
+hal-006,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,başvuru,başvuru,diger,,1.14
+hal-007,hal_eki,v1,1,tam,,8013,1.0,1.0,limana,limana,dogru,,1.11
+hal-007,hal_eki,v1,1,snapkv,4096,4096,0.8528,0.809,limana,limana,dogru,,1.14
+hal-007,hal_eki,v1,1,snapkv,2048,2048,0.6597,0.5312,limana,limana,dogru,,1.13
+hal-007,hal_eki,v1,1,snapkv,1024,1024,0.4531,0.2778,taşıtı,taşıtı,diger,,1.15
+hal-007,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,taşıtı,taşıtı,diger,,1.13
+hal-007,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-007,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-007,hal_eki,v2,0,tam,,8013,1.0,1.0,limanından,limanından,diger,,1.14
+hal-007,hal_eki,v2,0,snapkv,4096,4096,0.8531,0.8264,liman,liman,kismi,,1.14
+hal-007,hal_eki,v2,0,snapkv,2048,2048,0.6642,0.5417,limandan,limandan,dogru,,1.13
+hal-007,hal_eki,v2,0,snapkv,1024,1024,0.4535,0.2847,taşıtı,taşıtı,diger,,1.15
+hal-007,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,taşıtı,taşıtı,diger,,1.13
+hal-007,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-007,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,taşındı,taşındı,diger,,1.12
+hal-008,hal_eki,v1,1,tam,,8015,1.0,1.0,otoparka,otoparka,dogru,,1.16
+hal-008,hal_eki,v1,1,snapkv,4096,4096,0.8168,0.5625,otoparka,otoparka,dogru,,1.18
+hal-008,hal_eki,v1,1,snapkv,2048,2048,0.588,0.2153,çekildi,çekildi,diger,,1.15
+hal-008,hal_eki,v1,1,snapkv,1024,1024,0.3678,0.0451,çekildi,çekildi,diger,,1.15
+hal-008,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,çekildi,çekildi,diger,,1.13
+hal-008,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,çekildi,çekildi,diger,,1.12
+hal-008,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,çekildi,çekildi,diger,,1.12
+hal-008,hal_eki,v2,0,tam,,8015,1.0,1.0,otoparktan,otoparktan,dogru,,1.16
+hal-008,hal_eki,v2,0,snapkv,4096,4096,0.8166,0.5764,otoparktan,otoparktan,dogru,,1.18
+hal-008,hal_eki,v2,0,snapkv,2048,2048,0.5851,0.2326,çekildi,çekildi,diger,,1.15
+hal-008,hal_eki,v2,0,snapkv,1024,1024,0.364,0.0451,çekildi,çekildi,diger,,1.15
+hal-008,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,çekildi,çekildi,diger,,1.13
+hal-008,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,çekildi,çekildi,diger,,1.12
+hal-008,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,çekildi,çekildi,diger,,1.12
+hal-009,hal_eki,v1,1,tam,,8014,1.0,1.0,otelle,otelle,diger,,1.11
+hal-009,hal_eki,v1,1,snapkv,4096,4096,0.8422,0.7743,otelle,otelle,diger,,1.14
+hal-009,hal_eki,v1,1,snapkv,2048,2048,0.6222,0.4306,otellerde,otellerde,diger,,1.15
+hal-009,hal_eki,v1,1,snapkv,1024,1024,0.3946,0.1493,otellerde,otellerde,diger,,1.15
+hal-009,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,gönderildi,gönderildi,diger,,1.17
+hal-009,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-009,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-009,hal_eki,v2,0,tam,,8014,1.0,1.0,otelden,otelden,dogru,,1.11
+hal-009,hal_eki,v2,0,snapkv,4096,4096,0.8482,0.7951,otelden,otelden,dogru,,1.14
+hal-009,hal_eki,v2,0,snapkv,2048,2048,0.6424,0.4861,otellerden,otellerden,diger,,1.15
+hal-009,hal_eki,v2,0,snapkv,1024,1024,0.387,0.1389,otobüs,otobüs,diger,,1.15
+hal-009,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,gönderildi,gönderildi,diger,,1.17
+hal-009,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-009,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,gönderildi,gönderildi,diger,,1.16
+hal-010,hal_eki,v1,1,tam,,8014,1.0,1.0,tank,tank,kismi,,1.09
+hal-010,hal_eki,v1,1,snapkv,4096,4096,0.8264,0.6806,tank,tank,kismi,,1.12
+hal-010,hal_eki,v1,1,snapkv,2048,2048,0.6048,0.3264,pompalandı,pompalandı,diger,,1.17
+hal-010,hal_eki,v1,1,snapkv,1024,1024,0.4063,0.0972,pompalandı,pompalandı,diger,,1.17
+hal-010,hal_eki,v1,1,streaming,4096,4096,0.0,0.0,pompalandı,pompalandı,diger,,1.15
+hal-010,hal_eki,v1,1,streaming,2048,2048,0.0,0.0,pompalandı,pompalandı,diger,,1.14
+hal-010,hal_eki,v1,1,streaming,1024,1024,0.0,0.0,pompalandı,pompalandı,diger,,1.14
+hal-010,hal_eki,v2,0,tam,,8014,1.0,1.0,tanktan,tanktan,dogru,,1.11
+hal-010,hal_eki,v2,0,snapkv,4096,4096,0.8093,0.6042,tanktan,tanktan,dogru,,1.14
+hal-010,hal_eki,v2,0,snapkv,2048,2048,0.5818,0.2674,pompalandı,pompalandı,diger,,1.17
+hal-010,hal_eki,v2,0,snapkv,1024,1024,0.3879,0.066,pompalandı,pompalandı,diger,,1.17
+hal-010,hal_eki,v2,0,streaming,4096,4096,0.0,0.0,pompalandı,pompalandı,diger,,1.15
+hal-010,hal_eki,v2,0,streaming,2048,2048,0.0,0.0,pompalandı,pompalandı,diger,,1.14
+hal-010,hal_eki,v2,0,streaming,1024,1024,0.0,0.0,pompalandı,pompalandı,diger,,1.14
+kok-001,kok,v1,1,tam,,8016,1.0,1.0,Bursa'da,bursada,dogru,,1.19
+kok-001,kok,v1,1,snapkv,4096,4096,0.8568,0.8241,Bursa'da,bursada,dogru,,1.2
+kok-001,kok,v1,1,snapkv,2048,2048,0.7145,0.6782,Bursa'da,bursada,dogru,,1.2
+kok-001,kok,v1,1,snapkv,1024,1024,0.4992,0.4016,Bursa'da,bursada,dogru,,1.19
+kok-001,kok,v1,1,streaming,4096,4096,0.0,0.0,yapıldı,yapıldı,diger,,1.13
+kok-001,kok,v1,1,streaming,2048,2048,0.0,0.0,toplanma,toplanma,diger,,1.12
+kok-001,kok,v1,1,streaming,1024,1024,0.0,0.0,toplanma,toplanma,diger,,1.12
+kok-001,kok,v2,0,tam,,8015,1.0,1.0,Bolu,bolu,kismi,,1.12
+kok-001,kok,v2,0,snapkv,4096,4096,0.8663,0.8368,Bolu,bolu,kismi,,1.14
+kok-001,kok,v2,0,snapkv,2048,2048,0.7283,0.7153,Bolu,bolu,kismi,,1.13
+kok-001,kok,v2,0,snapkv,1024,1024,0.5223,0.4358,Bolu,bolu,kismi,,1.13
+kok-001,kok,v2,0,streaming,4096,4096,0.0,0.0,toplanma,toplanma,diger,,1.13
+kok-001,kok,v2,0,streaming,2048,2048,0.0,0.0,toplanma,toplanma,diger,,1.12
+kok-001,kok,v2,0,streaming,1024,1024,0.0,0.0,toplanma,toplanma,diger,,1.12
+kok-002,kok,v1,1,tam,,8013,1.0,1.0,İzmir,izmir,kismi,,1.14
+kok-002,kok,v1,1,snapkv,4096,4096,0.8878,0.8576,İzmir,izmir,kismi,,1.16
+kok-002,kok,v1,1,snapkv,2048,2048,0.766,0.7222,İzmir,izmir,kismi,,1.15
+kok-002,kok,v1,1,snapkv,1024,1024,0.5896,0.4826,İzmir,izmir,kismi,,1.15
+kok-002,kok,v1,1,streaming,4096,4096,0.0,0.0,İzmir,izmir,kismi,,1.13
+kok-002,kok,v1,1,streaming,2048,2048,0.0,0.0,İzmir,izmir,kismi,,1.12
+kok-002,kok,v1,1,streaming,1024,1024,0.0,0.0,İzmir,izmir,kismi,,1.12
+kok-002,kok,v2,0,tam,,8015,1.0,1.0,Edirne'de,edirnede,dogru,,1.18
+kok-002,kok,v2,0,snapkv,4096,4096,0.8704,0.8299,Edirne'de,edirnede,dogru,,1.21
+kok-002,kok,v2,0,snapkv,2048,2048,0.7228,0.6389,Edirne,edirne,kismi,,1.15
+kok-002,kok,v2,0,snapkv,1024,1024,0.511,0.3819,Edirne,edirne,kismi,,1.15
+kok-002,kok,v2,0,streaming,4096,4096,0.0,0.0,İzmir,izmir,diger,,1.13
+kok-002,kok,v2,0,streaming,2048,2048,0.0,0.0,İzmir,izmir,diger,,1.12
+kok-002,kok,v2,0,streaming,1024,1024,0.0,0.0,İzmir,izmir,diger,,1.12
+kok-003,kok,v1,1,tam,,8016,1.0,1.0,Antalya'da,antalyada,dogru,,1.18
+kok-003,kok,v1,1,snapkv,4096,4096,0.8526,0.8102,Antalya'da,antalyada,dogru,,1.2
+kok-003,kok,v1,1,snapkv,2048,2048,0.7054,0.6389,Antalya'da,antalyada,dogru,,1.19
+kok-003,kok,v1,1,snapkv,1024,1024,0.4837,0.3553,Antalya,antalya,kismi,,1.15
+kok-003,kok,v1,1,streaming,4096,4096,0.0,0.0,açıldı,açıldı,diger,,1.15
+kok-003,kok,v1,1,streaming,2048,2048,0.0,0.0,sergisi,sergisi,diger,,1.12
+kok-003,kok,v1,1,streaming,1024,1024,0.0,0.0,sergisi,sergisi,diger,,1.12
+kok-003,kok,v2,0,tam,,8015,1.0,1.0,Adana'da,adanada,dogru,,1.16
+kok-003,kok,v2,0,snapkv,4096,4096,0.8591,0.8212,Adana'da,adanada,dogru,,1.18
+kok-003,kok,v2,0,snapkv,2048,2048,0.728,0.6875,Adana'da,adanada,dogru,,1.17
+kok-003,kok,v2,0,snapkv,1024,1024,0.5055,0.3958,Adana,adana,kismi,,1.13
+kok-003,kok,v2,0,streaming,4096,4096,0.0,0.0,açıldı,açıldı,diger,,1.15
+kok-003,kok,v2,0,streaming,2048,2048,0.0,0.0,sergisi,sergisi,diger,,1.12
+kok-003,kok,v2,0,streaming,1024,1024,0.0,0.0,sergisi,sergisi,diger,,1.12
+kok-004,kok,v1,1,tam,,8014,1.0,1.0,Samsun,samsun,kismi,,1.14
+kok-004,kok,v1,1,snapkv,4096,4096,0.8624,0.8368,Samsun,samsun,kismi,,1.16
+kok-004,kok,v1,1,snapkv,2048,2048,0.7181,0.7025,Samsun,samsun,kismi,,1.15
+kok-004,kok,v1,1,snapkv,1024,1024,0.4656,0.4329,Samsun,samsun,kismi,,1.15
+kok-004,kok,v1,1,streaming,4096,4096,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.37
+kok-004,kok,v1,1,streaming,2048,2048,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.36
+kok-004,kok,v1,1,streaming,1024,1024,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.35
+kok-004,kok,v2,0,tam,,8012,1.0,1.0,Aydın,aydın,kismi,,1.14
+kok-004,kok,v2,0,snapkv,4096,4096,0.8812,0.8646,Aydın,aydın,kismi,,1.16
+kok-004,kok,v2,0,snapkv,2048,2048,0.7361,0.7604,Aydın,aydın,kismi,,1.15
+kok-004,kok,v2,0,snapkv,1024,1024,0.5143,0.5625,Aydın,aydın,kismi,,1.15
+kok-004,kok,v2,0,streaming,4096,4096,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.37
+kok-004,kok,v2,0,streaming,2048,2048,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.36
+kok-004,kok,v2,0,streaming,1024,1024,0.0,0.0,Kongre 1920'de düzenlendi.,kongre,diger,,1.35
+kok-005,kok,v1,1,tam,,8014,1.0,1.0,Kayseri'de,kayseride,dogru,,1.18
+kok-005,kok,v1,1,snapkv,4096,4096,0.8681,0.8519,Kayseri,kayseri,kismi,,1.16
+kok-005,kok,v1,1,snapkv,2048,2048,0.7339,0.7072,Kayseri,kayseri,kismi,,1.15
+kok-005,kok,v1,1,snapkv,1024,1024,0.5303,0.4722,Kayseri'de,kayseride,dogru,,1.19
+kok-005,kok,v1,1,streaming,4096,4096,0.0,0.0,verildi,verildi,diger,,1.13
+kok-005,kok,v1,1,streaming,2048,2048,0.0,0.0,verildi,verildi,diger,,1.12
+kok-005,kok,v1,1,streaming,1024,1024,0.0,0.0,verildi,verildi,diger,,1.12
+kok-005,kok,v2,0,tam,,8014,1.0,1.0,Denizli'de,denizlide,dogru,,1.18
+kok-005,kok,v2,0,snapkv,4096,4096,0.863,0.8391,Denizli'de,denizlide,dogru,,1.2
+kok-005,kok,v2,0,snapkv,2048,2048,0.7361,0.7153,Denizli'de,denizlide,dogru,,1.2
+kok-005,kok,v2,0,snapkv,1024,1024,0.5215,0.4688,Denizli'de,denizlide,dogru,,1.19
+kok-005,kok,v2,0,streaming,4096,4096,0.0,0.0,verildi,verildi,diger,,1.13
+kok-005,kok,v2,0,streaming,2048,2048,0.0,0.0,verildi,verildi,diger,,1.12
+kok-005,kok,v2,0,streaming,1024,1024,0.0,0.0,verildi,verildi,diger,,1.12
+kok-006,kok,v1,1,tam,,8019,1.0,1.0,Trabzon'da,trabzonda,dogru,,1.18
+kok-006,kok,v1,1,snapkv,4096,4096,0.852,0.8171,Trabzon'da,trabzonda,dogru,,1.21
+kok-006,kok,v1,1,snapkv,2048,2048,0.6903,0.6435,Trabzon'da,trabzonda,dogru,,1.2
+kok-006,kok,v1,1,snapkv,1024,1024,0.452,0.3588,Trabzon'da,trabzonda,dogru,,1.19
+kok-006,kok,v1,1,streaming,4096,4096,0.0,0.0,törene,törene,diger,,1.13
+kok-006,kok,v1,1,streaming,2048,2048,0.0,0.0,törene,törene,diger,,1.12
+kok-006,kok,v1,1,streaming,1024,1024,0.0,0.0,törene,törene,diger,,1.12
+kok-006,kok,v2,0,tam,,8019,1.0,1.0,Malatya'da,malatyada,dogru,,1.18
+kok-006,kok,v2,0,snapkv,4096,4096,0.8481,0.8067,Malatya'da,malatyada,dogru,,1.21
+kok-006,kok,v2,0,snapkv,2048,2048,0.674,0.5949,Malatya'da,malatyada,dogru,,1.2
+kok-006,kok,v2,0,snapkv,1024,1024,0.446,0.3449,Malatya,malatya,kismi,,1.15
+kok-006,kok,v2,0,streaming,4096,4096,0.0,0.0,törene,törene,diger,,1.13
+kok-006,kok,v2,0,streaming,2048,2048,0.0,0.0,törene,törene,diger,,1.12
+kok-006,kok,v2,0,streaming,1024,1024,0.0,0.0,törene,törene,diger,,1.12
+kok-007,kok,v1,1,tam,,8013,1.0,1.0,Eskişehir,eskişehir,kismi,,1.14
+kok-007,kok,v1,1,snapkv,4096,4096,0.8694,0.8194,Eskişehir'de,eskişehirde,dogru,,1.21
+kok-007,kok,v1,1,snapkv,2048,2048,0.7229,0.6285,Eskişehir'de,eskişehirde,dogru,,1.2
+kok-007,kok,v1,1,snapkv,1024,1024,0.5337,0.4086,Eskişehir'de,eskişehirde,dogru,,1.19
+kok-007,kok,v1,1,streaming,4096,4096,0.0,0.0,başladı,başladı,diger,,1.13
+kok-007,kok,v1,1,streaming,2048,2048,0.0,0.0,başladı,başladı,diger,,1.12
+kok-007,kok,v1,1,streaming,1024,1024,0.0,0.0,başladı,başladı,diger,,1.12
+kok-007,kok,v2,0,tam,,8012,1.0,1.0,Rize'de,rizede,dogru,,1.16
+kok-007,kok,v2,0,snapkv,4096,4096,0.8893,0.8455,Rize'de,rizede,dogru,,1.18
+kok-007,kok,v2,0,snapkv,2048,2048,0.7485,0.651,Rize'de,rizede,dogru,,1.17
+kok-007,kok,v2,0,snapkv,1024,1024,0.5683,0.4479,Rize'de,rizede,dogru,,1.17
+kok-007,kok,v2,0,streaming,4096,4096,0.0,0.0,başladı,başladı,diger,,1.13
+kok-007,kok,v2,0,streaming,2048,2048,0.0,0.0,başladı,başladı,diger,,1.12
+kok-007,kok,v2,0,streaming,1024,1024,0.0,0.0,başladı,başladı,diger,,1.12
+kok-008,kok,v1,1,tam,,8014,1.0,1.0,Ordu,ordu,kismi,,1.11
+kok-008,kok,v1,1,snapkv,4096,4096,0.8504,0.8628,Ordu,ordu,kismi,,1.14
+kok-008,kok,v1,1,snapkv,2048,2048,0.6651,0.7118,Ordu,ordu,kismi,,1.13
+kok-008,kok,v1,1,snapkv,1024,1024,0.477,0.5677,Ordu,ordu,kismi,,1.13
+kok-008,kok,v1,1,streaming,4096,4096,0.0,0.0,Final maçı **18 Ağustos 2023'te** oynandı.,final,diger,,1.48
+kok-008,kok,v1,1,streaming,2048,2048,0.0,0.0,final maçına,final,diger,,1.12
+kok-008,kok,v1,1,streaming,1024,1024,0.0,0.0,final maçına,final,diger,,1.12
+kok-008,kok,v2,0,tam,,8015,1.0,1.0,Muğla,muğla,kismi,,1.14
+kok-008,kok,v2,0,snapkv,4096,4096,0.8536,0.8507,Muğla,muğla,kismi,,1.16
+kok-008,kok,v2,0,snapkv,2048,2048,0.6487,0.6678,Muğla,muğla,kismi,,1.15
+kok-008,kok,v2,0,snapkv,1024,1024,0.4378,0.4688,Muğla,muğla,kismi,,1.15
+kok-008,kok,v2,0,streaming,4096,4096,0.0,0.0,Final maçı **17 Haziran 2023'te** oynandı.,final,diger,,1.51
+kok-008,kok,v2,0,streaming,2048,2048,0.0,0.0,final maçına,final,diger,,1.12
+kok-008,kok,v2,0,streaming,1024,1024,0.0,0.0,final maçına,final,diger,,1.12
+kok-009,kok,v1,1,tam,,8018,1.0,1.0,Mersin'de,mersinde,dogru,,1.19
+kok-009,kok,v1,1,snapkv,4096,4096,0.8463,0.8241,Mersin'de,mersinde,dogru,,1.21
+kok-009,kok,v1,1,snapkv,2048,2048,0.66,0.6366,Mersin'de,mersinde,dogru,,1.2
+kok-009,kok,v1,1,snapkv,1024,1024,0.4123,0.3646,konseri,konseri,diger,,1.15
+kok-009,kok,v1,1,streaming,4096,4096,0.0,0.0,verildi,verildi,diger,,1.13
+kok-009,kok,v1,1,streaming,2048,2048,0.0,0.0,verildi,verildi,diger,,1.12
+kok-009,kok,v1,1,streaming,1024,1024,0.0,0.0,verildi,verildi,diger,,1.12
+kok-009,kok,v2,0,tam,,8018,1.0,1.0,Düzce'de,düzcede,dogru,,1.18
+kok-009,kok,v2,0,snapkv,4096,4096,0.8477,0.8345,Düzce'de,düzcede,dogru,,1.2
+kok-009,kok,v2,0,snapkv,2048,2048,0.6766,0.6806,Düzce'de,düzcede,dogru,,1.2
+kok-009,kok,v2,0,snapkv,1024,1024,0.4289,0.4225,konseri,konseri,diger,,1.15
+kok-009,kok,v2,0,streaming,4096,4096,0.0,0.0,verildi,verildi,diger,,1.13
+kok-009,kok,v2,0,streaming,2048,2048,0.0,0.0,verildi,verildi,diger,,1.12
+kok-009,kok,v2,0,streaming,1024,1024,0.0,0.0,verildi,verildi,diger,,1.12
+kok-010,kok,v1,1,tam,,8017,1.0,1.0,Hatay'da,hatayda,dogru,,1.16
+kok-010,kok,v1,1,snapkv,4096,4096,0.848,0.8125,Hatay'da,hatayda,dogru,,1.18
+kok-010,kok,v1,1,snapkv,2048,2048,0.6808,0.6372,Hatay,hatay,kismi,,1.13
+kok-010,kok,v1,1,snapkv,1024,1024,0.4273,0.3524,Töreni,töreni,diger,,1.17
+kok-010,kok,v1,1,streaming,4096,4096,0.0,0.0,törende,törende,diger,,1.13
+kok-010,kok,v1,1,streaming,2048,2048,0.0,0.0,törende,törende,diger,,1.12
+kok-010,kok,v1,1,streaming,1024,1024,0.0,0.0,törende,törende,diger,,1.12
+kok-010,kok,v2,0,tam,,8017,1.0,1.0,Manisa'da,manisada,dogru,,1.16
+kok-010,kok,v2,0,snapkv,4096,4096,0.8524,0.8299,Manisa'da,manisada,dogru,,1.18
+kok-010,kok,v2,0,snapkv,2048,2048,0.6912,0.658,Manisa'da,manisada,dogru,,1.18
+kok-010,kok,v2,0,snapkv,1024,1024,0.4325,0.3628,Manisa,manisa,kismi,,1.13
+kok-010,kok,v2,0,streaming,4096,4096,0.0,0.0,törende,törende,diger,,1.13
+kok-010,kok,v2,0,streaming,2048,2048,0.0,0.0,törende,törende,diger,,1.12
+kok-010,kok,v2,0,streaming,1024,1024,0.0,0.0,törende,törende,diger,,1.12
