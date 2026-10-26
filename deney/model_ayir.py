@@ -9,12 +9,14 @@ Kelime soruda geçmez: model cümleyi boşluklu görür, kelimeyi önbellekten b
 Sütunlar:
     cevap         modelin ürettiği ilk satır
     secilen       dogru (bu sürümün kelimesi), karsi (çiftin öbür sürümünün kelimesi) ya da diger
-    kritik_dogru  olumsuzluk: "ma/me" ayrı bir parça olarak var mı, sürüme uygun mu
+    kritik_dogru  (yalnızca --gorev ayir; kelime yanlışsa 0)
+                  olumsuzluk: "ma/me" ayrı bir parça olarak var mı, sürüme uygun mu
                   hal_eki:    son parça bu sürümün eki mi (depo-ya / depo-dan)
                   kok:        ilk parça bu sürümün kökü mü (Bursa / Bolu)
 
 Örnek:
-    python deney/model_ayir.py --ciftler veri/pilot_ciftler_taslak.jsonl --cikti sonuclar/ayir_taslak.csv
+    python deney/model_ayir.py --ciftler veri/pilot_ciftler_taslak.jsonl --gorev bul --cikti sonuclar/bul_taslak.csv
+    python deney/model_ayir.py --ciftler veri/pilot_ciftler_taslak.jsonl --gorev ayir --cikti sonuclar/ayir_taslak.csv
 """
 
 import argparse
@@ -47,15 +49,19 @@ def parcalar(cevap):
     return [normal(p) for p in re.split(r"[-–+]", cevap) if normal(p)]
 
 
-def soru_metni(bosluklu):
-    return (f"\n\nSoru: Metinde şu cümle geçiyor: \"{bosluklu}\" Boşluktaki kelimeyi metinde geçtiği hâliyle yaz "
-            f"ve kök ile eklerine tire koyarak ayır. Örnek: kitap-lar-ı\nYalnızca ayrılmış kelimeyi yaz.")
+def soru_metni(bosluklu, gorev):
+    giris = f"\n\nSoru: Metinde şu cümle geçiyor: \"{bosluklu}\" Boşluğa (___) gelen kelime metinde aynen yazıyor."
+    if gorev == "bul":
+        return giris + "\nBoşluğa gelen kelimeyi metindeki hâliyle yaz. Yalnızca o tek kelimeyi yaz."
+    return (giris + " Cümlede görünen kelimeleri değil, boşluğa gelen kelimeyi kullan."
+            "\nO kelimeyi metindeki hâliyle yaz ve kök ile eklerine tire koyarak ayır "
+            "(örnek biçim: evlerimizden → ev-ler-imiz-den). Yalnızca ayrılmış kelimeyi yaz.")
 
 
-def kritik_dogru(satir, parca, kelimeler):
+def kritik_dogru(satir, parca, secilen):
     kat = satir["kategori"]
-    if not parca:
-        return 0
+    if not parca or secilen == "diger":
+        return 0  # yanlış kelimeyi doğru ayırmak sayılmaz
     if kat == "olumsuzluk":
         return int(any(p in ("ma", "me") for p in parca) == (satir["etiket"] == 0))
     k0, k1 = satir["kritik_aralik"]
@@ -93,6 +99,8 @@ def main():
     ap.add_argument("--baglam", type=int, default=8000)
     ap.add_argument("--yontemler", default="snapkv,streaming")
     ap.add_argument("--butceler", default="512")
+    ap.add_argument("--gorev", choices=["bul", "ayir"], default="bul",
+                    help="bul: yalnızca boşluktaki kelimeyi yazdırır; ayir: kelimeyi kök ve eklerine de ayırtır")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -135,7 +143,7 @@ def main():
             kritik = token_araligi(enc["offset_mapping"], on, kar_bas + k0, kar_bas + k1)
         ids = torch.tensor([enc["input_ids"]], device=model.device)
         k_len = ids.shape[1]
-        q = torch.tensor([tok.encode(soru_metni(bosluklu) + soru_eki, add_special_tokens=False)], device=model.device)
+        q = torch.tensor([tok.encode(soru_metni(bosluklu, args.gorev) + soru_eki, add_special_tokens=False)], device=model.device)
 
         for yontem, butce in kosullar:
             kayit = {}
@@ -147,6 +155,8 @@ def main():
             kalan = cache.get_seq_length()
             cevap = uret(model, tok, cache, k_len, q)
             parca = parcalar(cevap)
+            if args.gorev == "bul":
+                parca = [normal(cevap.split()[0])] if cevap.split() else []
             kelime = "".join(parca)
             secilen = "dogru" if kelime == kelimeler[satir["surum"]] else "karsi" if kelime == kelimeler[karsi] else "diger"
             yazici.writerow({
@@ -154,11 +164,11 @@ def main():
                 "etiket": satir["etiket"], "yontem": yontem, "butce": butce or "", "kalan_token": kalan,
                 "igne_tutulan": oran(kayit, "igne"), "kritik_tutulan": oran(kayit, "kritik") if kritik else "",
                 "cevap": cevap, "kelime": kelime, "secilen": secilen,
-                "kritik_dogru": kritik_dogru(satir, parca, kelimeler), "sure_sn": round(time.time() - t, 2),
+                "kritik_dogru": kritik_dogru(satir, parca, secilen) if args.gorev == "ayir" else "", "sure_sn": round(time.time() - t, 2),
             })
             dosya.flush()
             print(f"{satir['cift_id']} {satir['surum']} {yontem:<9} {butce or '':<4} {secilen:<5} "
-                  f"kritik_dogru={kritik_dogru(satir, parca, kelimeler)} cevap={cevap}")
+                  f"cevap={cevap}")
             del cache
     dosya.close()
 
@@ -168,8 +178,8 @@ def main():
     for yontem, butce in kosullar:
         alt = [x for x in r if x["yontem"] == yontem and x["butce"] == str(butce or "")]
         print(f"{yontem} {butce or ''}: doğru kelime {sum(x['secilen'] == 'dogru' for x in alt)}/{len(alt)}, "
-              f"karşı sürüm {sum(x['secilen'] == 'karsi' for x in alt)}, "
-              f"doğru ayırma {sum(x['kritik_dogru'] == '1' for x in alt)}/{len(alt)}")
+              f"karşı sürüm {sum(x['secilen'] == 'karsi' for x in alt)}"
+              + (f", doğru ayırma {sum(x['kritik_dogru'] == '1' for x in alt)}/{len(alt)}" if args.gorev == "ayir" else ""))
 
 
 if __name__ == "__main__":
