@@ -1,0 +1,421 @@
+cift_id,kategori,surum,etiket,kosul,katmanlar,silinen_sayi,silinen_metin,p_dogru,p_secenek0,kutle,dogru_mu
+olm-001,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-001,olumsuzluk,v1,1,fark,hepsi,2, öd|endi,1.0,1.0,1.0,1
+olm-001,olumsuzluk,v1,1,govde,hepsi,0,,1.0,1.0,1.0,1
+olm-001,olumsuzluk,v1,1,kelime,hepsi,2, öd|endi,1.0,1.0,1.0,1
+olm-001,olumsuzluk,v1,1,fark_sonrasi,hepsi,3, öd|endi|.,0.3929,0.3929,1.0,0
+olm-001,olumsuzluk,v1,1,igne,hepsi,7, F|atura| mart| ayında| öd|endi|.,0.0384,0.0384,1.0,0
+olm-001,olumsuzluk,v1,1,rastgele,hepsi,2,,1.0,1.0,1.0,1
+olm-001,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-001,olumsuzluk,v2,0,fark,hepsi,3, ö|den|medi,0.9615,0.0385,1.0,1
+olm-001,olumsuzluk,v2,0,govde,hepsi,0,,1.0,0.0,1.0,1
+olm-001,olumsuzluk,v2,0,kelime,hepsi,3, ö|den|medi,0.9615,0.0385,1.0,1
+olm-001,olumsuzluk,v2,0,fark_sonrasi,hepsi,4, ö|den|medi|.,0.9853,0.0147,1.0,1
+olm-001,olumsuzluk,v2,0,igne,hepsi,8, F|atura| mart| ayında| ö|den|medi|.,0.9945,0.0055,1.0,1
+olm-001,olumsuzluk,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+olm-002,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-002,olumsuzluk,v1,1,fark,hepsi,1,du,1.0,1.0,1.0,1
+olm-002,olumsuzluk,v1,1,govde,hepsi,2, kur|ul,1.0,1.0,1.0,1
+olm-002,olumsuzluk,v1,1,kelime,hepsi,3, kur|ul|du,1.0,1.0,1.0,1
+olm-002,olumsuzluk,v1,1,fark_sonrasi,hepsi,2,du|.,0.9996,0.9996,1.0,1
+olm-002,olumsuzluk,v1,1,igne,hepsi,16, Se|ç|im| sand|ıkl|arı| ok|ul| bah|ç|es|ine| kur|ul|du|.,0.0004,0.0004,1.0,0
+olm-002,olumsuzluk,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+olm-002,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-002,olumsuzluk,v2,0,fark,hepsi,2,mad|ı,0.9999,0.0001,1.0,1
+olm-002,olumsuzluk,v2,0,govde,hepsi,2, kur|ul,1.0,0.0,1.0,1
+olm-002,olumsuzluk,v2,0,kelime,hepsi,4, kur|ul|mad|ı,1.0,0.0,1.0,1
+olm-002,olumsuzluk,v2,0,fark_sonrasi,hepsi,3,mad|ı|.,0.9989,0.0011,1.0,1
+olm-002,olumsuzluk,v2,0,igne,hepsi,17, Se|ç|im| sand|ıkl|arı| ok|ul| bah|ç|es|ine| kur|ul|mad|ı|.,0.9999,0.0001,1.0,1
+olm-002,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+olm-003,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-003,olumsuzluk,v1,1,fark,hepsi,1,aland,1.0,1.0,1.0,1
+olm-003,olumsuzluk,v1,1,govde,hepsi,3, im|z|ı,1.0,1.0,1.0,1
+olm-003,olumsuzluk,v1,1,kelime,hepsi,4, im|z|aland|ı,0.9708,0.9708,1.0,1
+olm-003,olumsuzluk,v1,1,fark_sonrasi,hepsi,3,aland|ı|.,0.9928,0.9928,1.0,1
+olm-003,olumsuzluk,v1,1,igne,hepsi,13, Söz|leşme| d|ün| öğ|led|en| sonra| im|z|aland|ı|.,0.0029,0.0029,1.0,0
+olm-003,olumsuzluk,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+olm-003,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-003,olumsuzluk,v2,0,fark,hepsi,2,alan|mad,1.0,0.0,1.0,1
+olm-003,olumsuzluk,v2,0,govde,hepsi,3, im|z|ı,1.0,0.0,1.0,1
+olm-003,olumsuzluk,v2,0,kelime,hepsi,5, im|z|alan|mad|ı,0.9999,0.0001,1.0,1
+olm-003,olumsuzluk,v2,0,fark_sonrasi,hepsi,4,alan|mad|ı|.,0.9799,0.0201,1.0,1
+olm-003,olumsuzluk,v2,0,igne,hepsi,14, Söz|leşme| d|ün| öğ|led|en| sonra| im|z|alan|mad|ı|.,0.9999,0.0001,1.0,1
+olm-003,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+olm-004,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-004,olumsuzluk,v1,1,fark,hepsi,1,landı,1.0,1.0,1.0,1
+olm-004,olumsuzluk,v1,1,govde,hepsi,2, on|ay,1.0,1.0,1.0,1
+olm-004,olumsuzluk,v1,1,kelime,hepsi,3, on|ay|landı,0.991,0.991,1.0,1
+olm-004,olumsuzluk,v1,1,fark_sonrasi,hepsi,2,landı|.,0.999,0.999,1.0,1
+olm-004,olumsuzluk,v1,1,igne,hepsi,10, Baş|v|uru| haz|iran| ayında| on|ay|landı|.,0.0058,0.0058,1.0,0
+olm-004,olumsuzluk,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+olm-004,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-004,olumsuzluk,v2,0,fark,hepsi,3,lan|mad|ı,0.9595,0.0405,1.0,1
+olm-004,olumsuzluk,v2,0,govde,hepsi,2, on|ay,1.0,0.0,1.0,1
+olm-004,olumsuzluk,v2,0,kelime,hepsi,5, on|ay|lan|mad|ı,1.0,0.0,1.0,1
+olm-004,olumsuzluk,v2,0,fark_sonrasi,hepsi,4,lan|mad|ı|.,0.4497,0.5503,1.0,0
+olm-004,olumsuzluk,v2,0,igne,hepsi,12, Baş|v|uru| haz|iran| ayında| on|ay|lan|mad|ı|.,0.9928,0.0072,1.0,1
+olm-004,olumsuzluk,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+olm-005,olumsuzluk,v1,1,tam,hepsi,0,,0.9996,0.9996,1.0,1
+olm-005,olumsuzluk,v1,1,fark,hepsi,3, gönder|ild|i,0.5543,0.5543,1.0,1
+olm-005,olumsuzluk,v1,1,govde,hepsi,0,,0.9996,0.9996,1.0,1
+olm-005,olumsuzluk,v1,1,kelime,hepsi,3, gönder|ild|i,0.5543,0.5543,1.0,1
+olm-005,olumsuzluk,v1,1,fark_sonrasi,hepsi,4, gönder|ild|i|.,0.0389,0.0389,1.0,0
+olm-005,olumsuzluk,v1,1,igne,hepsi,9, R|apor| cum|a| günü| gönder|ild|i|.,0.0002,0.0002,1.0,0
+olm-005,olumsuzluk,v1,1,rastgele,hepsi,3,,0.9997,0.9997,1.0,1
+olm-005,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-005,olumsuzluk,v2,0,fark,hepsi,2, gönderil|medi,1.0,0.0,1.0,1
+olm-005,olumsuzluk,v2,0,govde,hepsi,0,,1.0,0.0,1.0,1
+olm-005,olumsuzluk,v2,0,kelime,hepsi,2, gönderil|medi,1.0,0.0,1.0,1
+olm-005,olumsuzluk,v2,0,fark_sonrasi,hepsi,3, gönderil|medi|.,0.9996,0.0004,1.0,1
+olm-005,olumsuzluk,v2,0,igne,hepsi,8, R|apor| cum|a| günü| gönderil|medi|.,0.9998,0.0002,1.0,1
+olm-005,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+olm-006,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v1,1,fark,hepsi,2, al|ınd,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v1,1,govde,hepsi,1,ı,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v1,1,kelime,hepsi,3, al|ınd|ı,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v1,1,fark_sonrasi,hepsi,4, al|ınd|ı|.,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v1,1,igne,hepsi,14, B|ilet|ler| bir| ha|ft|a| ö|nc|eden| al|ınd|ı|.,0.0004,0.0004,1.0,0
+olm-006,olumsuzluk,v1,1,rastgele,hepsi,2,,1.0,1.0,1.0,1
+olm-006,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-006,olumsuzluk,v2,0,fark,hepsi,2, alın|mad,1.0,0.0,1.0,1
+olm-006,olumsuzluk,v2,0,govde,hepsi,1,ı,0.3671,0.6329,1.0,0
+olm-006,olumsuzluk,v2,0,kelime,hepsi,3, alın|mad|ı,0.0001,0.9999,1.0,0
+olm-006,olumsuzluk,v2,0,fark_sonrasi,hepsi,4, alın|mad|ı|.,0.0,1.0,1.0,0
+olm-006,olumsuzluk,v2,0,igne,hepsi,14, B|ilet|ler| bir| ha|ft|a| ö|nc|eden| alın|mad|ı|.,0.9987,0.0013,1.0,1
+olm-006,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+olm-007,olumsuzluk,v1,1,tam,hepsi,0,,0.998,0.998,1.0,1
+olm-007,olumsuzluk,v1,1,fark,hepsi,1,ıldı,0.8832,0.8832,1.0,1
+olm-007,olumsuzluk,v1,1,govde,hepsi,2, yat|ır,0.999,0.999,1.0,1
+olm-007,olumsuzluk,v1,1,kelime,hepsi,3, yat|ır|ıldı,0.5725,0.5725,1.0,1
+olm-007,olumsuzluk,v1,1,fark_sonrasi,hepsi,2,ıldı|.,0.3146,0.3146,1.0,0
+olm-007,olumsuzluk,v1,1,igne,hepsi,9, K|ira| oc|ak| ayında| yat|ır|ıldı|.,0.0002,0.0002,1.0,0
+olm-007,olumsuzluk,v1,1,rastgele,hepsi,1,,0.998,0.998,1.0,1
+olm-007,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-007,olumsuzluk,v2,0,fark,hepsi,3,ılm|ad|ı,1.0,0.0,1.0,1
+olm-007,olumsuzluk,v2,0,govde,hepsi,2, yat|ır,1.0,0.0,1.0,1
+olm-007,olumsuzluk,v2,0,kelime,hepsi,5, yat|ır|ılm|ad|ı,1.0,0.0,1.0,1
+olm-007,olumsuzluk,v2,0,fark_sonrasi,hepsi,4,ılm|ad|ı|.,0.9698,0.0302,1.0,1
+olm-007,olumsuzluk,v2,0,igne,hepsi,11, K|ira| oc|ak| ayında| yat|ır|ılm|ad|ı|.,0.9998,0.0002,1.0,1
+olm-007,olumsuzluk,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+olm-008,olumsuzluk,v1,1,tam,hepsi,0,,0.9999,0.9999,1.0,1
+olm-008,olumsuzluk,v1,1,fark,hepsi,1,ıldı,0.9997,0.9997,1.0,1
+olm-008,olumsuzluk,v1,1,govde,hepsi,1, aç,1.0,1.0,1.0,1
+olm-008,olumsuzluk,v1,1,kelime,hepsi,2, aç|ıldı,0.9997,0.9997,1.0,1
+olm-008,olumsuzluk,v1,1,fark_sonrasi,hepsi,2,ıldı|.,0.9945,0.9945,1.0,1
+olm-008,olumsuzluk,v1,1,igne,hepsi,10, Pak|et| sab|ah| saat|ler|inde| aç|ıldı|.,0.0622,0.0622,1.0,0
+olm-008,olumsuzluk,v1,1,rastgele,hepsi,1,,0.9999,0.9999,1.0,1
+olm-008,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-008,olumsuzluk,v2,0,fark,hepsi,3,ılm|ad|ı,0.6458,0.3542,1.0,1
+olm-008,olumsuzluk,v2,0,govde,hepsi,1, aç,1.0,0.0,1.0,1
+olm-008,olumsuzluk,v2,0,kelime,hepsi,4, aç|ılm|ad|ı,0.8341,0.1659,1.0,1
+olm-008,olumsuzluk,v2,0,fark_sonrasi,hepsi,4,ılm|ad|ı|.,0.0608,0.9392,1.0,0
+olm-008,olumsuzluk,v2,0,igne,hepsi,12, Pak|et| sab|ah| saat|ler|inde| aç|ılm|ad|ı|.,0.9605,0.0395,1.0,1
+olm-008,olumsuzluk,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+olm-009,olumsuzluk,v1,1,fark,hepsi,1,ld,1.0,1.0,1.0,1
+olm-009,olumsuzluk,v1,1,govde,hepsi,3, dağı|tı|ı,1.0,1.0,1.0,1
+olm-009,olumsuzluk,v1,1,kelime,hepsi,4, dağı|tı|ld|ı,1.0,1.0,1.0,1
+olm-009,olumsuzluk,v1,1,fark_sonrasi,hepsi,3,ld|ı|.,0.9999,0.9999,1.0,1
+olm-009,olumsuzluk,v1,1,igne,hepsi,15, Yard|ım| kol|iler|i| ha|ft|a| son|u| dağı|tı|ld|ı|.,0.0,0.0,1.0,0
+olm-009,olumsuzluk,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+olm-009,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v2,0,fark,hepsi,2,lm|ad,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v2,0,govde,hepsi,3, dağı|tı|ı,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v2,0,kelime,hepsi,5, dağı|tı|lm|ad|ı,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v2,0,fark_sonrasi,hepsi,4,lm|ad|ı|.,0.9975,0.0025,1.0,1
+olm-009,olumsuzluk,v2,0,igne,hepsi,16, Yard|ım| kol|iler|i| ha|ft|a| son|u| dağı|tı|lm|ad|ı|.,1.0,0.0,1.0,1
+olm-009,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v1,1,tam,hepsi,0,,0.5433,0.5433,1.0,1
+olm-010,olumsuzluk,v1,1,fark,hepsi,1,du,0.0061,0.0061,1.0,0
+olm-010,olumsuzluk,v1,1,govde,hepsi,1, dur,0.8353,0.8353,1.0,1
+olm-010,olumsuzluk,v1,1,kelime,hepsi,2, dur|du,0.0292,0.0292,1.0,0
+olm-010,olumsuzluk,v1,1,fark_sonrasi,hepsi,2,du|.,0.0018,0.0018,1.0,0
+olm-010,olumsuzluk,v1,1,igne,hepsi,10, Fab|rik|ad|aki| üretim| d|ün| dur|du|.,0.0,0.0,1.0,0
+olm-010,olumsuzluk,v1,1,rastgele,hepsi,1,,0.4251,0.4251,1.0,0
+olm-010,olumsuzluk,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,fark,hepsi,2,mad|ı,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,govde,hepsi,1, dur,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,kelime,hepsi,3, dur|mad|ı,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,fark_sonrasi,hepsi,3,mad|ı|.,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,igne,hepsi,11, Fab|rik|ad|aki| üretim| d|ün| dur|mad|ı|.,1.0,0.0,1.0,1
+olm-010,olumsuzluk,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+hal-001,hal_eki,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+hal-001,hal_eki,v1,1,fark,hepsi,1,oya,0.9999,0.9999,1.0,1
+hal-001,hal_eki,v1,1,govde,hepsi,1, dep,1.0,1.0,1.0,1
+hal-001,hal_eki,v1,1,kelime,hepsi,2, dep|oya,0.9999,0.9999,1.0,1
+hal-001,hal_eki,v1,1,fark_sonrasi,hepsi,5,oya| yapı|ld|ı|.,0.9926,0.9926,1.0,1
+hal-001,hal_eki,v1,1,igne,hepsi,10, Se|v|ki|yat| dep|oya| yapı|ld|ı|.,0.9025,0.9025,1.0,1
+hal-001,hal_eki,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+hal-001,hal_eki,v2,0,tam,hepsi,0,,0.9974,0.0026,1.0,1
+hal-001,hal_eki,v2,0,fark,hepsi,2,od|an,0.002,0.998,1.0,0
+hal-001,hal_eki,v2,0,govde,hepsi,1, dep,0.998,0.002,1.0,1
+hal-001,hal_eki,v2,0,kelime,hepsi,3, dep|od|an,0.0009,0.9991,1.0,0
+hal-001,hal_eki,v2,0,fark_sonrasi,hepsi,6,od|an| yapı|ld|ı|.,0.0122,0.9878,1.0,0
+hal-001,hal_eki,v2,0,igne,hepsi,11, Se|v|ki|yat| dep|od|an| yapı|ld|ı|.,0.0975,0.9025,1.0,0
+hal-001,hal_eki,v2,0,rastgele,hepsi,2,,0.9957,0.0043,1.0,1
+hal-002,hal_eki,v1,1,tam,hepsi,0,,0.9987,0.9987,1.0,1
+hal-002,hal_eki,v1,1,fark,hepsi,2, am|bara,0.9908,0.9908,1.0,1
+hal-002,hal_eki,v1,1,govde,hepsi,0,,0.9987,0.9987,1.0,1
+hal-002,hal_eki,v1,1,kelime,hepsi,2, am|bara,0.9908,0.9908,1.0,1
+hal-002,hal_eki,v1,1,fark_sonrasi,hepsi,7, am|bara| ta|ş|ınd|ı|.,0.5,0.5,1.0,0
+hal-002,hal_eki,v1,1,igne,hepsi,10, Mal|zem|eler| am|bara| ta|ş|ınd|ı|.,0.5612,0.5612,1.0,1
+hal-002,hal_eki,v1,1,rastgele,hepsi,2,,0.999,0.999,1.0,1
+hal-002,hal_eki,v2,0,tam,hepsi,0,,0.5739,0.4261,1.0,1
+hal-002,hal_eki,v2,0,fark,hepsi,3, amb|ard|an,0.3671,0.6329,1.0,0
+hal-002,hal_eki,v2,0,govde,hepsi,0,,0.5739,0.4261,1.0,1
+hal-002,hal_eki,v2,0,kelime,hepsi,3, amb|ard|an,0.3671,0.6329,1.0,0
+hal-002,hal_eki,v2,0,fark_sonrasi,hepsi,8, amb|ard|an| ta|ş|ınd|ı|.,0.4689,0.5311,1.0,0
+hal-002,hal_eki,v2,0,igne,hepsi,11, Mal|zem|eler| amb|ard|an| ta|ş|ınd|ı|.,0.4388,0.5612,1.0,0
+hal-002,hal_eki,v2,0,rastgele,hepsi,3,,0.6112,0.3888,1.0,1
+hal-003,hal_eki,v1,1,tam,hepsi,0,,0.9997,0.9997,1.0,1
+hal-003,hal_eki,v1,1,fark,hepsi,1,ive,0.9974,0.9974,1.0,1
+hal-003,hal_eki,v1,1,govde,hepsi,2, ar|ş,0.9998,0.9998,1.0,1
+hal-003,hal_eki,v1,1,kelime,hepsi,3, ar|ş|ive,0.9957,0.9957,1.0,1
+hal-003,hal_eki,v1,1,fark_sonrasi,hepsi,6,ive| akt|arı|ld|ı|.,0.8384,0.8384,1.0,1
+hal-003,hal_eki,v1,1,igne,hepsi,13, E|ski| dos|y|alar| ar|ş|ive| akt|arı|ld|ı|.,0.9388,0.9388,1.0,1
+hal-003,hal_eki,v1,1,rastgele,hepsi,1,,0.9998,0.9998,1.0,1
+hal-003,hal_eki,v2,0,tam,hepsi,0,,0.9853,0.0147,1.0,1
+hal-003,hal_eki,v2,0,fark,hepsi,2,iv|den,0.3656,0.6344,1.0,0
+hal-003,hal_eki,v2,0,govde,hepsi,2, ar|ş,0.9621,0.0379,1.0,1
+hal-003,hal_eki,v2,0,kelime,hepsi,4, ar|ş|iv|den,0.3887,0.6113,1.0,0
+hal-003,hal_eki,v2,0,fark_sonrasi,hepsi,7,iv|den| akt|arı|ld|ı|.,0.252,0.748,1.0,0
+hal-003,hal_eki,v2,0,igne,hepsi,14, E|ski| dos|y|alar| ar|ş|iv|den| akt|arı|ld|ı|.,0.0756,0.9244,1.0,0
+hal-003,hal_eki,v2,0,rastgele,hepsi,2,,0.9853,0.0147,1.0,1
+hal-004,hal_eki,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+hal-004,hal_eki,v1,1,fark,hepsi,1,eye,1.0,1.0,1.0,1
+hal-004,hal_eki,v1,1,govde,hepsi,3, ş|anti|y,1.0,1.0,1.0,1
+hal-004,hal_eki,v1,1,kelime,hepsi,4, ş|anti|y|eye,1.0,1.0,1.0,1
+hal-004,hal_eki,v1,1,fark_sonrasi,hepsi,5,eye| gönder|ild|i|.,0.999,0.999,1.0,1
+hal-004,hal_eki,v1,1,igne,hepsi,12, Tek|nik| e|kip| ş|anti|y|eye| gönder|ild|i|.,0.9433,0.9433,1.0,1
+hal-004,hal_eki,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+hal-004,hal_eki,v2,0,tam,hepsi,0,,0.5477,0.4523,1.0,1
+hal-004,hal_eki,v2,0,fark,hepsi,1,eden,0.0,1.0,1.0,0
+hal-004,hal_eki,v2,0,govde,hepsi,3, ş|anti|y,0.6887,0.3113,1.0,1
+hal-004,hal_eki,v2,0,kelime,hepsi,4, ş|anti|y|eden,0.0001,0.9999,1.0,0
+hal-004,hal_eki,v2,0,fark_sonrasi,hepsi,5,eden| gönder|ild|i|.,0.001,0.999,1.0,0
+hal-004,hal_eki,v2,0,igne,hepsi,12, Tek|nik| e|kip| ş|anti|y|eden| gönder|ild|i|.,0.0566,0.9434,1.0,0
+hal-004,hal_eki,v2,0,rastgele,hepsi,1,,0.5379,0.4621,1.0,1
+hal-005,hal_eki,v1,1,tam,hepsi,0,,0.5477,0.5477,1.0,1
+hal-005,hal_eki,v1,1,fark,hepsi,2,atu|vara,0.5055,0.5055,1.0,1
+hal-005,hal_eki,v1,1,govde,hepsi,1, labor,0.53,0.53,1.0,1
+hal-005,hal_eki,v1,1,kelime,hepsi,3, labor|atu|vara,0.5032,0.5032,1.0,1
+hal-005,hal_eki,v1,1,fark_sonrasi,hepsi,7,atu|vara| get|ir|ild|i|.,0.5,0.5,1.0,0
+hal-005,hal_eki,v1,1,igne,hepsi,11, Su| örnek|leri| labor|atu|vara| get|ir|ild|i|.,0.3723,0.3723,1.0,0
+hal-005,hal_eki,v1,1,rastgele,hepsi,2,,0.574,0.574,1.0,1
+hal-005,hal_eki,v2,0,tam,hepsi,0,,0.5477,0.4523,1.0,1
+hal-005,hal_eki,v2,0,fark,hepsi,4,at|uv|ard|an,0.4997,0.5003,1.0,0
+hal-005,hal_eki,v2,0,govde,hepsi,1, labor,0.53,0.47,1.0,1
+hal-005,hal_eki,v2,0,kelime,hepsi,5, labor|at|uv|ard|an,0.4995,0.5005,1.0,0
+hal-005,hal_eki,v2,0,fark_sonrasi,hepsi,9,at|uv|ard|an| get|ir|ild|i|.,0.4965,0.5035,1.0,0
+hal-005,hal_eki,v2,0,igne,hepsi,13, Su| örnek|leri| labor|at|uv|ard|an| get|ir|ild|i|.,0.6899,0.3101,1.0,1
+hal-005,hal_eki,v2,0,rastgele,hepsi,4,,0.5477,0.4523,1.0,1
+hal-006,hal_eki,v1,1,tam,hepsi,0,,0.9998,0.9998,1.0,1
+hal-006,hal_eki,v1,1,fark,hepsi,1,aya,0.9957,0.9957,1.0,1
+hal-006,hal_eki,v1,1,govde,hepsi,1, kas,0.9997,0.9997,1.0,1
+hal-006,hal_eki,v1,1,kelime,hepsi,2, kas|aya,0.9974,0.9974,1.0,1
+hal-006,hal_eki,v1,1,fark_sonrasi,hepsi,6,aya| akt|arı|ld|ı|.,0.9453,0.9453,1.0,1
+hal-006,hal_eki,v1,1,igne,hepsi,12, Ba|ğ|ış| paras|ı| kas|aya| akt|arı|ld|ı|.,0.8973,0.8973,1.0,1
+hal-006,hal_eki,v1,1,rastgele,hepsi,1,,0.9996,0.9996,1.0,1
+hal-006,hal_eki,v2,0,tam,hepsi,0,,0.9992,0.0008,1.0,1
+hal-006,hal_eki,v2,0,fark,hepsi,1,adan,0.3133,0.6867,1.0,0
+hal-006,hal_eki,v2,0,govde,hepsi,1, kas,0.999,0.001,1.0,1
+hal-006,hal_eki,v2,0,kelime,hepsi,2, kas|adan,0.2505,0.7495,1.0,0
+hal-006,hal_eki,v2,0,fark_sonrasi,hepsi,6,adan| akt|arı|ld|ı|.,0.0887,0.9113,1.0,0
+hal-006,hal_eki,v2,0,igne,hepsi,12, Ba|ğ|ış| paras|ı| kas|adan| akt|arı|ld|ı|.,0.1531,0.8469,1.0,0
+hal-006,hal_eki,v2,0,rastgele,hepsi,1,,0.9992,0.0008,1.0,1
+hal-007,hal_eki,v1,1,tam,hepsi,0,,0.9992,0.9992,1.0,1
+hal-007,hal_eki,v1,1,fark,hepsi,1,ula,0.993,0.993,1.0,1
+hal-007,hal_eki,v1,1,govde,hepsi,1, ok,0.9999,0.9999,1.0,1
+hal-007,hal_eki,v1,1,kelime,hepsi,2, ok|ula,0.9995,0.9995,1.0,1
+hal-007,hal_eki,v1,1,fark_sonrasi,hepsi,6,ula| ta|ş|ınd|ı|.,0.6651,0.6651,1.0,1
+hal-007,hal_eki,v1,1,igne,hepsi,10, Kit|ap|lar| ok|ula| ta|ş|ınd|ı|.,0.8783,0.8783,1.0,1
+hal-007,hal_eki,v1,1,rastgele,hepsi,1,,0.9988,0.9988,1.0,1
+hal-007,hal_eki,v2,0,tam,hepsi,0,,0.9996,0.0004,1.0,1
+hal-007,hal_eki,v2,0,fark,hepsi,2,ul|dan,0.8395,0.1605,1.0,1
+hal-007,hal_eki,v2,0,govde,hepsi,1, ok,0.998,0.002,1.0,1
+hal-007,hal_eki,v2,0,kelime,hepsi,3, ok|ul|dan,0.8654,0.1346,1.0,1
+hal-007,hal_eki,v2,0,fark_sonrasi,hepsi,7,ul|dan| ta|ş|ınd|ı|.,0.5284,0.4716,1.0,1
+hal-007,hal_eki,v2,0,igne,hepsi,11, Kit|ap|lar| ok|ul|dan| ta|ş|ınd|ı|.,0.2484,0.7516,1.0,0
+hal-007,hal_eki,v2,0,rastgele,hepsi,2,,0.9995,0.0005,1.0,1
+hal-008,hal_eki,v1,1,tam,hepsi,0,,0.9708,0.9708,1.0,1
+hal-008,hal_eki,v1,1,fark,hepsi,1,a,0.9257,0.9257,1.0,1
+hal-008,hal_eki,v1,1,govde,hepsi,3, o|top|ark,0.9587,0.9587,1.0,1
+hal-008,hal_eki,v1,1,kelime,hepsi,4, o|top|ark|a,0.5144,0.5144,1.0,1
+hal-008,hal_eki,v1,1,fark_sonrasi,hepsi,5,a| çek|ild|i|.,0.5923,0.5923,1.0,1
+hal-008,hal_eki,v1,1,igne,hepsi,12, Serv|is| araç|ları| o|top|ark|a| çek|ild|i|.,0.1854,0.1854,1.0,0
+hal-008,hal_eki,v1,1,rastgele,hepsi,1,,0.9657,0.9657,1.0,1
+hal-008,hal_eki,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+hal-008,hal_eki,v2,0,fark,hepsi,1,tan,0.9511,0.0489,1.0,1
+hal-008,hal_eki,v2,0,govde,hepsi,3, o|top|ark,1.0,0.0,1.0,1
+hal-008,hal_eki,v2,0,kelime,hepsi,4, o|top|ark|tan,0.9605,0.0395,1.0,1
+hal-008,hal_eki,v2,0,fark_sonrasi,hepsi,5,tan| çek|ild|i|.,0.4388,0.5612,1.0,0
+hal-008,hal_eki,v2,0,igne,hepsi,12, Serv|is| araç|ları| o|top|ark|tan| çek|ild|i|.,0.8146,0.1854,1.0,1
+hal-008,hal_eki,v2,0,rastgele,hepsi,1,,1.0,0.0,1.0,1
+hal-009,hal_eki,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+hal-009,hal_eki,v1,1,fark,hepsi,2, o|tele,1.0,1.0,1.0,1
+hal-009,hal_eki,v1,1,govde,hepsi,0,,1.0,1.0,1.0,1
+hal-009,hal_eki,v1,1,kelime,hepsi,2, o|tele,1.0,1.0,1.0,1
+hal-009,hal_eki,v1,1,fark_sonrasi,hepsi,7, o|tele| götür|ü|ld|ü|.,0.743,0.743,1.0,1
+hal-009,hal_eki,v1,1,igne,hepsi,11, Kon|uk| hey|et| o|tele| götür|ü|ld|ü|.,0.8853,0.8853,1.0,1
+hal-009,hal_eki,v1,1,rastgele,hepsi,2,,1.0,1.0,1.0,1
+hal-009,hal_eki,v2,0,tam,hepsi,0,,0.6952,0.3048,1.0,1
+hal-009,hal_eki,v2,0,fark,hepsi,2, ot|elden,0.0321,0.9679,1.0,0
+hal-009,hal_eki,v2,0,govde,hepsi,0,,0.6952,0.3048,1.0,1
+hal-009,hal_eki,v2,0,kelime,hepsi,2, ot|elden,0.0321,0.9679,1.0,0
+hal-009,hal_eki,v2,0,fark_sonrasi,hepsi,7, ot|elden| götür|ü|ld|ü|.,0.5,0.5,1.0,0
+hal-009,hal_eki,v2,0,igne,hepsi,11, Kon|uk| hey|et| ot|elden| götür|ü|ld|ü|.,0.1841,0.8159,1.0,0
+hal-009,hal_eki,v2,0,rastgele,hepsi,2,,0.6889,0.3111,1.0,1
+hal-010,hal_eki,v1,1,tam,hepsi,0,,0.5594,0.5594,1.0,1
+hal-010,hal_eki,v1,1,fark,hepsi,1,a,0.6598,0.6598,1.0,1
+hal-010,hal_eki,v1,1,govde,hepsi,1, tank,0.5299,0.5299,1.0,1
+hal-010,hal_eki,v1,1,kelime,hepsi,2, tank|a,0.5064,0.5064,1.0,1
+hal-010,hal_eki,v1,1,fark_sonrasi,hepsi,5,a| pomp|aland|ı|.,0.7313,0.7313,1.0,1
+hal-010,hal_eki,v1,1,igne,hepsi,11, Ya|ğ|mur| su|yu| tank|a| pomp|aland|ı|.,0.4388,0.4388,1.0,0
+hal-010,hal_eki,v1,1,rastgele,hepsi,1,,0.5594,0.5594,1.0,1
+hal-010,hal_eki,v2,0,tam,hepsi,0,,0.7808,0.2192,1.0,1
+hal-010,hal_eki,v2,0,fark,hepsi,1,tan,0.4539,0.5461,1.0,0
+hal-010,hal_eki,v2,0,govde,hepsi,1, tank,0.9259,0.0741,1.0,1
+hal-010,hal_eki,v2,0,kelime,hepsi,2, tank|tan,0.5,0.5,1.0,0
+hal-010,hal_eki,v2,0,fark_sonrasi,hepsi,5,tan| pomp|aland|ı|.,0.2998,0.7002,1.0,0
+hal-010,hal_eki,v2,0,igne,hepsi,11, Ya|ğ|mur| su|yu| tank|tan| pomp|aland|ı|.,0.5554,0.4446,1.0,1
+hal-010,hal_eki,v2,0,rastgele,hepsi,1,,0.7495,0.2505,1.0,1
+kok-001,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-001,kok,v1,1,fark,hepsi,3, B|urs|a,0.9621,0.9621,1.0,1
+kok-001,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-001,kok,v1,1,kelime,hepsi,5, B|urs|a|'d|a,0.5186,0.5186,1.0,1
+kok-001,kok,v1,1,fark_sonrasi,hepsi,9, B|urs|a|'d|a| yapı|ld|ı|.,0.6302,0.6302,1.0,1
+kok-001,kok,v1,1,igne,hepsi,13, Top|l|ant|ı| B|urs|a|'d|a| yapı|ld|ı|.,0.6862,0.6862,1.0,1
+kok-001,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-001,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-001,kok,v2,0,fark,hepsi,2, Bol|u,1.0,0.0,1.0,1
+kok-001,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-001,kok,v2,0,kelime,hepsi,4, Bol|u|'d|a,1.0,0.0,1.0,1
+kok-001,kok,v2,0,fark_sonrasi,hepsi,8, Bol|u|'d|a| yapı|ld|ı|.,0.9988,0.0012,1.0,1
+kok-001,kok,v2,0,igne,hepsi,12, Top|l|ant|ı| Bol|u|'d|a| yapı|ld|ı|.,0.998,0.002,1.0,1
+kok-001,kok,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+kok-002,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-002,kok,v1,1,fark,hepsi,1, İzmir,1.0,1.0,1.0,1
+kok-002,kok,v1,1,govde,hepsi,2,'d|e,1.0,1.0,1.0,1
+kok-002,kok,v1,1,kelime,hepsi,3, İzmir|'d|e,0.5476,0.5476,1.0,1
+kok-002,kok,v1,1,fark_sonrasi,hepsi,6, İzmir|'d|e| aç|ıldı|.,0.7795,0.7795,1.0,1
+kok-002,kok,v1,1,igne,hepsi,10, Kit|ap| fu|arı| İzmir|'d|e| aç|ıldı|.,0.5,0.5,1.0,0
+kok-002,kok,v1,1,rastgele,hepsi,1,,1.0,1.0,1.0,1
+kok-002,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-002,kok,v2,0,fark,hepsi,3, Ed|ir|ne,1.0,0.0,1.0,1
+kok-002,kok,v2,0,govde,hepsi,2,'d|e,1.0,0.0,1.0,1
+kok-002,kok,v2,0,kelime,hepsi,5, Ed|ir|ne|'d|e,1.0,0.0,1.0,1
+kok-002,kok,v2,0,fark_sonrasi,hepsi,8, Ed|ir|ne|'d|e| aç|ıldı|.,0.9763,0.0237,1.0,1
+kok-002,kok,v2,0,igne,hepsi,12, Kit|ap| fu|arı| Ed|ir|ne|'d|e| aç|ıldı|.,0.9506,0.0494,1.0,1
+kok-002,kok,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+kok-003,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-003,kok,v1,1,fark,hepsi,3, Ant|aly|a,1.0,1.0,1.0,1
+kok-003,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-003,kok,v1,1,kelime,hepsi,5, Ant|aly|a|'d|a,1.0,1.0,1.0,1
+kok-003,kok,v1,1,fark_sonrasi,hepsi,8, Ant|aly|a|'d|a| aç|ıldı|.,0.9999,0.9999,1.0,1
+kok-003,kok,v1,1,igne,hepsi,13, Res|im| ser|g|isi| Ant|aly|a|'d|a| aç|ıldı|.,0.7808,0.7808,1.0,1
+kok-003,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-003,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-003,kok,v2,0,fark,hepsi,2, Ad|ana,0.0916,0.9084,1.0,0
+kok-003,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-003,kok,v2,0,kelime,hepsi,4, Ad|ana|'d|a,0.0,1.0,1.0,0
+kok-003,kok,v2,0,fark_sonrasi,hepsi,7, Ad|ana|'d|a| aç|ıldı|.,0.0008,0.9992,1.0,0
+kok-003,kok,v2,0,igne,hepsi,12, Res|im| ser|g|isi| Ad|ana|'d|a| aç|ıldı|.,0.4528,0.5472,1.0,0
+kok-003,kok,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
+kok-004,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-004,kok,v1,1,fark,hepsi,3, S|ams|un,0.9757,0.9757,1.0,1
+kok-004,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-004,kok,v1,1,kelime,hepsi,5, S|ams|un|'d|a,0.9957,0.9957,1.0,1
+kok-004,kok,v1,1,fark_sonrasi,hepsi,9, S|ams|un|'d|a| düzen|l|endi|.,0.9973,0.9973,1.0,1
+kok-004,kok,v1,1,igne,hepsi,11, Kong|re| S|ams|un|'d|a| düzen|l|endi|.,1.0,1.0,1.0,1
+kok-004,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-004,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-004,kok,v2,0,fark,hepsi,1, Aydın,1.0,0.0,1.0,1
+kok-004,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-004,kok,v2,0,kelime,hepsi,3, Aydın|'d|a,0.0116,0.9884,1.0,0
+kok-004,kok,v2,0,fark_sonrasi,hepsi,7, Aydın|'d|a| düzen|l|endi|.,0.0118,0.9882,1.0,0
+kok-004,kok,v2,0,igne,hepsi,9, Kong|re| Aydın|'d|a| düzen|l|endi|.,0.0,1.0,1.0,0
+kok-004,kok,v2,0,rastgele,hepsi,1,,1.0,0.0,1.0,1
+kok-005,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-005,kok,v1,1,fark,hepsi,3, Kay|ser|i,1.0,1.0,1.0,1
+kok-005,kok,v1,1,govde,hepsi,2,'d|e,1.0,1.0,1.0,1
+kok-005,kok,v1,1,kelime,hepsi,5, Kay|ser|i|'d|e,1.0,1.0,1.0,1
+kok-005,kok,v1,1,fark_sonrasi,hepsi,9, Kay|ser|i|'d|e| ver|ild|i|.,0.6534,0.6534,1.0,1
+kok-005,kok,v1,1,igne,hepsi,11, Sem|iner| Kay|ser|i|'d|e| ver|ild|i|.,0.7023,0.7023,1.0,1
+kok-005,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-005,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-005,kok,v2,0,fark,hepsi,3, Den|iz|li,1.0,0.0,1.0,1
+kok-005,kok,v2,0,govde,hepsi,2,'d|e,1.0,0.0,1.0,1
+kok-005,kok,v2,0,kelime,hepsi,5, Den|iz|li|'d|e,0.9998,0.0002,1.0,1
+kok-005,kok,v2,0,fark_sonrasi,hepsi,9, Den|iz|li|'d|e| ver|ild|i|.,0.9971,0.0029,1.0,1
+kok-005,kok,v2,0,igne,hepsi,11, Sem|iner| Den|iz|li|'d|e| ver|ild|i|.,0.9787,0.0213,1.0,1
+kok-005,kok,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+kok-006,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-006,kok,v1,1,fark,hepsi,3, Tr|ab|zon,0.9958,0.9958,1.0,1
+kok-006,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-006,kok,v1,1,kelime,hepsi,5, Tr|ab|zon|'d|a,0.9025,0.9025,1.0,1
+kok-006,kok,v1,1,fark_sonrasi,hepsi,9, Tr|ab|zon|'d|a| yapı|ld|ı|.,0.1389,0.1389,1.0,0
+kok-006,kok,v1,1,igne,hepsi,16, Me|z|uni|yet| tö|ren|i| Tr|ab|zon|'d|a| yapı|ld|ı|.,0.0145,0.0145,1.0,0
+kok-006,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-006,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-006,kok,v2,0,fark,hepsi,3, Mal|at|ya,0.4807,0.5193,1.0,0
+kok-006,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-006,kok,v2,0,kelime,hepsi,5, Mal|at|ya|'d|a,0.1041,0.8959,1.0,0
+kok-006,kok,v2,0,fark_sonrasi,hepsi,9, Mal|at|ya|'d|a| yapı|ld|ı|.,0.9144,0.0856,1.0,1
+kok-006,kok,v2,0,igne,hepsi,16, Me|z|uni|yet| tö|ren|i| Mal|at|ya|'d|a| yapı|ld|ı|.,0.9933,0.0067,1.0,1
+kok-006,kok,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+kok-007,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-007,kok,v1,1,fark,hepsi,4, K|üt|ah|ya,0.1414,0.1414,1.0,0
+kok-007,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-007,kok,v1,1,kelime,hepsi,6, K|üt|ah|ya|'d|a,0.0327,0.0327,1.0,0
+kok-007,kok,v1,1,fark_sonrasi,hepsi,8, K|üt|ah|ya|'d|a| başladı|.,0.3696,0.3696,1.0,0
+kok-007,kok,v1,1,igne,hepsi,11, Dil| kurs|u| K|üt|ah|ya|'d|a| başladı|.,0.4388,0.4388,1.0,0
+kok-007,kok,v1,1,rastgele,hepsi,4,,1.0,1.0,1.0,1
+kok-007,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-007,kok,v2,0,fark,hepsi,4, Er|z|ur|um,0.9942,0.0058,1.0,1
+kok-007,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-007,kok,v2,0,kelime,hepsi,6, Er|z|ur|um|'d|a,0.982,0.018,1.0,1
+kok-007,kok,v2,0,fark_sonrasi,hepsi,8, Er|z|ur|um|'d|a| başladı|.,0.7043,0.2957,1.0,1
+kok-007,kok,v2,0,igne,hepsi,11, Dil| kurs|u| Er|z|ur|um|'d|a| başladı|.,0.6651,0.3349,1.0,1
+kok-007,kok,v2,0,rastgele,hepsi,4,,1.0,0.0,1.0,1
+kok-008,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-008,kok,v1,1,fark,hepsi,2, Or|du,0.0,0.0,1.0,0
+kok-008,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-008,kok,v1,1,kelime,hepsi,4, Or|du|'d|a,0.0,0.0,1.0,0
+kok-008,kok,v1,1,fark_sonrasi,hepsi,9, Or|du|'d|a| o|yn|and|ı|.,0.0004,0.0004,1.0,0
+kok-008,kok,v1,1,igne,hepsi,11, Final| maçı| Or|du|'d|a| o|yn|and|ı|.,0.001,0.001,1.0,0
+kok-008,kok,v1,1,rastgele,hepsi,2,,1.0,1.0,1.0,1
+kok-008,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-008,kok,v2,0,fark,hepsi,3, Mu|ğ|la,1.0,0.0,1.0,1
+kok-008,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-008,kok,v2,0,kelime,hepsi,5, Mu|ğ|la|'d|a,1.0,0.0,1.0,1
+kok-008,kok,v2,0,fark_sonrasi,hepsi,10, Mu|ğ|la|'d|a| o|yn|and|ı|.,0.9999,0.0001,1.0,1
+kok-008,kok,v2,0,igne,hepsi,12, Final| maçı| Mu|ğ|la|'d|a| o|yn|and|ı|.,0.999,0.001,1.0,1
+kok-008,kok,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+kok-009,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-009,kok,v1,1,fark,hepsi,3, M|ers|in,1.0,1.0,1.0,1
+kok-009,kok,v1,1,govde,hepsi,2,'d|e,1.0,1.0,1.0,1
+kok-009,kok,v1,1,kelime,hepsi,5, M|ers|in|'d|e,0.9994,0.9994,1.0,1
+kok-009,kok,v1,1,fark_sonrasi,hepsi,9, M|ers|in|'d|e| ver|ild|i|.,0.623,0.623,1.0,1
+kok-009,kok,v1,1,igne,hepsi,15, Açık| h|ava| kon|ser|i| M|ers|in|'d|e| ver|ild|i|.,0.5879,0.5879,1.0,1
+kok-009,kok,v1,1,rastgele,hepsi,3,,1.0,1.0,1.0,1
+kok-009,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-009,kok,v2,0,fark,hepsi,3, D|üz|ce,0.5481,0.4519,1.0,1
+kok-009,kok,v2,0,govde,hepsi,2,'d|e,1.0,0.0,1.0,1
+kok-009,kok,v2,0,kelime,hepsi,5, D|üz|ce|'d|e,0.4846,0.5154,1.0,0
+kok-009,kok,v2,0,fark_sonrasi,hepsi,9, D|üz|ce|'d|e| ver|ild|i|.,0.8612,0.1388,1.0,1
+kok-009,kok,v2,0,igne,hepsi,15, Açık| h|ava| kon|ser|i| D|üz|ce|'d|e| ver|ild|i|.,0.8086,0.1914,1.0,1
+kok-009,kok,v2,0,rastgele,hepsi,3,,1.0,0.0,1.0,1
+kok-010,kok,v1,1,tam,hepsi,0,,1.0,1.0,1.0,1
+kok-010,kok,v1,1,fark,hepsi,2, Hat|ay,0.9972,0.9972,1.0,1
+kok-010,kok,v1,1,govde,hepsi,2,'d|a,1.0,1.0,1.0,1
+kok-010,kok,v1,1,kelime,hepsi,4, Hat|ay|'d|a,0.4132,0.4132,1.0,0
+kok-010,kok,v1,1,fark_sonrasi,hepsi,8, Hat|ay|'d|a| yapı|ld|ı|.,0.022,0.022,1.0,0
+kok-010,kok,v1,1,igne,hepsi,14, Ö|d|ül| tö|ren|i| Hat|ay|'d|a| yapı|ld|ı|.,0.0049,0.0049,1.0,0
+kok-010,kok,v1,1,rastgele,hepsi,2,,1.0,1.0,1.0,1
+kok-010,kok,v2,0,tam,hepsi,0,,1.0,0.0,1.0,1
+kok-010,kok,v2,0,fark,hepsi,2, Man|isa,1.0,0.0,1.0,1
+kok-010,kok,v2,0,govde,hepsi,2,'d|a,1.0,0.0,1.0,1
+kok-010,kok,v2,0,kelime,hepsi,4, Man|isa|'d|a,0.9957,0.0043,1.0,1
+kok-010,kok,v2,0,fark_sonrasi,hepsi,8, Man|isa|'d|a| yapı|ld|ı|.,0.9941,0.0059,1.0,1
+kok-010,kok,v2,0,igne,hepsi,14, Ö|d|ül| tö|ren|i| Man|isa|'d|a| yapı|ld|ı|.,0.9977,0.0023,1.0,1
+kok-010,kok,v2,0,rastgele,hepsi,2,,1.0,0.0,1.0,1
