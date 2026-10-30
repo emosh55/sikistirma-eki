@@ -203,6 +203,9 @@ def main():
 
     dosya.close()
     print(f"bitti: {time.time() - t0:.0f} sn, en yüksek GPU bellek {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+    # Notebook'ta %run ile art arda çalıştırınca GPU belleği bir sonrakine kalsın
+    del model
+    torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":
