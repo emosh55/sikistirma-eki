@@ -136,7 +136,11 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 ### H2 (2 – 8 Kasım): altyapı ve şablonlar
 
-- [ ] ⚡ Pilot bulgularının temiz TBMM samanlıklarıyla tekrarı (`analiz/uc_secenek_temiz.ipynb`): 30 çift, her çift farklı bir belgede
+- [x] ⚡ Pilot bulgularının temiz TBMM samanlıklarıyla tekrarı (`analiz/uc_secenek_temiz.ipynb`, `analiz/temiz_tarama.ipynb`): sonuç `pilot_karari.md` bölüm 7 (D8–D11)
+- [ ] ⚡ **Zorla morfem bölme kapı testi** (`analiz/bolme_kapi.ipynb`): ek kendi token'ı olunca tam önbellekte doğruluk korunuyor mu? Geçerse "bölme türü" ana deneye faktör olarak girer ([araştırma notu](notlar/arastirma_iyilestirme.md) bölüm 1)
+- [ ] ⚡ **Token düzeyi tutulma kaydı** (`analiz/token_kayit.ipynb`): 54 belge, iğnesiz, SnapKV/Knorm/ExpectedAttention. Ana madencilik setinin hamı (araştırma notu bölüm 3)
+- [ ] Token setine biçimbilim özellikleri: zeyrek (Zemberek'in Python sürümü) ile ek türü, sözcük türü, kök/ek token'ı; karakter konumuyla eşleme
+- [ ] 3 kök çiftinin tam önbellekte "yok" demesinin nedeni (iğnenin çevresine bak)
 - [ ] ⚡ `deney/ana.py`: tek ön dolum (prefill), çok bütçe, çok yöntem (bkz. [Bölüm 8](#8-zaman-ve-bellek-tasarrufu))
   - C şıkkının yeri de döner (A/B iki sıra × C başta/sonda = 4 sıra)
   - `fark_sonrasi_tutulan` kaydı
@@ -153,6 +157,8 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 ### H3 (9 – 15 Kasım): veri seti ve ön kayıt
 
+- [ ] **TBMM yerinde oylama sonuçları seti:** "...önergesi kabul edilmiştir / edilmemiştir" cümleleri, metne ekleme yapmadan soru (araştırma notu bölüm 2)
+- [ ] TurBLiMP fiil listesi: hangi fiil hangi hali alır; hal eki şablonlarında fiil–hal karışıklığını ayırmak için
 - [ ] Çiftler şablonlardan üretilir, şablonlar **önce** eğitim / geliştirme / test olarak ayrılır (sızıntı önlemi)
 - [ ] ⚡ Tam önbellek ve iğnesiz eleme koşusu (K3): tam önbellekte yanlış ya da iğnesiz tahmin edilebilen çiftler kurala göre çıkar
 - [ ] İngilizce çiftler: olumsuzluk (paid / not paid) ve yön (to / from the depot). Türkçedeki hal eki karşılaştırmasının doğrudan karşılığı
@@ -172,6 +178,9 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 ### H5 (23 – 29 Kasım): madencilik ve müdahale
 
 - [ ] `analiz/madencilik.ipynb`: ders listesinin 16 adımı (bkz. [Bölüm 7](#7-veri-madenciliği-planı))
+- [ ] Token düzeyi model: konum ve sıklık sabitken ek taşıyan token'lar daha çok mu atılıyor? Lojistik regresyon + gradyan artırma, belge bazında gruplu CV, SHAP, Apriori
+- [ ] Çift düzeyi **kırılma bütçesi** (cevabın ilk bozulduğu bütçe) hedefi ve hata profillerine göre kümeleme
+- [ ] ⚡ **KV takası** (yalnız hal eki, morfem bölmeyle): yalnız ek token'ı / ek + sonrası takas → doğrudan ve toplam etki
 - [ ] ⚡ Müdahale: **kelime-duyarlı sıkıştırma** (bir kelimenin bir token'ı tutuluyorsa diğerleri de tutulur) ile SnapKV ve ChunkKV'nin aynı bütçede karşılaştırması
 
 ### H6 (30 Kasım – 6 Aralık): genelleme ve bonuslar
@@ -180,6 +189,8 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - [ ] ⚡ İkinci alan: Resmî Gazete samanlığı (öneride vardı)
 - [ ] ⚡ **Doğal iğne:** 50 çift, TBMM'den alınmış gerçek cümlelerle ("... Komisyona gönderilmiştir" / "Komisyondan ..."). Yapay iğneyle aynı sonucu veriyor mu? Yapay cümlenin metinde "sırıtması" sonucu etkiliyor mu?
 - [ ] Alternatif dil karşılaştırması (küçük): aynı TBMM samanlığının İngilizce çevirisi. İçerik sabit kalır, yalnız dil değişir
+- [ ] ⚡ **Belebele (Türkçe, 900 soru):** pasaj başka pasajların arasına gömülür; cevabı eke bağlı sorular ayrı raporlanır (dış geçerlilik)
+- [ ] ⚡ Bonus: **ek koruma** (ek token'larını korumaya alan basit kural); hata düşüyor mu?
 - [ ] ⚡ Bonus: KV nicemleme (4 bit). Silme yerine "gürültü" ekin üzerinde aynı etkiyi yapıyor mu?
 
 ### H7 – H8 (7 – 20 Aralık): kapanış
