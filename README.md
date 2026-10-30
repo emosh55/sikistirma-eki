@@ -95,7 +95,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - **A/B sorusunda gizli bir yatkınlık vardı.** Bilgi yokken model hep "ödenmedi" diyordu. Bu yüzden "ödenmedi" cevabının hafızadan mı tahminden mi geldiği ayırt edilemiyordu. Üç seçenekli soru bunu çözdü: iğnesiz çalıştırmalarda 30/30 "metinde yok".
 - **Hal ekinde ek kayboluyor, ama bulgu önce şişkin çıktı.** İlk pilot samanlığı (`tbmm-ornek-01`) içindekiler sayfasıyla başlıyordu ve iğne orada göze batıyordu. Aynı 30 çift 30 farklı temiz TBMM belgesinde tekrar edildi (`analiz/temiz_tarama.ipynb`):
   - Soru sıkıştırmadan sonra sorulduğunda SnapKV iğneyi çok daha erken atıyor. 4096'da iğne_tutulan 0,85'ten 0,40'a düştü ve cevapların çoğu "yok".
-  - Ek kaybı ("karşı") 8K'da 5120–6144 bütçesinde ortaya çıkıyor. Hal ekindeki karşı cevapların hepsi "-den → -e" yönünde, pilottaki gibi; ama yalnızca 7 satır.
+  - Ek kaybı ("karşı") 8K'da 5120–6144 bütçesinde ortaya çıkıyor. Hal ekindeki karşı cevapların hepsi "-den → -e" yönünde, pilottaki gibi; ama yalnızca 8 satır (5 çift).
   - Soru sıkıştırmadan önce verilince SnapKV 512 bütçede bile tam önbellekle aynı cevabı veriyor (53/60).
 - **Olumsuzlukta ek tek başına kaybolmuyor.** Bilgi cümleye yayılıyor. Hedefli silmede yalnızca "-me" parçaları silinince cevap değişmiyor, sonraki token'lar da silinince değişiyor. Kısmi tutulmada birkaç kez ters yönde hata var: "ödendi" yerine "ödenmedi" (olumsuzluk ekleniyor).
 - **Kökte bilgi topluca gidiyor** (temiz samanlıkta "karşı" 0). 3 kök çifti tam önbellekte bile "yok" diyor; seçenek kelimeleri samanlıkta geçmiyor, neden açık. K3 kuralıyla elenirler.

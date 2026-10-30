@@ -92,7 +92,7 @@ Pilot samanlığı `tbmm-ornek-01` içindekiler sayfasıyla başlıyordu. Aynı 
 | 2048 | 2 | 0 | 58 | 0,11 | 0,67 |
 | 1024 ve altı | 0 | 0 | 60 | ≤0,03 | ≤0,45 |
 
-- Hal ekinde karşı: 7 satır (4096: 1, 5120: 3, 6144: 3; 7168'de bir tane daha), hepsi v2 ("-den" yerine "-e"). Yön pilotla aynı, sayı küçük.
+- Hal ekinde karşı: 8 satır (4096: 1, 5120: 3, 6144: 3, 7168: 1), 5 çiftte, hepsi v2 ("-den" yerine "-e"). Yön pilotla aynı, sayı küçük.
 - Olumsuzlukta karşı: 3 satır, hepsi v1 ("ödendi" yerine "ödenmedi"). Kısmi tutulmada model olumsuzluğa kayıyor; A/B'deki yatkınlıkla tutarlı.
 - Kökte karşı: 0.
 - Tam önbellek 54/60 (bir olumsuzluk satırında karşı, 3 kök çiftinin iki sürümünde de "yok"). Seçenek kelimeleri bu samanlıklarda hiç geçmiyor (0); dikkat dağıtıcı açıklaması tutmadı. Bu çiftler K3 kuralıyla elenir; neden ayrıca incelenecek.
