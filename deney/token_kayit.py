@@ -102,7 +102,7 @@ def main():
         belgeler = args.belgeler.split(",")
     else:
         k = pd.read_csv(args.kunye)
-        belgeler = k[k["dahil"]]["belge_id"].tolist()
+        belgeler = k[k["dahil"] == True]["belge_id"].tolist()
 
     tok = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype="auto", device_map="auto").eval()
