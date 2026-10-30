@@ -71,3 +71,22 @@ Token düzeyi analizde (`analiz/token_ek.ipynb`) 54 belgenin hepsine bakılarak 
 | H-T5 SnapKV, -den < -e | −0,049 [−0,080, −0,018] | 19/27 | 0,0089 | doğrulandı |
 
 H-T2'nin etkisi keşiftekinin beşte biri (−0,074 → −0,016). H-T3'ün etkisi yarıdan biraz büyük (−0,084 → −0,049).
+
+## Sonuç (birincil): iki yıl, 48 belge, 4096 bütçe
+
+60 birleşim örneklendi: 27/5'ten 33, 28/4'ten 27. Filtreden geçen 48 belge kaldı (27/5'ten 21, 28/4'ten 27). Çıkarılan 12 belgenin 10'unda oturum başı bulunamadı, 2'si kısaydı. Analiz kodu ön kayıttakiyle aynı.
+
+| Hipotez | Keşif (54 belge) | Doğrulama: fark [%95 GA] | Eksi belge | p (Holm) | Karar |
+| --- | --- | --- | --- | --- | --- |
+| H-T1 Knorm, ekli | −0,092 | −0,098 [−0,102, −0,094] | 48/48 | 1,8e-14 | doğrulandı |
+| H-T2 SnapKV, olumsuzluk | −0,074 | −0,022 [−0,042, −0,001] | 32/48 | 0,017 | doğrulandı, **etki küçüldü** (keşfin %30'u) |
+| H-T3 ExpectedAttention, olumsuzluk | −0,084 | −0,052 [−0,066, −0,038] | 44/48 | 5,8e-09 | doğrulandı |
+| H-T4 ExpectedAttention, -den < -e | −0,092 | −0,085 [−0,102, −0,067] | 45/48 | 3,9e-11 | doğrulandı |
+| H-T5 SnapKV, -den < -e | −0,058 | −0,050 [−0,072, −0,028] | 34/48 | 0,00015 | doğrulandı |
+
+Yalnız 27/5 (21 belge) ayrı bakıldığında da beş hipotez aynı yönde ve Holm sonrası anlamlı.
+
+**Okuma.**
+- Ayrılma halinin (-den) yönelme haline (-e) göre daha az tutulması iki dikkat tabanlı yöntemde ve iki ayrı yasama döneminde tekrarlandı. Etki büyüklüğü keşifteki kadar.
+- Olumsuzluk ekinin daha az tutulması ExpectedAttention'da sağlam. SnapKV'de de var, ama küçük.
+- Knorm ekli token'ların hepsini daha az tutuyor. Bu ek türüne özgü değil, yönteme özgü.

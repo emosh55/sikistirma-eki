@@ -100,6 +100,11 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - **Olumsuzlukta ek tek başına kaybolmuyor.** Bilgi cümleye yayılıyor. Hedefli silmede yalnızca "-me" parçaları silinince cevap değişmiyor, sonraki token'lar da silinince değişiyor. Kısmi tutulmada birkaç kez ters yönde hata var: "ödendi" yerine "ödenmedi" (olumsuzluk ekleniyor).
 - **Kökte bilgi topluca gidiyor** (temiz samanlıkta "karşı" 0). 3 kök çifti tam önbellekte bile "yok" diyor; seçenek kelimeleri samanlıkta geçmiyor, neden açık. K3 kuralıyla elenirler.
 
+- **Token düzeyinde, gerçek metinde (iğnesiz) ön kayıtlı doğrulama.** 54 belgede keşfedilen 5 fark, hiç bakılmamış 48 yeni belgede (27/5 ve 28/4) önceden yazılmış testlerle sınandı; beşi de doğrulandı (`notlar/token_onkayit.md`).
+  - ExpectedAttention ve SnapKV "-den" ekli token'ları "-e" ekli token'lardan sırasıyla 8,5 ve 5 puan daha az tutuyor (4096 bütçe, aynı kelime içi konum). Bu, iğne deneyindeki "-den → -e" hatalarının mekanizması.
+  - Olumsuzluk eki ExpectedAttention'da 5 puan, SnapKV'de 2 puan daha az tutuluyor. SnapKV etkisi keşfe göre küçüldü.
+  - Knorm ekli token'ların hepsini ~10 puan daha az tutuyor.
+
 Şimdilik başlıktaki soruya cevabımız: **"Soruyu bilmeyen sıkıştırma çoğu zaman cümleyi bütünüyle siliyor. Ek, yalnızca iğnenin kısmen tutulduğu dar bir bütçe aralığında tek başına kayboluyor; bu da en çok hal ekinde ve '-den → -e' yönünde."** Ayrıntı: `notlar/pilot_karari.md` bölüm 7.
 
 ---
