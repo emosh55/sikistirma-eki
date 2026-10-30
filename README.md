@@ -101,7 +101,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 ## 4. Yol haritası: 8 hafta
 
-1. hafta 26 Ekim'de başladı. Teslim tarihi kesinleşmedi, plan 20 Aralık bitişine göre yapıldı (bkz. [Açık sorular](#11-açık-sorular)).
+1. hafta 26 Ekim'de başladı. Teslim aralığın son haftası. Plan asıl işi 20 Aralık'ta bitirecek şekilde yapıldı. 21–27 Aralık (H9) ek tampon: geciken işler, bonuslar ya da sunum provası için.
 
 | Hafta | Tarih | Ana iş | Kapı (geçmezse B planı) |
 | --- | --- | --- | --- |
@@ -113,6 +113,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 | H6 | 30 Kas – 6 Ara | Genelleme: ikinci model, bağlam uzunluğu, ikinci alan; bonuslar | |
 | H7 | 7 – 13 Ara | Tampon, sağlamlık kontrolleri, etkileşimli demo, rapor taslağı | |
 | H8 | 14 – 20 Ara | Rapor, sunum, prova | |
+| H9 | 21 – 27 Ara | Ek tampon, son düzeltmeler | Teslim: aralığın son haftası |
 
 **Öncelik katmanları.** Zaman daralırsa yukarıdan aşağıya kesilir, çekirdek hiç kesilmez.
 
@@ -290,8 +291,8 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 
 ## 11. Açık sorular
 
-- Teslim tarihi ve sunum biçimi (süre, rapor uzunluğu) kesin olarak ne?
-- Ekip arkadaşı GPU'ya erişebilecek mi, yoksa yalnız Mac'te mi çalışacak?
+- Sunum biçimi (süre, rapor uzunluğu) ne olacak? (Teslim: aralığın son haftası.)
+- Ekip arkadaşının işleri GPU gerektirmiyor (şablon, İngilizce veri, madencilik, rapor). GPU işleri Korkut'ta Emre'de kalıyor.
 - İngilizcede ikinci kategori: yön (to / from) önerildi, onay bekliyor.
 - Hocaya ara rapor gerekiyor mu?
 
