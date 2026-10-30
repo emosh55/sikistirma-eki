@@ -9,6 +9,10 @@ A ile B iki sırayla sorulur, C hep üçüncü. Olasılıklar A+B+C'ye bölünü
 Örnek:
     python deney/uc_secenek.py --cikti sonuclar/uc_secenek.csv
     python deney/uc_secenek.py --kategoriler olumsuzluk,hal_eki --yontemler snapkv --butceler 512
+    python deney/uc_secenek.py --soru-once --cikti sonuclar/uc_secenek_once.csv
+
+--soru-once: soru bağlamla birlikte sıkıştırılır (soruyu bilen sıkıştırma; SnapKV makalesindeki kurulum).
+Varsayılan: soru sıkıştırmadan sonra eklenir (soruyu bilmeyen sıkıştırma).
 """
 
 import argparse
@@ -55,6 +59,22 @@ def calistir(model, ids, sorular, press, harfler):
     return sonuclar, kalan
 
 
+@torch.no_grad()
+def calistir_once(model, ids_listesi, eki, presler, harfler):
+    """Soru bağlamla birlikte sıkıştırılır; her soru sırası için ayrı ön doldurma, sonra asistan başlangıcı."""
+    sonuclar = []
+    for ids, press in zip(ids_listesi, presler):
+        cache = DynamicCache()
+        with press(model) if press is not None else nullcontext():
+            model.model(input_ids=ids, past_key_values=cache)
+        k_len = ids.shape[1]
+        pos = torch.arange(k_len, k_len + eki.shape[1], device=model.device).unsqueeze(0)
+        cikis = model(input_ids=eki, past_key_values=cache, position_ids=pos, logits_to_keep=1)
+        lp = cikis.logits[0, -1].float().log_softmax(-1)
+        sonuclar.append([lp[h].exp().item() for h in harfler])
+    return sonuclar, cache.get_seq_length()
+
+
 def puanla(sonuclar, secenekler, dogru):
     """Sıra 1'de A = secenekler[0], sıra 2'de A = secenekler[1]; C her iki sırada da 'yok'."""
     (a1, b1, c1), (a2, b2, c2) = sonuclar
@@ -77,6 +97,7 @@ def main():
     ap.add_argument("--kategoriler", default="olumsuzluk")
     ap.add_argument("--yontemler", default="snapkv,streaming")
     ap.add_argument("--butceler", default="4096,2048,1024,512,256")
+    ap.add_argument("--soru-once", action="store_true", help="soruyu bağlamla birlikte sıkıştır")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -148,16 +169,29 @@ def main():
         araliklar = {"igne": (igne_bas, igne_son), "kritik": None, "fark": fark}
         ids = torch.tensor([enc["input_ids"]], device=model.device)
         k_len = ids.shape[1]
+        if args.soru_once:
+            ids_listesi = []
+            for a, b in ((s0, s1), (s1, s0)):
+                tam_ids = tok(baglam_str + soru_metni(satir["soru"], a, b), add_special_tokens=False)["input_ids"]
+                assert tam_ids[:k_len] == enc["input_ids"], "soru eklenince bağlamın token'ları değişti"
+                ids_listesi.append(torch.tensor([tam_ids], device=model.device))
+            eki = torch.tensor([tok.encode(soru_eki, add_special_tokens=False)], device=model.device)
 
         for yontem, butce in [("tam", None)] + [(y, b) for y in yontemler for b in butceler]:
             if (str(ortak["cift_id"]), str(ortak["surum"]), yontem, str(butce or "")) in yapilan:
                 continue
             kayit = {}
-            press = press_kur(yontem, butce, k_len, araliklar, kayit, False) if butce is not None else None
             t = time.time()
-            sonuclar, kalan = calistir(model, ids, sorular, press, harfler)
+            if args.soru_once:
+                presler = [press_kur(yontem, butce, i.shape[1], araliklar, kayit, False) if butce is not None else None
+                           for i in ids_listesi]
+                sonuclar, kalan = calistir_once(model, ids_listesi, eki, presler, harfler)
+            else:
+                press = press_kur(yontem, butce, k_len, araliklar, kayit, False) if butce is not None else None
+                sonuclar, kalan = calistir(model, ids, sorular, press, harfler)
             p_d, p_k, p_y, kutle, cevap = puanla(sonuclar, satir["secenekler"], satir["dogru"])
-            pencerede = int(igne_bas >= k_len - (kalan - 4)) if yontem == "streaming" else ""
+            son_len = ids_listesi[-1].shape[1] if args.soru_once else k_len
+            pencerede = int(igne_bas >= son_len - (kalan - 4)) if yontem == "streaming" else ""
             yazici.writerow({**ortak, "yontem": yontem, "butce": butce or "", "kalan_token": kalan,
                              "igne_tutulan": oran(kayit, "igne"), "fark_tutulan": oran(kayit, "fark") if fark else "",
                              "igne_pencerede": pencerede, "p_dogru": round(p_d, 4), "p_karsi": round(p_k, 4),
