@@ -3,7 +3,8 @@
 **Türkçede KV Önbellek Hatalarının Veri Madenciliğiyle Analizi** · Veri Madenciliği dersi projesi · 2 kişi · Ekim–Aralık 2026
 
 > **Durum (30 Ekim 2026):** Pilot bitti ve geçti. Temiz TBMM samanlıklarıyla tekrar yapıldı. Token düzeyi ön kayıtlı doğrulama 5/5 hipotezde tuttu. Ana deney kodu (`deney/ana.py`) ve 201 çiftlik şablon taslağı hazır ([karar notu](notlar/ana_altyapi.md)).
-> **Şu anki iş:** eşdeğerlik testi K2 (`analiz/k2_esdegerlik.ipynb`, Korkut'ta) ve şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
+> **K2 geçti (30 Ekim):** tek ön doldurma kvpress ile bit düzeyinde aynı (240/240 koşul). Kuru çalışmada yeni bir yatkınlık bulundu: bilgi azalınca model soruda **önce anılan** seçeneğe kayıyor. Soru metni artık iki kelime sırasıyla soruluyor (karar notu bölüm 8, A4).
+> **Şu anki iş:** soru sırası kontrolü (`analiz/soru_sirasi.ipynb`, Korkut'ta, ~5 dk) ve şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
 > **Sıradaki:** belge ataması, ana deney ön kaydı (3. hafta).
 
 Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değer" (KV) kaydı tutar. Bellek yetmeyince bu önbellek sıkıştırılır, yani kayıtların bir kısmı atılır. Bu projede iki soruya cevap arıyoruz:
@@ -151,9 +152,10 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
   - [x] `fark_sonrasi_tutulan`, ayrıca `kelime_`, `ek_`, `sonrasi_`, `fark_tam_tutulan` ve katman başına `fark_katman`
   - [x] İğnenin log olasılığı (`log_p_igne`, `log_p_kelime`), seçenek kelimelerinin samanlıkta geçme sayısı, isteğe bağlı serbest cevap (`--serbest`)
 - [ ] Boyutu eşleşmiş rastgele kontrol (hedefli silmede, D4)
-- [ ] ⚡ **Eşdeğerlik testi (K2)** (`analiz/k2_esdegerlik.ipynb`, ~15 dk): 20 bağlamda `ana.py` ile doğrudan kvpress birebir (ya da 1e-3 içinde) aynı mı? Her yöntem için ayrı. Soru önce kipi de sınanıyor
+- [x] ⚡ **Eşdeğerlik testi (K2)** (`analiz/k2_esdegerlik.ipynb`): 20 bağlam × 4 yöntem × 3 bütçe = 240 koşulun 240'ı bit düzeyinde aynı, olasılık farkı 0. Soru önce kipi de aynı. Hızlanma 3,3 kat (bağlam başına 4,9 sn'ye 16,5 sn)
+- [ ] ⚡ **Soru sırası kontrolü** (`analiz/soru_sirasi.ipynb`, ~5 dk): kuru çalışmada "karşı" cevapların çoğu soruda önce anılan seçenekti (Knorm 38/43, kökte bile 11/12; hal ekinde SnapKV + ExpectedAttention 7/7). `ana.py --soru-sirasi 2` (varsayılan) soru metnini iki sırayla sorar: 2 × 6 = 12 soru (A4)
 - [x] Her sonuç satırına kvpress / transformers / torch sürümü, dikkat arka ucu (sdpa / eager) ve git commit kimliği yazılır (A2, A3)
-- [ ] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): K2 notebook'unun 3. bölümü
+- [x] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): K2 notebook'unun 3. bölümü. Ortalama tutulma bütçe oranına eşit, SnapKV penceresi ve ExpectedAttention'ın ilk 4 token'ı tam tutuluyor; token tabloları doğru
 - [ ] Şablon yazımı: kategori başına 25–30 şablon. **Taslağı Claude üretir**, Emre ve ekip arkadaşı her çifti doğallık ve "tek fark" açısından kontrol eder (en büyük riski, R1, böyle küçültürüz)
   - [x] Taslak: `veri/sablon_taslak.jsonl`, 67 şablon → `deney/cift_uret.py` → 201 çift. Ekleri kod üretiyor, zeyrek 201/201 doğruladı (karar notu bölüm 6)
   - [x] Ek çiftleri: -e/-den (54), -de/-den (18), -e/-de (18); olumsuzlukta 5 zaman + "değil" (87); -li/-siz (24, isteğe bağlı). -i/-e çıkarıldı: aynı fiille iki hâlin de doğal olduğu çift yok
@@ -172,7 +174,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - [ ] ⚡ Tam önbellek ve iğnesiz eleme koşusu (K3): tam önbellekte yanlış ya da iğnesiz tahmin edilebilen çiftler kurala göre çıkar
 - [ ] İngilizce çiftler: olumsuzluk (paid / not paid) ve yön (to / from the depot). Türkçedeki hal eki karşılaştırmasının doğrudan karşılığı
 - [ ] **Ana deney ön kaydı** (`notlar/ana_deney_kayit.md`): hipotezler, birincil ölçüt, analiz planı, eşikler (bkz. [Bölüm 6](#6-ana-deney-tasarımı))
-- [ ] ⚡ Kuru çalışma: 20 çift tam ızgara, süre ve bellek ölçümü (K2 notebook'unun 4. bölümü)
+- [x] ⚡ Kuru çalışma: 20 bağlam tam ızgara (K2 notebook'unun 4. bölümü). Bağlam başına 7,7 sn (8 token serbest cevap dahil). Harf olasılığı ile serbest cevap uyumu %100 (380 satır). Knorm satırlarının %42'sinde en yüksek olasılık 0,5'in altında: model bilgiyi kaybedince "yok" demiyor, harfe göre cevap veriyor
 - [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir. Kod hazır: `cift_uret.py --belge-ata` (Korkut'ta), `ana.py` sayıları her satıra yazıyor
 - [ ] **Rapor iskeleti:** giriş, literatür ve yöntem bölümleri şimdiden yazılmaya başlar (deney koşarken). Rapordaki şekillerin listesi dondurulur (Bölüm 7)
 
@@ -221,7 +223,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 | Yöntem | SnapKV, ExpectedAttention, Knorm, StreamingLLM (yalnız son konum) | Dikkat tabanlı, soru-bağımsız tasarlanmış, dikkatsiz, konumsal: dört farklı aile |
 | Bütçe | 8K'da 7168, 6144, 5120, 4096, 3072, 2048 (oran 0,90–0,25) | Temiz samanlıkta ayırt edici aralık 6144–4096 (pilot_karari D8) |
 | Soru yeri | Ana: soru sıkıştırmadan sonra. Kontrol: soru önce, 512, 256, 128 | Soru önce verilince 512'de bile hata yok (D9) |
-| Soru | 3 seçenek × 6 sıra (bütün sıralar) | Harf ve konum yatkınlığı ortalamada gider; sıra başına sonuç `p_siralar`'da (A1) |
+| Soru | 3 seçenek × 6 harf sırası × 2 kelime sırası = 12 soru | Harf, konum ve "önce anılan seçenek" yatkınlığı ortalamada gider; sıra başına sonuç `p_siralar`, kalıp başına `p_soru_sira` (A1, A4) |
 | Kontrol | Çift başına iğnesiz; pozitif kontrol (son konum) | |
 
 **Ön kayda girecek hipotezler (taslak):**
@@ -238,11 +240,11 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 | | Bağlam sayısı | Koşul / bağlam | Klasik yol | Hızlı yol (Bölüm 8) |
 | --- | --- | --- | --- | --- |
-| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~1,5 saat |
-| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~1 saat |
-| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~2,5 saat |
+| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~4,5 saat (12 soruyla tahmin) |
+| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~3 saat |
+| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~7,5 saat |
 
-Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
+Hızlı yol K2'de ölçüldü: 3,3 kat. Süre artık çoğunlukla soru adımında (koşul × 12 soru), ön doldurmada değil.
 
 ---
 
@@ -299,14 +301,14 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 
 ## 8. Zaman ve bellek tasarrufu
 
-1. **Tek ön dolum, çok bütçe (en büyük kazanç, ~9 kat).** Pilotta her bütçe için metnin tamamı baştan okunuyordu. SnapKV gibi yöntemler her token'a bir puan verir ve en yüksek puanlıları tutar. Bu puanlar bütçeden bağımsızdır. Yani metin **bir kez** okunur, puanlar kaydedilir, sonra her bütçe için ilk k token seçilir. Aynı ön dolumda birden fazla yöntemin puanı da kaydedilebilir.
-2. **Önbelleği kopyalamadan budama.** Küçük bütçede tutulanlar, büyük bütçede tutulanların alt kümesi. Bütçeler büyükten küçüğe sırayla aynı önbellek üzerinde budanır, kopya gerekmez. 8K'da önbellek ~1,2 GB, kopyasız yol bunu korur.
-3. **Soru sıralarını toplu sorma.** 4 soru sırası, aynı önbellek üzerinde tek bir toplu (batch) adımda sorulur.
+1. **Tek ön dolum, çok bütçe (K2'de ölçülen kazanç 3,3 kat).** Pilotta her bütçe için metnin tamamı baştan okunuyordu. SnapKV gibi yöntemler her token'a bir puan verir ve en yüksek puanlıları tutar. Bu puanlar bütçeden bağımsızdır. Yani metin **bir kez** okunur, puanlar kaydedilir, sonra her bütçe için ilk k token seçilir. Aynı ön dolumda birden fazla yöntemin puanı da kaydedilebilir.
+2. **Tam önbellekten seçme.** Her koşul için tam önbellekten o koşulun token'ları seçilir (`gather`), soru sorulur, sonra tam önbelleğe dönülür. İlk plandaki "büyükten küçüğe aynı önbelleği budama" yapılmadı: SnapKV puanları bf16 ve eşitlik çok, küçük bütçenin seçtikleri büyük bütçeninkilerin alt kümesi olmayabiliyor.
+3. **Soru sıraları.** 12 soru (2 kelime sırası × 6 harf sırası) aynı önbellek üzerinde arka arkaya sorulur; her sorudan sonra önbellek eski uzunluğuna kırpılır. Toplu (batch) sorma süre gerekirse eklenir.
 4. **Kaldığı yerden devam.** Her satır anında diske yazılır. Kesinti olursa aynı komut kaldığı yerden sürer (pilotta da vardı).
 5. **Öncelik sırası.** Gece koşuları çekirdekten bonusa doğru sıralanır. Sabah hangi katmanın bittiği bellidir.
 6. **v1 ve v2 ortak öneki (isteğe bağlı).** İğneden önceki metin iki sürümde aynı. Bu kısmın önbelleği paylaşılabilir. Karmaşık olduğu için ancak süre yetmezse yapılır.
 
-**Doğrulama zorunlu:** 1. ve 2. madde, kvpress'in her katmanı ön dolum sırasında nasıl budadığına dair bir varsayıma dayanıyor. Bu yüzden K2'de 20 bağlamda doğrudan kvpress ile birebir karşılaştırılacak. Tutmazsa klasik yola dönülür (B planı R2).
+**Doğrulandı (K2):** 1. ve 2. madde kvpress'in her katmanı ön dolum sırasında nasıl budadığına dair bir varsayıma dayanıyordu. 20 bağlamda doğrudan kvpress ile karşılaştırıldı: 240/240 koşul bit düzeyinde aynı.
 
 ---
 
@@ -317,7 +319,7 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 | R1 | Şablon yazımı yetişmez (~300 çift el emeği) | Yüksek | İş bölümü, şablon + yuva (yer adı × fiil) ile yarı otomatik üretim | Kategori başına 60 çift; TBMM'den gerçek cümle madenciliğiyle iğne üretimi |
 | R2 | Hızlı altyapı kvpress ile aynı sonucu vermez | Orta | K2 eşdeğerlik testi | Klasik döngü + daha az koşul (SnapKV + StreamingLLM, 4 bütçe), iki gece |
 | R3 | "Karşı" hatası çok az çıkar (sınıf dengesizliği) | Orta | Hal eki çiftlerini artırmak, PR-AUC, sınıf ağırlıkları | İkili "hata" hedefi + "karşı" için betimsel ve nedensel analiz (hedefli silme) |
-| R4 | C şıkkı konum yatkınlığı | Düşük | 4 soru sırası | Sıra bazında ayrı raporlama |
+| R4 | Harf, konum ve soru metni sırası yatkınlığı | Ortaya çıktı (K2 kuru çalışma: önce anılan seçenek) | 6 harf sırası × 2 kelime sırası | Kalıp başına sonuç `p_soru_sira`'da, sıra bazında ayrı raporlama |
 | R5 | Korkut meşgul ya da erişilemez | Orta | Gece koşuları, öncelik katmanları | Yalnız çekirdek katman (~2 saat GPU) |
 | R6 | Llama Türkçede tam önbellekte zayıf | Orta | Önce tam önbellek kontrolü | Llama yalnız İngilizce karşılaştırmada; Türkçe için başka model (ör. Gemma) |
 | R7 | Hal hatalarının yönü ekten değil fiilden geliyor | Orta | Fiil dengesi, "olağan tamlayıcı" özelliği | Bu da bir bulgu: "ek kaybolunca model fiile göre tahmin ediyor" |
@@ -340,7 +342,7 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 3. **Sadece sorunu bulmak değil, çözüm de denemek.** Kelime-duyarlı sıkıştırma: bulgudan (kök kalıyor, ek gidiyor) doğrudan türeyen, ucuz bir düzeltme. kvpress'teki ChunkKV'den farkı: parçaları sabit uzunlukta değil kelime sınırında birleştirmesi.
 4. **İki katmanlı ön işleme.** Metin tarafında kodlama tespiti, temizlik, kalite filtresi; tablo tarafında dersin 16 adımı. İkisi de notebook'ta adım adım görülebiliyor.
 5. **Dört madencilik görevinin dördü de.** Sınıflandırma, kümeleme, birliktelik kuralları, aykırı değer. Dersin kapsadığı her yöntemin gerçek bir veri üzerinde anlamlı bir soruya uygulanması.
-6. **Verimlilik katkısı.** "Tek ön dolum, çok bütçe" ile tahminen ~9 kat hız. K2'de ölçülecek; ölçülmüş hız tablosu raporda ayrı bir katkı olur.
+6. **Verimlilik katkısı.** "Tek ön dolum, çok bütçe" kvpress ile bit düzeyinde aynı sonucu 3,3 kat hızla veriyor (K2). Ölçülmüş hız tablosu raporda ayrı bir katkı olur.
 7. **Dil karşılaştırması.** Türkçe "-e / -den" ile İngilizce "to / from" aynı anlam farkı. Ek mi, ayrı kelime mi? Biçimbilimsel tipolojiye doğrudan bağlanan bir soru.
 8. **Etkileşimli demo.** Sunumda bir cümle ve bütçe seçilir, tutulan token'lar renkli gösterilir. Bulgu tek bakışta anlaşılır.
 9. **Tam tekrar üretilebilirlik.** Repo, notebook'lar, sabit tohumlar, künye tablosu, indirme adresleri. Herkes aynı sonucu yeniden üretebilir.

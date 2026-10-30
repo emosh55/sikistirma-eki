@@ -14,6 +14,11 @@ Soru: "A) .. B) .. C) Metinde bu bilgi yok". Üç seçeneğin 3! = 6 sırasını
 bölünüp seçeneklere dağıtılır ve 6 sıranın ortalaması alınır. Harf ve konum yatkınlığı böylece ortalamada
 birbirini götürür (Zheng ve ark. 2024, tam permütasyon). Sıra başına ayrıntı p_siralar sütununda.
 
+Soru metnindeki kelime sırası da döndürülür (--soru-sirasi 2, varsayılan): "depoya mı yapıldı, depodan mı?" ve
+"depodan mı yapıldı, depoya mı?". K2 kuru çalışmasında bilgi azalınca model soruda önce anılan seçeneğe kayıyordu
+(Knorm'da karşı cevapların 38/43'ü, kök kontrolünde bile 11/12). Harf sırası bunu dengelemiyor, çünkü harfler
+dönse de soru hep secenekler[0]'ı önce anıyordu. Toplam 2 × 6 = 12 soru; iki kalıbın ayrı ortalaması p_soru_sira'da.
+
 Ölçülen tutulma oranları (katman × kafa ortalaması, bkz. README Bölüm 7):
     igne          iğne cümlesinin tüm token'ları
     kelime        cevabı taşıyan kelime (ör. depodan)
@@ -67,7 +72,7 @@ ALANLAR = [
     "yontem", "butce", "butce_orani", "baglam_token", "kalan_token", "igne_bas", "igne_konum",
     "igne_tok", "kelime_tok", "ek_tok", "fark_tok", "parcalar", "log_p_igne", "log_p_kelime",
     *[f"{a}_tutulan" for a in ARALIKLAR], "fark_tam_tutulan", "fark_katman",
-    "p_dogru", "p_karsi", "p_yok", "kutle", "cevap", "p_siralar", "serbest",
+    "p_dogru", "p_karsi", "p_yok", "kutle", "cevap", "p_siralar", "p_soru_sira", "serbest",
     "s0_samanlikta", "s1_samanlikta", "govde_samanlikta", "birlesik_ayni", "baglam_sure_sn",
     "kvpress", "transformers", "torch", "dikkat", "commit",
 ]
@@ -160,7 +165,7 @@ def tutulma(indeksler, k_len, araliklar):
 def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_aralik=None):
     """Bir bağlamın bütün koşulları.
 
-    birimler: [(önek_ids, [soru_ids, ...])]. Soru sonra: tek birim (bağlam, 6 soru). Soru önce: sıra başına bir birim
+    birimler: [(önek_ids, [soru_ids, ...])]. Soru sonra: tek birim (bağlam, bütün sorular). Soru önce: sıra başına bir birim
               (bağlam + soru, [asistan başlangıcı]).
     kosullar: [("tam", None), (yontem, butce), ...]
     Döndürür: {kosul: {"olas": [[pA, pB, pC], ...], "kalan": int, "indeksler": [...], "serbest": [...]}},
@@ -204,6 +209,29 @@ def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_ar
 def soru_metni(soru, secenekler, dil="tr"):
     satirlar = "\n".join(f"{h}) {s}" for h, s in zip("ABC", secenekler))
     return f"\n\n{SORU[dil]}: {soru}\n{satirlar}\n{TALIMAT[dil]}"
+
+
+def soru_ters(soru, s0, s1):
+    """Sorudaki iki seçeneğin yerini, arkalarındaki soru ekiyle birlikte değiştirir:
+    "Sevkiyat depoya mı yapıldı, depodan mı?" -> "Sevkiyat depodan mı yapıldı, depoya mı?"
+    Soru eki (mı/mi/mu/mü) ünlü uyumuyla kelimeye bağlı, bu yüzden kelimeyle birlikte taşınır. Uzun seçenek önce
+    aranır ("hazır değil" içindeki "hazır" ayrıca sayılmasın diye)."""
+    secenekler = sorted([s0, s1], key=len, reverse=True)
+    desen = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, secenekler)) + r")(?!\w)(\s+m[ıiuü](?!\w))?")
+    bulunan = list(desen.finditer(soru))
+    if sorted(m.group(1) for m in bulunan) != sorted([s0, s1]):
+        raise ValueError(f"soru_ters: iki seçenek soruda birer kez geçmeli: {soru!r} {[s0, s1]}")
+    a, b = bulunan
+    return soru[:a.start()] + b.group(0) + soru[a.end():b.start()] + a.group(0) + soru[b.end():]
+
+
+def puanla_kaliplar(olas, siralar, dogru_i, n_kalip):
+    """olas: n_kalip soru kalıbı × len(siralar) sıra. Hepsinin ortalaması + kalıp başına [p_dogru, p_karsi, p_yok]."""
+    n = len(siralar)
+    p = puanla(olas, siralar * n_kalip, dogru_i)
+    kalip = [puanla(olas[i * n:(i + 1) * n], siralar, dogru_i) for i in range(n_kalip)]
+    p["p_soru_sira"] = json.dumps([[q["p_dogru"], q["p_karsi"], q["p_yok"]] for q in kalip])
+    return p
 
 
 def puanla(olas, siralar, dogru_i):
@@ -335,6 +363,8 @@ def main(argv=None, model=None):
     ap.add_argument("--butceler", default="7168,6144,5120,4096,3072,2048")
     ap.add_argument("--bolmeler", default="normal", help="normal,morfem,minimal")
     ap.add_argument("--siralar", type=int, default=6, choices=sorted(SIRALAR))
+    ap.add_argument("--soru-sirasi", type=int, default=2, choices=[1, 2],
+                    help="2: soru metnindeki kelime sırası da döndürülür (12 soru); 1: yalnız orijinal soru")
     ap.add_argument("--soru-once", action="store_true", help="soru bağlamla birlikte sıkıştırılır (D9 kontrolü)")
     ap.add_argument("--streaming-her-konum", action="store_true", help="D6: varsayılan StreamingLLM yalnız son konumda")
     ap.add_argument("--serbest", type=int, default=0, help="ilk soru sırasında en çok N token'lık serbest cevap")
@@ -374,6 +404,11 @@ def main(argv=None, model=None):
         for r in csv.DictReader(open(args.cikti, encoding="utf-8")):
             yapilan.add((r["cift_id"], r["surum"], r["konum"], r["bolme"], r["soru_yeri"], r["yontem"], r["butce"]))
     yeni = not os.path.exists(args.cikti) or os.path.getsize(args.cikti) == 0
+    if not yeni:
+        with open(args.cikti, encoding="utf-8") as f:
+            baslik = next(csv.reader(f))
+        if baslik != ALANLAR:
+            raise ValueError(f"{args.cikti} eski sütunlarla yazılmış; yeni bir --cikti ver")
     dosya = open(args.cikti, "a", encoding="utf-8", newline="")
     yazici = csv.DictWriter(dosya, fieldnames=ALANLAR)
     if yeni:
@@ -391,7 +426,9 @@ def main(argv=None, model=None):
         s0, s1 = satir["secenekler"]
         dogru_i = 0 if satir["dogru"] == s0 else 1
         secenek_metni = [s0, s1, YOK[dil]]
-        sorular_metin = [soru_metni(satir["soru"], [secenek_metni[i] for i in sira], dil) for sira in siralar]
+        kaliplar = [satir["soru"]] + ([soru_ters(satir["soru"], s0, s1)] if args.soru_sirasi == 2 else [])
+        sorular_metin = [soru_metni(q, [secenek_metni[i] for i in sira], dil) for q in kaliplar for sira in siralar]
+        puan = lambda olas: puanla_kaliplar(olas, siralar, dogru_i, len(kaliplar))
         ortak = {k: satir.get(k, "") for k in ("cift_id", "sablon_id", "kategori", "ek_turu", "fiil_yonu", "ses", "bolum",
                                                "surum", "etiket", "dil", "belge_id")}
         ortak.update(samanlik_sayim(samanlik, s0, s1), **bilgi, soru_yeri=soru_yeri)
@@ -409,7 +446,7 @@ def main(argv=None, model=None):
             r = s[("tam", None)]
             yazici.writerow({**ortak, "surum": "", "etiket": "", "konum": "", "bolme": "", "soru_yeri": "sonra",
                              "yontem": "ignesiz", "butce": "", "baglam_token": ids0.shape[1], "kalan_token": r["kalan"],
-                             **puanla(r["olas"], siralar, dogru_i), "serbest": tok.decode(r["serbest"]),
+                             **puan(r["olas"]), "serbest": tok.decode(r["serbest"]),
                              "baglam_sure_sn": round(time.time() - t, 2)})
             dosya.flush()
 
@@ -446,7 +483,7 @@ def main(argv=None, model=None):
                     tut = (tutulma(r["indeksler"], r["k_len"], ar) if r["indeksler"] is not None else
                            {**{f"{a}_tutulan": 1.0 if ar[a] else "" for a in ARALIKLAR},
                             "fark_tam_tutulan": 1.0 if ar["fark"] else "", "fark_katman": ""})
-                    p = puanla(r["olas"], siralar, dogru_i)
+                    p = puan(r["olas"])
                     yazici.writerow({
                         **ortak, "konum": konum, "bolme": bolme, "yontem": k[0], "butce": k[1] or "",
                         "butce_orani": round(k[1] / k_len, 4) if k[1] else 1.0, "baglam_token": k_len,

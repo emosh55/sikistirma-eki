@@ -113,9 +113,43 @@ Düzeltme `veri/sablon_taslak.jsonl`'da yapılır ve `cift_uret.py` yeniden çal
 
 ## 7. Sıradaki adımlar
 
-1. Emre Korkut'ta `analiz/k2_esdegerlik.ipynb`'yi çalıştırır (~15 dk). K2 geçerse README Bölüm 8'deki hızlı yol açılır. Geçmezse klasik yol (R2).
-2. Şablon gözden geçirme (Emre + ekip arkadaşı), sonra `--belge-ata`.
-3. H3: ana deney ön kaydı. Bu nottaki A1–A3 ve şablon kuralları oraya taşınır.
+1. ~~Emre Korkut'ta `analiz/k2_esdegerlik.ipynb`'yi çalıştırır.~~ Yapıldı, bkz. bölüm 8.
+2. `analiz/soru_sirasi.ipynb` (~5 dk): A4'ün etkisini ölçer.
+3. Şablon gözden geçirme (Emre + Mert), sonra `--belge-ata`.
+4. H3: ana deney ön kaydı. Bu nottaki A1–A4 ve şablon kuralları oraya taşınır.
+
+## 8. K2 sonucu ve kuru çalışmanın gösterdiği yatkınlık (30 Ekim)
+
+**K2 geçti.** 20 bağlam × 4 yöntem × 3 bütçe = 240 koşulun 240'ında `ana.py`'nin budanmış önbelleği kvpress'inkiyle bit düzeyinde aynı; olasılık farkı 0. Soru önce kipi de (5 bağlam, SnapKV 512) aynı. Hızlanma 3,3 kat (bağlam başına 4,9 sn'ye 16,5 sn). Beş elle kontrolün beşi tuttu. Sürümler: kvpress 0.5.5, transformers 5.2.0, torch 2.14.1, sdpa.
+
+**Kuru çalışma** (`sonuclar/k2/kuru.csv`, 20 bağlam, soru sonra):
+
+| Yöntem | doğru | karşı | yok | en yüksek p < 0,5 |
+| --- | --- | --- | --- | --- |
+| tam | 18 | 0 | 2 (kok-001, bilinen) | %0 |
+| SnapKV | 57 | 5 | 58 | %2 |
+| ExpectedAttention | 51 | 5 | 64 | %0 |
+| Knorm | 74 | 43 | 3 | **%42** |
+
+Serbest cevap ile harf olasılığı 380 satırda %100 uyumlu (Wang ve ark. 2024'ün uyardığı uyumsuzluk bizim kısıtlı talimatımızda yok).
+
+**Bulgu 1: önce anılan seçenek yatkınlığı.** "Karşı" cevaplar neredeyse hep soruda **önce anılan** seçenek (`secenekler[0]`):
+
+| Yöntem | Kategori | karşı = önce anılan | karşı = sonra anılan |
+| --- | --- | --- | --- |
+| Knorm | hal | 19 | 1 |
+| Knorm | kök (kontrol) | 11 | 1 |
+| Knorm | olumsuzluk | 8 | 3 |
+| SnapKV + ExpectedAttention | hal | 7 | 0 |
+| SnapKV + ExpectedAttention | olumsuzluk | 0 | 3 |
+
+Kökte ek aynı olduğu için oradaki 11/12 ek kaybıyla açıklanamaz. Tam önbellekte bile hal ekinde v2 satırlarının `p_karsi`'si 0,27 (v1'de 0,04). 6 harf sırası bunu dengelemiyordu, çünkü harfler dönse de soru metni ("depoya mı yapıldı, depodan mı?") hep "-e"yi önce anıyordu. **Pilottaki "-den → -e" yönü bununla karışık.** Olumsuzlukta karşı cevaplar "ödenmedi" yönünde (sonra anılan); bu, A/B'de gördüğümüz olumsuzluk yatkınlığıyla tutarlı.
+
+Token düzeyi bulgu (H-T4, H-T5: "-den" token'ları "-e" token'larından daha az tutuluyor) bundan etkilenmez: orada soru yok.
+
+**Karar A4.** Soru metni iki kelime sırasıyla sorulur (`ana.py --soru-sirasi 2`, varsayılan): "depoya mı yapıldı, depodan mı?" ve "depodan mı yapıldı, depoya mı?". Soru eki kelimeyle birlikte taşınır (`soru_ters`). 2 kalıp × 6 harf sırası = 12 soru, ortalama alınır; kalıp başına sonuç `p_soru_sira` sütununda. Dayanak: Zheng ve ark. (2024) yatkınlığı permütasyonla gidermeyi önerir; bizim durumda seçeneklerin soru metnindeki sırası da permütasyona girmeli. Bedel: soru adımı iki katı, ana deneyin Türkçe Qwen kısmı ~4,5 saat (tahmin).
+
+**Bulgu 2: Knorm kararsız.** Knorm satırlarının %42'sinde hiçbir cevap 0,5'i geçmiyor. Sıra başına bakınca model her sırada başka bir harfe güvenle gidiyor: bilgi gitmiş, ama "yok" yerine harfe göre cevap veriyor. Bu satırlarda en yüksek olasılığa göre verilen "karşı" etiketi gürültü. Ön kayda önerilen kural: en yüksek olasılık 0,5'in altındaysa cevap türü "kararsız" sayılır; ana analizler bir de sürekli ölçüyle (`p_karsi`, `p_yok`) tekrarlanır.
 
 ## Kaynaklar
 
