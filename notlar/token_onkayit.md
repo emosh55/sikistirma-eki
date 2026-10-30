@@ -53,3 +53,21 @@ Token düzeyi analizde (`analiz/token_ek.ipynb`) 54 belgenin hepsine bakılarak 
 - Zeyrek bağlamdan anlam ayırmıyor. Bu ölçüm gürültüsü olarak etkileri küçültür, büyütmez.
 - Olumsuzluk ve ayrılma hali token'ları belge başına az (ortalama ~60). Belge istatistiği gürültülü olabilir.
 - Tek model (Qwen3-8B), tek bağlam uzunluğu (8K).
+
+## Sapmalar ve ara sonuç
+
+**S1 (30 Ekim, sonuçlar görüldükten sonra).** 27. dönem 5. yasama yılının 33 birleşimi indirilemedi. Bu dönemde tutanak bağlantısının biçimi farklı (`.../TbmmWeb/Tutanak20230120/27/5/4/<kimlik>.html`, `/Tam/` yok) ve indirme deseni onu bulamadı. İlk koşu bu yüzden yalnızca 28. dönem 4. yasama yılından **27 belgeyle** yapıldı.
+- Düzeltme: `analiz/dogrulama.ipynb` içinde eski biçim için ikinci bir bağlantı deseni eklendi. Analiz kodu, hipotezler, eşikler ve örneklem (SEED 1) değişmedi.
+- Raporlama: ön kayıttaki doğrulama seti iki yılı kapsadığı için **birincil sonuç iki yılın birlikte olduğu set**. 28/4'ten gelen 27 belgelik ara sonuç da aşağıda olduğu gibi raporlanır.
+
+**Ara sonuç: yalnız 28/4, 27 belge, 4096 bütçe.**
+
+| Hipotez | Fark [%95 GA] | Eksi belge | p (Holm) | Karar |
+| --- | --- | --- | --- | --- |
+| H-T1 Knorm, ekli | −0,097 [−0,103, −0,092] | 27/27 | 3,7e-08 | doğrulandı |
+| H-T2 SnapKV, olumsuzluk | −0,016 [−0,045, 0,014] | 17/27 | 0,17 | zayıf (yön aynı) |
+| H-T3 ExpectedAttention, olumsuzluk | −0,049 [−0,069, −0,027] | 22/27 | 0,00024 | doğrulandı |
+| H-T4 ExpectedAttention, -den < -e | −0,084 [−0,109, −0,060] | 25/27 | 3,3e-06 | doğrulandı |
+| H-T5 SnapKV, -den < -e | −0,049 [−0,080, −0,018] | 19/27 | 0,0089 | doğrulandı |
+
+H-T2'nin etkisi keşiftekinin beşte biri (−0,074 → −0,016). H-T3'ün etkisi yarıdan biraz büyük (−0,084 → −0,049).
