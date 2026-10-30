@@ -8,6 +8,8 @@ Kök/ek ayrımı çiftin iki seçeneğinden çıkarılır:
     yoksa ortak önek kök:    depoya / depodan -> depo | ya ; ödendi / ödenmedi -> öden | me | di
 
 İki koşulda da iğnenin öncesi ve sonrası aynı şekilde token'lanır; fark yalnızca kelimenin içinde.
+Üçüncü koşul "minimal": kökün Qwen bölmesine dokunulmaz, yalnız ek sınırını aşan token ayrılır.
+Her bölme için iğnenin log olasılığı (log_p) kaydedilir: model bölmeyi ne kadar doğal buluyor.
 Kapı testi: tam önbellekte morfem bölmenin doğruluğu %90 ve üstü, normalden en fazla 5 puan düşük olmalı.
 
 Örnek:
@@ -27,7 +29,7 @@ from dongu import igne_yerlestir, oran, press_kur, samanlik_oku, sohbet_parcalar
 from uc_secenek import calistir, puanla, soru_metni
 
 ALANLAR = [
-    "cift_id", "sablon_id", "kategori", "surum", "belge_id", "bolme", "parcalar", "yontem", "butce", "kalan_token",
+    "cift_id", "sablon_id", "kategori", "surum", "belge_id", "bolme", "parcalar", "log_p", "yontem", "butce", "kalan_token",
     "igne_tok", "ek_tok", "igne_tutulan", "kelime_tutulan", "ek_tutulan", "p_dogru", "p_karsi", "p_yok", "kutle",
     "cevap", "sure_sn",
 ]
@@ -47,30 +49,62 @@ def bol(kelime, karsi):
     return kok, [ek]
 
 
-def igne_tokenleri(tok, igne, kelime, karsi, morfem):
-    """İğneyi (başında boşlukla) token'lar. Döndürür: token listesi, kelime aralığı, ek aralığı, parça yazısı."""
+def igne_tokenleri(tok, igne, kelime, karsi, bolme):
+    """İğneyi (başında boşlukla) token'lar. Döndürür: token listesi, kelime aralığı, ek aralığı, parça yazısı.
+
+    normal:  Qwen'in kendi bölmesi.
+    morfem:  kök ve her ek ayrı ayrı token'lanır (kök de baştan token'lanır: " kasa" -> k|asa).
+    minimal: kökün Qwen bölmesine dokunulmaz; yalnız ek sınırını aşan token ikiye ayrılır ve ek(ler) ayrı
+             token'lanır (kas|aya -> kas|a|ya). Normal bölmeye en yakın morfem bölmesi.
+    """
     j = igne.index(kelime)
     kok, ekler = bol(kelime, karsi)
     enc = lambda s: tok.encode(s, add_special_tokens=False)
-    if not morfem:
-        e = tok(" " + igne, add_special_tokens=False, return_offsets_mapping=True)
-        ids, ofs = e["input_ids"], e["offset_mapping"]
-        kb, ks, eb = 1 + j, 1 + j + len(kelime), 1 + j + len(kok)
+    seg = " " + igne
+    kb, eb, ks = 1 + j, 1 + j + len(kok), 1 + j + len(kelime)
+    e = tok(seg, add_special_tokens=False, return_offsets_mapping=True)
+    ids, ofs = e["input_ids"], e["offset_mapping"]
+    if bolme == "normal":
         kelime_t = [i for i, (b, s) in enumerate(ofs) if s > kb and b < ks]
         ek_t = [i for i, (b, s) in enumerate(ofs) if s > eb and b < ks]
         parcalar = "|".join(tok.decode([ids[i]]) for i in kelime_t)
         return ids, (kelime_t[0], kelime_t[-1] + 1), (ek_t[0], ek_t[-1] + 1), parcalar
-    once, sonra = igne[:j], igne[j + len(kelime):]
-    ids = enc(" " + once.rstrip(" ")) if once.strip() else []
-    k0 = len(ids)
-    ids += enc(" " + kok)
-    e0 = len(ids)
+    if bolme == "morfem":
+        once, sonra = igne[:j], igne[j + len(kelime):]
+        yeni = enc(" " + once.rstrip(" ")) if once.strip() else []
+        k0 = len(yeni)
+        yeni += enc(" " + kok)
+    elif bolme == "minimal":
+        yeni, k0 = [], None
+        for t, (b, s) in zip(ids, ofs):
+            if s <= kb:              # kelimeden önce (kelimenin baştaki boşluğu dahil değil)
+                yeni.append(t)
+                continue
+            if k0 is None:
+                k0 = len(yeni)
+            if s <= eb:              # tamamen kökte
+                yeni.append(t)
+            else:                    # ek sınırını aşan token: kök kısmı ayrı token'lanır
+                if b < eb:
+                    yeni += enc(seg[b:eb])
+                break
+    else:
+        raise ValueError(bolme)
+    e0 = len(yeni)
     for p in ekler:
-        ids += enc(p)
-    k1 = len(ids)
-    ids += enc(sonra) if sonra else []
-    parcalar = "|".join(tok.decode([t]) for t in ids[k0:k1])
-    return ids, (k0, k1), (e0, k1), parcalar
+        yeni += enc(p)
+    k1 = len(yeni)
+    yeni += [t for t, (b, s) in zip(ids, ofs) if b >= ks]
+    parcalar = "|".join(tok.decode([t]) for t in yeni[k0:k1])
+    return yeni, (k0, k1), (e0, k1), parcalar
+
+
+@torch.no_grad()
+def log_olasilik(model, once_ids, igne_ids):
+    """Bağlam verildiğinde iğnenin bu bölmeyle toplam log olasılığı (modelin bu bölmeyi ne kadar doğal bulduğu)."""
+    ids = torch.tensor([once_ids + igne_ids], device=model.device)
+    lp = model(input_ids=ids, logits_to_keep=len(igne_ids) + 1).logits[0, :-1].float().log_softmax(-1)
+    return lp.gather(1, torch.tensor(igne_ids, device=model.device)[:, None]).sum().item()
 
 
 def main():
@@ -82,6 +116,7 @@ def main():
     ap.add_argument("--baglam", type=int, default=8000)
     ap.add_argument("--yontemler", default="snapkv")
     ap.add_argument("--butceler", default="6144,5120,4096")
+    ap.add_argument("--bolmeler", default="normal,morfem,minimal")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -118,8 +153,9 @@ def main():
                          device=model.device)
             for a, b in ((s0, s1), (s1, s0))
         ]
-        for bolme in ("normal", "morfem"):
-            igne_ids, kel, ek, parcalar = igne_tokenleri(tok, satir["igne"], kelime, karsi, bolme == "morfem")
+        for bolme in args.bolmeler.split(","):
+            igne_ids, kel, ek, parcalar = igne_tokenleri(tok, satir["igne"], kelime, karsi, bolme)
+            lp = log_olasilik(model, once_ids, igne_ids)
             n0 = len(once_ids)
             ids = torch.tensor([once_ids + igne_ids + sonra_ids], device=model.device)
             k_len = ids.shape[1]
@@ -136,7 +172,7 @@ def main():
                 p_d, p_k, p_y, kutle, cevap = puanla(sonuclar, satir["secenekler"], satir["dogru"])
                 yazici.writerow({
                     "cift_id": satir["cift_id"], "sablon_id": satir["sablon_id"], "kategori": satir["kategori"],
-                    "surum": satir["surum"], "belge_id": satir["belge_id"], "bolme": bolme, "parcalar": parcalar,
+                    "surum": satir["surum"], "belge_id": satir["belge_id"], "bolme": bolme, "parcalar": parcalar, "log_p": round(lp, 3),
                     "yontem": yontem, "butce": butce or "", "kalan_token": kalan, "igne_tok": len(igne_ids),
                     "ek_tok": ek[1] - ek[0], "igne_tutulan": oran(kayit, "igne"), "kelime_tutulan": oran(kayit, "kritik"),
                     "ek_tutulan": oran(kayit, "fark"), "p_dogru": round(p_d, 4), "p_karsi": round(p_k, 4),
