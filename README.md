@@ -39,7 +39,9 @@ Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değ
 | --- | --- | --- | --- |
 | Olumsuzluk | Fatura mart ayında ödendi. | Fatura mart ayında ödenmedi. | Ödendi mi, ödenmedi mi? |
 | Hal eki | Sevkiyat depoya yapıldı. | Sevkiyat depodan yapıldı. | Depoya mı, depodan mı? |
-| Kök | (şehir adı) | (başka şehir adı) | Hangi şehir? |
+| Kök (kontrol) | Toplantı Bursa'da yapıldı. | Toplantı Bolu'da yapıldı. | Bursa'da mı, Bolu'da mı? |
+
+**Kök kategorisi bir kontroldür:** iki sürümde ek aynı, fark kökte. Ek kategorilerinde görülen bir hata kökte görülmüyorsa "eke özgü" demektir.
 
 Bu cümle ("iğne"), uzun bir TBMM tutanağının ("samanlık") içine saklanır.
 
@@ -127,7 +129,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 ## 5. Haftalık ayrıntı
 
-Kişi 1 = veri + madencilik, Kişi 2 = deney + yöntem (öneri dokümanındaki iş bölümü). Laboratuvar bilgisayarı (GPU) gerektiren işler ⚡ ile işaretli.
+İşin büyük kısmı Emre'de (deney, madencilik, rapor). Ekip arkadaşı GPU gerektirmeyen destek işlerini alır: şablonların doğallık kontrolü, İngilizce veri, rapor bölümleri. Laboratuvar bilgisayarı (GPU) gerektiren işler ⚡ ile işaretli.
 
 ### H2 (2 – 8 Kasım): altyapı ve şablonlar
 
@@ -136,9 +138,10 @@ Kişi 1 = veri + madencilik, Kişi 2 = deney + yöntem (öneri dokümanındaki i
   - C şıkkının yeri de döner (A/B iki sıra × C başta/sonda = 4 sıra)
   - `fark_sonrasi_tutulan` kaydı
   - Boyutu eşleşmiş rastgele kontrol (hedefli silmede)
-- [ ] ⚡ **Eşdeğerlik testi (K2):** 20 bağlamda `ana.py` ile doğrudan kvpress sonuçları birebir (ya da 1e-3 içinde) aynı mı?
+- [ ] ⚡ **Eşdeğerlik testi (K2):** 20 bağlamda `ana.py` ile doğrudan kvpress sonuçları birebir (ya da 1e-3 içinde) aynı mı? **Her yöntem için ayrı** (bazı yöntemler gözlem penceresini özel tutuyor olabilir)
+- [ ] Her sonuç satırına kvpress / transformers sürümü ve git commit kimliği yazılır (tekrar üretilebilirlik)
 - [ ] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): tutulan token'ları gözle doğrula
-- [ ] Şablon yazımı (Kişi 1 + ekip arkadaşı): kategori başına 25–30 şablon. Hal ekinde çeşitlilik zorunlu:
+- [ ] Şablon yazımı: kategori başına 25–30 şablon. **Taslağı Claude üretir**, Emre ve ekip arkadaşı her çifti doğallık ve "tek fark" açısından kontrol eder (en büyük riski, R1, böyle küçültürüz). Hal ekinde çeşitlilik zorunlu:
   - Ek çiftleri: -e/-den, -de/-den, -i/-e, -le/-siz
   - Olağan tamlayıcısı "-den" olan fiiller (alındı, çıkarıldı, ayrıldı) ve "-e" olan fiiller (gönderildi, taşındı) dengeli
   - Ses değişkenleri: -da/-de/-ta/-te, -ya/-ye (kaynaştırma), -dan/-tan
@@ -152,11 +155,15 @@ Kişi 1 = veri + madencilik, Kişi 2 = deney + yöntem (öneri dokümanındaki i
 - [ ] İngilizce çiftler: olumsuzluk (paid / not paid) ve yön (to / from the depot). Türkçedeki hal eki karşılaştırmasının doğrudan karşılığı
 - [ ] **Ana deney ön kaydı** (`notlar/ana_deney_kayit.md`): hipotezler, birincil ölçüt, analiz planı, eşikler (bkz. [Bölüm 6](#6-ana-deney-tasarımı))
 - [ ] ⚡ Kuru çalışma: 20 çift tam ızgara, süre ve bellek ölçümü
+- [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir
+- [ ] **Rapor iskeleti:** giriş, literatür ve yöntem bölümleri şimdiden yazılmaya başlar (deney koşarken). Rapordaki şekillerin listesi dondurulur (Bölüm 7)
 
 ### H4 (16 – 22 Kasım): ana deney
 
 - [ ] ⚡ Qwen3-8B, Türkçe + İngilizce tam ızgara (gece koşusu, `tmux` içinde, kaldığı yerden devam eder)
 - [ ] ⚡ Llama-3.1-8B-Instruct: önce tam önbellek kontrolü, sonra aynı ızgara
+- [ ] ⚡ **Serbest cevap doğrulaması:** ızgaranın ~%10'unda model cevabı serbestçe yazar. Zorunlu seçimle (A/B/C) uyumu ölçülür. Ölçümümüzün yapay olmadığını gösterir
+- [ ] Her sabah sonuçlar push edilir (Korkut'a bir şey olursa veri kaybolmasın)
 - [ ] Sonuç tablosu dondurulur (`sonuclar/ana_*.csv`) ve ilk betimsel grafikler hazırlanır
 
 ### H5 (23 – 29 Kasım): madencilik ve müdahale
@@ -168,6 +175,8 @@ Kişi 1 = veri + madencilik, Kişi 2 = deney + yöntem (öneri dokümanındaki i
 
 - [ ] ⚡ Bağlam uzunluğu: 4K ve 16K (önce bellek testi)
 - [ ] ⚡ İkinci alan: Resmî Gazete samanlığı (öneride vardı)
+- [ ] ⚡ **Doğal iğne:** 50 çift, TBMM'den alınmış gerçek cümlelerle ("... Komisyona gönderilmiştir" / "Komisyondan ..."). Yapay iğneyle aynı sonucu veriyor mu? Yapay cümlenin metinde "sırıtması" sonucu etkiliyor mu?
+- [ ] Alternatif dil karşılaştırması (küçük): aynı TBMM samanlığının İngilizce çevirisi. İçerik sabit kalır, yalnız dil değişir
 - [ ] ⚡ Bonus: KV nicemleme (4 bit). Silme yerine "gürültü" ekin üzerinde aynı etkiyi yapıyor mu?
 
 ### H7 – H8 (7 – 20 Aralık): kapanış
@@ -199,6 +208,8 @@ Kişi 1 = veri + madencilik, Kişi 2 = deney + yöntem (öneri dokümanındaki i
 - **H-4:** Kelime-duyarlı sıkıştırma, aynı bütçede hal ekindeki "karşı" oranını SnapKV'ye göre düşürür.
 - **H-5 (dil karşılaştırması):** İngilizcede "to / from" ayrımı, Türkçedeki "-e / -den" ayrımından daha az "karşı" hatası üretir. Ayrı bir kelime, bir ekten daha zor kaybolur.
 
+**Raporlama kuralları:** bütçe hem mutlak (token) hem oran olarak verilir (4K/16K karşılaştırması için). 5 hipotez için Holm düzeltmesi uygulanır, p değerinin yanında etki büyüklüğü de verilir.
+
 **Tahmini süre** (pilotta bir çalıştırma ~1,13 sn ve sürenin neredeyse tamamı ön dolum):
 
 | | Bağlam sayısı | Koşul / bağlam | Klasik yol | Hızlı yol (Bölüm 8) |
@@ -222,6 +233,15 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 | Genel (temel model) | yöntem, bütçe oranı, konum, bağlam uzunluğu, `igne_tutulan`, `fark_tutulan`, `fark_sonrasi_tutulan`, iğne token sayısı, iğnesiz yatkınlık |
 | Biçimbilimsel (dilsel model) | kategori, ek türü (-e/-den/-de/-i/-me), ses değişkeni (-da/-ta, -ya), `ek_ayri`, `govde_ayni`, `parca_farki`, kelime sıklığı, fiilin olağan tamlayıcısı, ek uzunluğu |
 
+**İki ayrı soru, iki ayrı model.** Tutulma oranları (`igne_tutulan`, `fark_tutulan`) ancak sıkıştırmadan sonra ölçülebiliyor. Bu yüzden:
+
+- **Tahmin modeli** yalnız önceden bilinen özellikleri kullanır (yöntem, bütçe, konum, kategori, biçim özellikleri). "Bu çift, bu ayarda bozulur mu?" sorusunu cevaplar. H-3 bu modelle test edilir.
+- **Mekanizma modeli** tutulma oranlarını da kullanır. "Bozulduğunda ne oluyor?" sorusunu açıklar.
+
+**Kategori etkisini ayırmak için ablation.** Dilsel özelliklerin katkısı sadece "kategori"den mi geliyor? Üç set karşılaştırılır: genel; genel + kategori; genel + kategori + ince biçim özellikleri (ek türü, ses değişkeni, token bölünmesi).
+
+**Sızıntı önlemi.** Çapraz doğrulamada gruplar hem şablona hem samanlık belgesine göre ayrılır.
+
 **Ders listesinin 16 adımı nerede uygulanıyor:**
 
 | Adım | Nerede |
@@ -241,6 +261,15 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 4. **Aykırı değer:** tam önbellekte bile yanlış cevaplanan öğeler; IQR ile süre ve uzunluk aykırıları.
 
 **İstatistik:** ana hipotezler için öğe ve şablon rastgele etkili lojistik regresyon. v1 ile v2 karşılaştırmasında McNemar testi. Bütün oranlar bootstrap güven aralığıyla verilir.
+
+**Rapordaki şekiller (analiz kodu bunlara göre yazılır):**
+
+1. Bütçe azaldıkça cevap türlerinin payı (doğru / karşı / yok), kategori başına
+2. "Karşı" oranı ile `igne_tutulan` ilişkisi (kısmi tutulmada tepe beklentisi)
+3. PR eğrileri: genel ve dilsel özellik setleri
+4. Token haritası: bir iğnenin hangi token'larının hangi bütçede tutulduğu
+5. Türkçe "-e / -den" ile İngilizce "to / from" karşılaştırması
+6. Müdahale: SnapKV, ChunkKV ve kelime-duyarlı sıkıştırma, aynı bütçede
 
 ---
 
@@ -272,6 +301,11 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 | R9 | Sonradan değişiklik sayısı artar, güvenilirlik sorgulanır | Orta | Ana deney ön kaydı, değişiklik günlüğü | Sonradan analizleri raporda ayrı bölümde, "keşif" olarak sunmak |
 | R10 | Tek tokenizer'a özgü sonuç | Orta | İkinci model (farklı tokenizer) | Tokenizer bölünmesini özellik olarak modele koymak |
 | R11 | Kaynakların kullanım koşulları | Düşük | Metinler yerine indirme betikleri paylaşılır | |
+| R12 | Samanlıkta seçenek kelimeleri geçiyor, model cevabı oradan alıyor | Orta | Samanlık kontrolü (H3), geçme sayısı özellik | Etkilenen çiftler ayrı raporlanır |
+| R13 | Zorunlu seçim (A/B/C) gerçek kullanımı yansıtmıyor | Orta | Serbest cevap doğrulaması (%10) | Uyum düşükse bulgular "zorunlu seçim altında" diye sınırlandırılır |
+| R14 | Yapay iğne metinde sırıttığı için sıkıştırma onu farklı davranıyor | Orta | Doğal iğne denemesi (H6) | Sınırlılık olarak raporlanır |
+| R15 | Dilsel özelliklerin etkisi aslında kategori farkı | Orta | Ablation (Bölüm 7) | "Kategori düzeyinde fark var, ince biçim katkısı yok" da raporlanabilir bir sonuç |
+| R16 | Rapor sona sıkışır | Orta | Rapor iskeleti H3'te başlar | H9 tamponu |
 
 ---
 
@@ -325,6 +359,12 @@ RTX 4090 (24 GB) üzerinde çalışıyor. Qwen3-8B, 8K bağlamda en çok ~18,4 G
 - Kısa koşular ve analizler `analiz/` altındaki notebook'larda, 30 dakikadan uzun koşular `tmux` içinde betikle.
 - Jupyter şu komutla açılır (SSH şifresi bir kez sorulur):
   `source ~/venvs/kvp/bin/activate && eval "$(ssh-agent -s)" && ssh-add ~/emre/.ssh/sikistirma_key && python -m notebook`
+
+---
+
+## Plan gözden geçirmesi (30 Ekim)
+
+İlk planın eleştirel okumasından sonra eklenenler: kök kategorisinin kontrol olarak tanımlanması; samanlıkta seçenek kelimesi kontrolü (R12); serbest cevap doğrulaması (R13); doğal iğne denemesi (R14); tahmin ve mekanizma modellerinin ayrılması; kategori ablation'ı (R15); şablon ve belge bazında gruplu çapraz doğrulama; Holm düzeltmesi ve etki büyüklüğü; mutlak ve oransal bütçe; her yöntem için ayrı eşdeğerlik testi; sürüm kaydı; rapor iskeletinin H3'e çekilmesi (R16); rapor şekil listesi; şablon taslaklarının Claude tarafından üretilmesi; iş bölümünün güncellenmesi; aynı metnin çevirisiyle alternatif dil karşılaştırması.
 
 ---
 
