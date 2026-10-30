@@ -80,11 +80,12 @@ def temizle(html):
             continue  # sayfa başlığı (TBMM B: 45 12.3.2025 O: 1) ve kısa büyük harfli başlıklar
         satirlar.append(s)
     metin = "\n".join(satirlar)
-    # İçindekiler kısmını at: konuşmalar ilk "Açılma Saati" satırının bulunduğu oturumdan başlar
+    # İçindekiler kısmını at: konuşmalar ilk "Açılma Saati" satırından başlar.
+    # ("BİRİNCİ OTURUM" başlığı kısa büyük harfli satır olduğu için yukarıda zaten atılıyor; ondan geriye
+    # "OTURUM" aramak içindekilerdeki "OTURUM BAŞKANLARININ KONUŞMALARI" satırına denk geliyordu.)
     m = re.search(r"Açılma Saati", metin)
     if m:
-        bas = metin.rfind("OTURUM", 0, m.start())
-        metin = metin[metin.rfind("\n", 0, bas) + 1 if bas != -1 else m.start():]
+        metin = metin[metin.rfind("\n", 0, m.start()) + 1:]
     return metin, bool(m)
 
 
