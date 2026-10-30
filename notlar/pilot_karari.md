@@ -76,3 +76,37 @@ Gerekçe: A/B biçiminde "iğne kayboldu" ve "her şey yolunda" olumsuzlukta ayn
 ## 6. Karar
 
 Pilot, D1–D7 değişiklikleriyle **geçti** sayılır. 5. bölümdeki 1. ve 2. maddeler ana deney çiftleri ve kodu hazırlanırken uygulanır; ardından TBMM indirme ve ana set üretimi başlar.
+
+## 7. Temiz samanlıkla tekrar (30 Ekim, sonradan)
+
+Pilot samanlığı `tbmm-ornek-01` içindekiler sayfasıyla başlıyordu. Aynı 30 çift, her biri farklı bir temiz TBMM belgesinde (`veri/pilot_ciftler_tbmm.jsonl`) üç seçenekli soruyla tekrar çalıştırıldı. Dosyalar: `sonuclar/uc_secenek_temiz.csv`, `temiz_yuksek.csv`, `temiz_once.csv`; notebook'lar `analiz/uc_secenek_temiz.ipynb`, `analiz/temiz_tarama.ipynb`.
+
+**Soru sıkıştırmadan sonra (ana kurulum), SnapKV, 60 satır:**
+
+| Bütçe | doğru | karşı | yok | iğne_tutulan (temiz) | iğne_tutulan (eski samanlık) |
+| --- | --- | --- | --- | --- | --- |
+| 7168 | 53 | 1 | 6 | 0,89 | – |
+| 6144 | 49 | 4 | 7 | 0,74 | – |
+| 5120 | 32 | 5 | 23 | 0,57 | – |
+| 4096 | 19 | 1 | 40 | 0,40 | 0,85 |
+| 2048 | 2 | 0 | 58 | 0,11 | 0,67 |
+| 1024 ve altı | 0 | 0 | 60 | ≤0,03 | ≤0,45 |
+
+- Hal ekinde karşı: 7 satır (4096: 1, 5120: 3, 6144: 3; 7168'de bir tane daha), hepsi v2 ("-den" yerine "-e"). Yön pilotla aynı, sayı küçük.
+- Olumsuzlukta karşı: 3 satır, hepsi v1 ("ödendi" yerine "ödenmedi"). Kısmi tutulmada model olumsuzluğa kayıyor; A/B'deki yatkınlıkla tutarlı.
+- Kökte karşı: 0.
+- Tam önbellek 54/60 (bir olumsuzluk satırında karşı, 3 kök çiftinin iki sürümünde de "yok"). Seçenek kelimeleri bu samanlıklarda hiç geçmiyor (0); dikkat dağıtıcı açıklaması tutmadı. Bu çiftler K3 kuralıyla elenir; neden ayrıca incelenecek.
+
+**Soru önce (`--soru-once`, SnapKV gözlem penceresi soruyu görür):** 512, 1024, 2048, 4096 bütçelerin hepsinde cevaplar tam önbellekle aynı (53 doğru, 1 karşı, 6 yok). 512 bütçede bile iğnenin %39'u tutuluyor (bütçe %6).
+
+**Yorum.**
+- Eski samanlıkta iğne göze battığı için SnapKV onu fazla tutuyordu. Bölüm 3'teki "16 karşı" bu yüzden şişkin.
+- Temiz metinde ek kaybı var, ama dar bir aralıkta: iğnenin kısmen tutulduğu bütçeler (8K'da 5120–6144).
+- Sıkıştırmanın zararı soruyu bilmeyen kurulumda ortaya çıkıyor; soru bilinince SnapKV iğneyi koruyor.
+
+**Değişiklikler (post-hoc):**
+
+- **D8. Bütçeler (D5'in yerine).** 8K'da 7168, 6144, 5120, 4096, 3072, 2048 (oran olarak 0,90–0,25). 1024 ve altı soru sonra kurulumunda bilgi taşımıyor.
+- **D9. Soru yeri.** Ana kurulum: soru sıkıştırmadan sonra (bağlam önbelleğinin tekrar kullanıldığı gerçek senaryo). Soru önce koşulu kontrol olarak 512, 256, 128 bütçelerde çalışır; amaç, hatanın sıkıştırmanın soruyu görmemesinden geldiğini göstermek.
+- **D10. Samanlık.** Yalnızca temiz belgeler (`analiz/tbmm_onisleme.ipynb` filtresi). `tbmm-ornek-01` sonuçları raporda "samanlık etkisi" örneği olarak yer alır.
+- **D11. Örneklem.** Ek kaybı dar bir aralıkta çıktığı için ana sette hal eki çift sayısı artırılır ve D8'deki üst bütçelere yoğunlaşılır. Token düzeyi analiz (`notlar/arastirma_iyilestirme.md` bölüm 3) ek kaybını iğneden bağımsız ölçer.

@@ -93,11 +93,14 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 - **Düzenek doğru çalışıyor.** Tam önbellekte 30/30 çift doğru. İğne pencere içindeyken StreamingLLM %100 doğru. İğne silinince model %100 "metinde yok" diyor.
 - **A/B sorusunda gizli bir yatkınlık vardı.** Bilgi yokken model hep "ödenmedi" diyordu. Bu yüzden "ödenmedi" cevabının hafızadan mı tahminden mi geldiği ayırt edilemiyordu. Üç seçenekli soru bunu çözdü: iğnesiz çalıştırmalarda 30/30 "metinde yok".
-- **Hal ekinde ek gerçekten kayboluyor.** SnapKV'de 16 kez model kökü hatırladı ama eki karıştırdı. Örnek: "şantiye**den**" yerine "şantiye**ye**". Bunların 13'ü "-den → -e" yönünde. Bu hatalar en çok iğnenin kısmen tutulduğu durumlarda çıkıyor (`igne_tutulan` 0,25–0,75): kök kalıyor, ek gidiyor.
-- **Olumsuzlukta ek tek başına kaybolmuyor.** Bilgi cümleye yayılıyor. Hedefli silmede yalnızca "-me" parçaları silinince cevap değişmiyor, sonraki token'lar da silinince değişiyor. Sıkıştırmada model "metinde yok" diyor, "ödendi" demiyor (0 durum).
-- **Kökte de bilgi topluca gidiyor** ("karşı" 1 durum).
+- **Hal ekinde ek kayboluyor, ama bulgu önce şişkin çıktı.** İlk pilot samanlığı (`tbmm-ornek-01`) içindekiler sayfasıyla başlıyordu ve iğne orada göze batıyordu. Aynı 30 çift 30 farklı temiz TBMM belgesinde tekrar edildi (`analiz/temiz_tarama.ipynb`):
+  - Soru sıkıştırmadan sonra sorulduğunda SnapKV iğneyi çok daha erken atıyor. 4096'da iğne_tutulan 0,85'ten 0,40'a düştü ve cevapların çoğu "yok".
+  - Ek kaybı ("karşı") 8K'da 5120–6144 bütçesinde ortaya çıkıyor. Hal ekindeki karşı cevapların hepsi "-den → -e" yönünde, pilottaki gibi; ama yalnızca 7 satır.
+  - Soru sıkıştırmadan önce verilince SnapKV 512 bütçede bile tam önbellekle aynı cevabı veriyor (53/60).
+- **Olumsuzlukta ek tek başına kaybolmuyor.** Bilgi cümleye yayılıyor. Hedefli silmede yalnızca "-me" parçaları silinince cevap değişmiyor, sonraki token'lar da silinince değişiyor. Kısmi tutulmada birkaç kez ters yönde hata var: "ödendi" yerine "ödenmedi" (olumsuzluk ekleniyor).
+- **Kökte bilgi topluca gidiyor** (temiz samanlıkta "karşı" 0). 3 kök çifti tam önbellekte bile "yok" diyor; seçenek kelimeleri samanlıkta geçmiyor, neden açık. K3 kuralıyla elenirler.
 
-Şimdilik başlıktaki soruya cevabımız: **"Hal ekini siliyor; olumsuzluğu ve kökü tek başına değil, cümleyle birlikte siliyor."**
+Şimdilik başlıktaki soruya cevabımız: **"Soruyu bilmeyen sıkıştırma çoğu zaman cümleyi bütünüyle siliyor. Ek, yalnızca iğnenin kısmen tutulduğu dar bir bütçe aralığında tek başına kayboluyor; bu da en çok hal ekinde ve '-den → -e' yönünde."** Ayrıntı: `notlar/pilot_karari.md` bölüm 7.
 
 ---
 
@@ -196,7 +199,8 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 | Konum | baş / orta / son | Pilotta yalnız orta vardı |
 | Bağlam | 8K (çekirdek), 4K ve 16K (bonus) | |
 | Yöntem | SnapKV, ExpectedAttention, Knorm, StreamingLLM (yalnız son konum) | Dikkat tabanlı, soru-bağımsız tasarlanmış, dikkatsiz, konumsal: dört farklı aile |
-| Bütçe | 4096, 3072, 2048, 1536, 1024, 512 | Pilotta ayırt edici aralık 4096–1024 çıktı |
+| Bütçe | 8K'da 7168, 6144, 5120, 4096, 3072, 2048 (oran 0,90–0,25) | Temiz samanlıkta ayırt edici aralık 6144–4096 (pilot_karari D8) |
+| Soru yeri | Ana: soru sıkıştırmadan sonra. Kontrol: soru önce, 512, 256, 128 | Soru önce verilince 512'de bile hata yok (D9) |
 | Soru | 3 seçenek × 4 sıra | C konumu yatkınlığı ölçülür ve ortalamayla giderilir |
 | Kontrol | Çift başına iğnesiz; pozitif kontrol (son konum) | |
 
