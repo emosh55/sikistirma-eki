@@ -172,8 +172,8 @@ def main():
         if args.soru_once:
             ids_listesi = []
             for a, b in ((s0, s1), (s1, s0)):
-                tam_ids = tok(baglam_str + soru_metni(satir["soru"], a, b), add_special_tokens=False)["input_ids"]
-                assert tam_ids[:k_len] == enc["input_ids"], "soru eklenince bağlamın token'ları değişti"
+                # Soru ayrı token'lanıp eklenir: metin sonu ile soru başı birleşip iğne aralığını kaydırmasın
+                tam_ids = enc["input_ids"] + tok.encode(soru_metni(satir["soru"], a, b), add_special_tokens=False)
                 ids_listesi.append(torch.tensor([tam_ids], device=model.device))
             eki = torch.tensor([tok.encode(soru_eki, add_special_tokens=False)], device=model.device)
 
