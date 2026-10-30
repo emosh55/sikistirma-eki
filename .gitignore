@@ -1,2 +1,8 @@
+# Büyük veya yeniden üretilebilir dosyalar (her bilgisayarda betikle üretilir)
 veri/ham/
-_pycache_/
+*.log
+
+# Python / Jupyter / editör
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
