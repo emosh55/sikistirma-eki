@@ -22,7 +22,8 @@ YONTEMLER = {"random": RandomPress, "snapkv": SnapKVPress, "streaming": Streamin
 KONUM_ARALIGI = {"bas": (0.10, 0.20), "orta": (0.45, 0.55), "son": (0.80, 0.90)}
 ALANLAR = [
     "cift_id", "sablon_id", "kategori", "surum", "etiket", "dil", "konum", "yontem", "butce",
-    "baglam_token", "kalan_token", "igne_tok_bas", "igne_tok_son", "igne_tutulan", "kritik_tutulan", "igne_pencerede",
+    "baglam_token", "kalan_token", "igne_tok_bas", "igne_tok_son", "igne_tutulan", "kritik_tutulan", "fark_tutulan",
+    "igne_pencerede",
     "p_dogru", "p_secenek0", "kutle", "dogru_mu", "sure_sn",
 ]
 
@@ -60,8 +61,29 @@ def token_araligi(ofsetler, on, kar_bas, kar_son):
     return tokenler[0], tokenler[-1] + 1
 
 
+def fark_araligi(tok, igne, karsi):
+    """İki sürümün token dizileri arasında farklı olan kısım, bu sürümün iğne cümlesindeki karakter aralığı olarak.
+
+    Samanlıkta iğneden önce boşluk olduğu için cümle başına boşluk eklenip öyle bölünür (token_ek.py ile aynı)."""
+    def bol(m):
+        enc = tok(" " + m, add_special_tokens=False, return_offsets_mapping=True)
+        return enc["input_ids"], [(b - 1, e - 1) for b, e in enc["offset_mapping"]]
+    i1, o1 = bol(igne)
+    i2, _ = bol(karsi)
+    n = min(len(i1), len(i2))
+    bas = 0
+    while bas < n and i1[bas] == i2[bas]:
+        bas += 1
+    son = 0
+    while son < n - bas and i1[-1 - son] == i2[-1 - son]:
+        son += 1
+    if bas >= len(i1) - son:
+        return None
+    return max(0, o1[bas][0]), o1[len(i1) - 1 - son][1]
+
+
 def press_kur(yontem, butce, k_len, araliklar, kayit, elle):
-    """araliklar: {"igne": (bas, son), "kritik": (bas, son) ya da None}; kayit her katman için tutulan oranı toplar."""
+    """araliklar: {"igne": (bas, son), "kritik": ..., "fark": ...} token aralıkları (yoksa None); kayit her katman için tutulan oranı toplar."""
     igne_bas, igne_son = araliklar["igne"]
     oran = 1 - (butce + 0.5) / k_len
     press = YONTEMLER[yontem](compression_ratio=oran, **({"seed": butce} if yontem == "random" else {}))
@@ -145,6 +167,7 @@ def main():
     id_a, id_b = id_a[0], id_b[0]
 
     satirlar = [json.loads(s) for s in open(args.ciftler, encoding="utf-8") if s.strip()]
+    surumler = {(r["cift_id"], r["surum"]): r["igne"] for r in satirlar}
     yontemler = [y for y in args.yontemler.split(",") if y]
     butceler = [int(b) for b in args.butceler.split(",") if b]
 
@@ -181,7 +204,13 @@ def main():
         if satir.get("kritik_aralik"):
             k0, k1 = satir["kritik_aralik"]
             kritik = token_araligi(enc["offset_mapping"], on, kar_bas + k0, kar_bas + k1)
-        araliklar = {"igne": (igne_bas, igne_son), "kritik": kritik}
+        # Ayırt edici token'lar: bu sürümde, çiftin öbür sürümünden farklı bölünen token'lar
+        fark = None
+        karsi = surumler.get((satir["cift_id"], "v2" if satir["surum"] == "v1" else "v1"))
+        fa = fark_araligi(tok, satir["igne"], karsi) if karsi else None
+        if fa:
+            fark = token_araligi(enc["offset_mapping"], on, kar_bas + fa[0], kar_bas + fa[1])
+        araliklar = {"igne": (igne_bas, igne_son), "kritik": kritik, "fark": fark}
         ids = torch.tensor([enc["input_ids"]], device=model.device)
         k_len = ids.shape[1]
         sorular = [
@@ -210,13 +239,15 @@ def main():
                 **ortak, "yontem": yontem, "butce": butce or "", "baglam_token": k_len, "kalan_token": kalan,
                 "igne_tok_bas": igne_bas, "igne_tok_son": igne_son,
                 "igne_tutulan": oran(kayit, "igne"), "kritik_tutulan": oran(kayit, "kritik") if kritik else "",
+                "fark_tutulan": oran(kayit, "fark") if fark else "",
                 "igne_pencerede": pencerede, "p_dogru": round(p_dogru, 4), "p_secenek0": round(p0, 4),
                 "kutle": round(kutle, 4), "dogru_mu": int(p_dogru > 0.5), "sure_sn": round(time.time() - t, 2),
             })
             dosya.flush()
             print(f"{ortak['cift_id']} {ortak['surum']} {konum} {yontem} {butce or ''}: "
                   f"p_dogru={p_dogru:.3f} kütle={kutle:.2f} iğne_tutulan={oran(kayit, 'igne'):.2f}"
-                  + (f" kritik_tutulan={oran(kayit, 'kritik'):.2f}" if kritik else ""))
+                  + (f" kritik_tutulan={oran(kayit, 'kritik'):.2f}" if kritik else "")
+                  + (f" fark_tutulan={oran(kayit, 'fark'):.2f}" if fark else ""))
 
         # İğnesiz kontrol: çift başına bir kez, tam önbellek, aynı soru
         anahtar = (str(ortak["cift_id"]), "", konum, "ignesiz", "")
@@ -230,7 +261,7 @@ def main():
             yazici.writerow({
                 **ortak, "surum": "", "etiket": "", "yontem": "ignesiz", "butce": "", "baglam_token": ids0.shape[1],
                 "kalan_token": kalan, "igne_tok_bas": "", "igne_tok_son": "", "igne_tutulan": "", "kritik_tutulan": "",
-                "igne_pencerede": "", "p_dogru": "", "p_secenek0": round(p0, 4), "kutle": round(kutle, 4),
+                "fark_tutulan": "", "igne_pencerede": "", "p_dogru": "", "p_secenek0": round(p0, 4), "kutle": round(kutle, 4),
                 "dogru_mu": "", "sure_sn": round(time.time() - t, 2),
             })
             dosya.flush()
