@@ -2,9 +2,9 @@
 
 **Türkçede KV Önbellek Hatalarının Veri Madenciliğiyle Analizi** · Veri Madenciliği dersi projesi · 2 kişi · Ekim–Aralık 2026
 
-> **Durum (30 Ekim 2026):** Pilot bitti ve geçti. Yöntem üç seçenekli soruya geçirildi. TBMM samanlıkları indirildi ve temizlendi (54 belge).
-> **Şu anki iş:** pilot bulgularının temiz TBMM samanlıklarıyla tekrarı.
-> **Sıradaki:** ana deney altyapısı ve ana çift seti (2. hafta).
+> **Durum (30 Ekim 2026):** Pilot bitti ve geçti. Temiz TBMM samanlıklarıyla tekrar yapıldı. Token düzeyi ön kayıtlı doğrulama 5/5 hipotezde tuttu. Ana deney kodu (`deney/ana.py`) ve 201 çiftlik şablon taslağı hazır ([karar notu](notlar/ana_altyapi.md)).
+> **Şu anki iş:** eşdeğerlik testi K2 (`analiz/k2_esdegerlik.ipynb`, Korkut'ta) ve şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
+> **Sıradaki:** belge ataması, ana deney ön kaydı (3. hafta).
 
 Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değer" (KV) kaydı tutar. Bellek yetmeyince bu önbellek sıkıştırılır, yani kayıtların bir kısmı atılır. Bu projede iki soruya cevap arıyoruz:
 
@@ -142,21 +142,25 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 ### H2 (2 – 8 Kasım): altyapı ve şablonlar
 
 - [x] ⚡ Pilot bulgularının temiz TBMM samanlıklarıyla tekrarı (`analiz/uc_secenek_temiz.ipynb`, `analiz/temiz_tarama.ipynb`): sonuç `pilot_karari.md` bölüm 7 (D8–D11)
-- [ ] ⚡ **Zorla morfem bölme kapı testi** (`analiz/bolme_kapi.ipynb`): ek kendi token'ı olunca tam önbellekte doğruluk korunuyor mu? Geçerse "bölme türü" ana deneye faktör olarak girer ([araştırma notu](notlar/arastirma_iyilestirme.md) bölüm 1)
-- [ ] ⚡ **Token düzeyi tutulma kaydı** (`analiz/token_kayit.ipynb`): 54 belge, iğnesiz, SnapKV/Knorm/ExpectedAttention. Ana madencilik setinin hamı (araştırma notu bölüm 3)
-- [ ] Token setine biçimbilim özellikleri: zeyrek (Zemberek'in Python sürümü) ile ek türü, sözcük türü, kök/ek token'ı; karakter konumuyla eşleme
+- [x] ⚡ **Zorla morfem bölme kapı testi** (`analiz/bolme_kapi.ipynb`, `bolme_kapi2.ipynb`): ek kendi token'ı olunca tam önbellekte doğruluk korunuyor mu? Sonuç: K3'ün eleyeceği 3 kök çifti dışında morfem 52/54 (%96), normal 54/54; kapı geçti. Model morfem bölmeyi "minimal"den doğal buluyor. Öneri: yardımcı koşul (`ana.py --bolmeler normal,morfem`, yalnız hal eki), çift başına tam önbellek süzgeciyle ([araştırma notu](notlar/arastirma_iyilestirme.md) bölüm 1)
+- [x] ⚡ **Token düzeyi tutulma kaydı** (`analiz/token_kayit.ipynb`): 54 belge, iğnesiz, SnapKV/Knorm/ExpectedAttention. Ana madencilik setinin hamı (araştırma notu bölüm 3)
+- [x] Token setine biçimbilim özellikleri (`deney/ozellik.py`, zeyrek): ek türü, sözcük türü, kök/ek token'ı. Ön kayıtlı doğrulama: [token_onkayit.md](notlar/token_onkayit.md)
 - [ ] 3 kök çiftinin tam önbellekte "yok" demesinin nedeni (iğnenin çevresine bak)
-- [ ] ⚡ `deney/ana.py`: tek ön dolum (prefill), çok bütçe, çok yöntem (bkz. [Bölüm 8](#8-zaman-ve-bellek-tasarrufu))
-  - C şıkkının yeri de döner (A/B iki sıra × C başta/sonda = 4 sıra)
-  - `fark_sonrasi_tutulan` kaydı
-  - Boyutu eşleşmiş rastgele kontrol (hedefli silmede)
-- [ ] ⚡ **Eşdeğerlik testi (K2):** 20 bağlamda `ana.py` ile doğrudan kvpress sonuçları birebir (ya da 1e-3 içinde) aynı mı? **Her yöntem için ayrı** (bazı yöntemler gözlem penceresini özel tutuyor olabilir)
-- [ ] Her sonuç satırına kvpress / transformers sürümü ve git commit kimliği yazılır (tekrar üretilebilirlik)
-- [ ] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): tutulan token'ları gözle doğrula
-- [ ] Şablon yazımı: kategori başına 25–30 şablon. **Taslağı Claude üretir**, Emre ve ekip arkadaşı her çifti doğallık ve "tek fark" açısından kontrol eder (en büyük riski, R1, böyle küçültürüz). Hal ekinde çeşitlilik zorunlu:
-  - Ek çiftleri: -e/-den, -de/-den, -i/-e, -le/-siz
-  - Olağan tamlayıcısı "-den" olan fiiller (alındı, çıkarıldı, ayrıldı) ve "-e" olan fiiller (gönderildi, taşındı) dengeli
-  - Ses değişkenleri: -da/-de/-ta/-te, -ya/-ye (kaynaştırma), -dan/-tan
+- [x] `deney/ana.py`: tek ön dolum (prefill), çok bütçe, çok yöntem (bkz. [Bölüm 8](#8-zaman-ve-bellek-tasarrufu)). kvpress 0.5.5 kaynak kodu okundu, varsayım doğru ([karar notu](notlar/ana_altyapi.md) bölüm 1)
+  - [x] Soru sıraları: 4 değil **6 sıra** (üç seçeneğin bütün sıraları). 4 sırada harf yatkınlığı yapay "yok" cevabı üretiyor (karar notu bölüm 2, A1)
+  - [x] `fark_sonrasi_tutulan`, ayrıca `kelime_`, `ek_`, `sonrasi_`, `fark_tam_tutulan` ve katman başına `fark_katman`
+  - [x] İğnenin log olasılığı (`log_p_igne`, `log_p_kelime`), seçenek kelimelerinin samanlıkta geçme sayısı, isteğe bağlı serbest cevap (`--serbest`)
+- [ ] Boyutu eşleşmiş rastgele kontrol (hedefli silmede, D4)
+- [ ] ⚡ **Eşdeğerlik testi (K2)** (`analiz/k2_esdegerlik.ipynb`, ~15 dk): 20 bağlamda `ana.py` ile doğrudan kvpress birebir (ya da 1e-3 içinde) aynı mı? Her yöntem için ayrı. Soru önce kipi de sınanıyor
+- [x] Her sonuç satırına kvpress / transformers / torch sürümü, dikkat arka ucu (sdpa / eager) ve git commit kimliği yazılır (A2, A3)
+- [ ] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): K2 notebook'unun 3. bölümü
+- [ ] Şablon yazımı: kategori başına 25–30 şablon. **Taslağı Claude üretir**, Emre ve ekip arkadaşı her çifti doğallık ve "tek fark" açısından kontrol eder (en büyük riski, R1, böyle küçültürüz)
+  - [x] Taslak: `veri/sablon_taslak.jsonl`, 67 şablon → `deney/cift_uret.py` → 201 çift. Ekleri kod üretiyor, zeyrek 201/201 doğruladı (karar notu bölüm 6)
+  - [x] Ek çiftleri: -e/-den (54), -de/-den (18), -e/-de (18); olumsuzlukta 5 zaman + "değil" (87); -li/-siz (24, isteğe bağlı). -i/-e çıkarıldı: aynı fiille iki hâlin de doğal olduğu çift yok
+  - [x] -e/-den'de fiilin olağan yönü dengeli: 6 hedef (gönderildi...), 6 kaynak (alındı...), 6 nötr (taşındı...)
+  - [x] Ses değişkenleri: -a/-e/-ya/-ye, -da/-de/-ta/-te, -dan/-den/-tan/-ten'in hepsi var
+  - [ ] **Gözden geçirme:** `veri/sablon_kontrol.csv`, `dogal_mi` sütunu (Emre + ekip arkadaşı)
+  - [ ] Kök kategorisi (ekip arkadaşının planında)
 - [ ] Biçimbilim özellik çıkarıcı (`deney/ozellik.py`): ek türü, ses değişkeni, ekin token'a ayrı düşüp düşmediği, kelime sıklığı (TBMM derleminden), fiilin olağan tamlayıcısı
 - [ ] İngilizce samanlık: TheyWorkForYou (Birleşik Krallık parlamentosu) indirme ve ön işleme, aynı notebook yapısıyla
 
@@ -164,12 +168,12 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 - [ ] **TBMM yerinde oylama sonuçları seti:** "...önergesi kabul edilmiştir / edilmemiştir" cümleleri, metne ekleme yapmadan soru (araştırma notu bölüm 2)
 - [ ] TurBLiMP fiil listesi: hangi fiil hangi hali alır; hal eki şablonlarında fiil–hal karışıklığını ayırmak için
-- [ ] Çiftler şablonlardan üretilir, şablonlar **önce** eğitim / geliştirme / test olarak ayrılır (sızıntı önlemi)
+- [x] Çiftler şablonlardan üretilir, şablonlar **önce** eğitim / geliştirme / test olarak ayrılır (sızıntı önlemi): `cift_uret.py`, grup içinde ~%60/20/20
 - [ ] ⚡ Tam önbellek ve iğnesiz eleme koşusu (K3): tam önbellekte yanlış ya da iğnesiz tahmin edilebilen çiftler kurala göre çıkar
 - [ ] İngilizce çiftler: olumsuzluk (paid / not paid) ve yön (to / from the depot). Türkçedeki hal eki karşılaştırmasının doğrudan karşılığı
 - [ ] **Ana deney ön kaydı** (`notlar/ana_deney_kayit.md`): hipotezler, birincil ölçüt, analiz planı, eşikler (bkz. [Bölüm 6](#6-ana-deney-tasarımı))
-- [ ] ⚡ Kuru çalışma: 20 çift tam ızgara, süre ve bellek ölçümü
-- [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir
+- [ ] ⚡ Kuru çalışma: 20 çift tam ızgara, süre ve bellek ölçümü (K2 notebook'unun 4. bölümü)
+- [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir. Kod hazır: `cift_uret.py --belge-ata` (Korkut'ta), `ana.py` sayıları her satıra yazıyor
 - [ ] **Rapor iskeleti:** giriş, literatür ve yöntem bölümleri şimdiden yazılmaya başlar (deney koşarken). Rapordaki şekillerin listesi dondurulur (Bölüm 7)
 
 ### H4 (16 – 22 Kasım): ana deney
@@ -217,7 +221,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 | Yöntem | SnapKV, ExpectedAttention, Knorm, StreamingLLM (yalnız son konum) | Dikkat tabanlı, soru-bağımsız tasarlanmış, dikkatsiz, konumsal: dört farklı aile |
 | Bütçe | 8K'da 7168, 6144, 5120, 4096, 3072, 2048 (oran 0,90–0,25) | Temiz samanlıkta ayırt edici aralık 6144–4096 (pilot_karari D8) |
 | Soru yeri | Ana: soru sıkıştırmadan sonra. Kontrol: soru önce, 512, 256, 128 | Soru önce verilince 512'de bile hata yok (D9) |
-| Soru | 3 seçenek × 4 sıra | C konumu yatkınlığı ölçülür ve ortalamayla giderilir |
+| Soru | 3 seçenek × 6 sıra (bütün sıralar) | Harf ve konum yatkınlığı ortalamada gider; sıra başına sonuç `p_siralar`'da (A1) |
 | Kontrol | Çift başına iğnesiz; pozitif kontrol (son konum) | |
 
 **Ön kayda girecek hipotezler (taslak):**
@@ -356,11 +360,11 @@ Hızlı yol tahminleri K2'deki ölçümle güncellenecek.
 
 | Klasör | İçerik |
 | --- | --- |
-| `deney/` | Deney kodu: `dongu.py` (A/B pilot döngüsü), `uc_secenek.py` (üç seçenekli soru), `hedefli_sil.py` (token'ları elle silme), `tbmm_indir.py` (tutanak temizleme), `token_ek.py`, `model_ayir.py`, `smoke.py` |
+| `deney/` | Deney kodu: **`ana.py` (ana deney: tek ön doldurma, çok yöntem × bütçe, 6 soru sırası)**, `cift_uret.py` (şablondan çift üretimi, zeyrek denetimi, belge ataması), `dongu.py` (A/B pilot döngüsü), `uc_secenek.py` (üç seçenekli soru), `bolme.py` (zorla morfem bölme), `token_kayit.py` / `ozellik.py` / `token_dogrulama.py` (token düzeyi tutulma, biçimbilim, ön kayıtlı testler), `hedefli_sil.py` (token'ları elle silme), `tbmm_indir.py` (tutanak temizleme), `token_ek.py`, `model_ayir.py`, `smoke.py` |
 | `analiz/` | Notebook'lar: TBMM ön işleme, pilot, hedefli silme, üç seçenek denemeleri |
 | `veri/` | Çift dosyaları (`*.jsonl`), TBMM künyesi ve adres listesi. `veri/ham/` ve `veri/html/` GitHub'da yok, notebook ile yeniden üretilir |
 | `sonuclar/` | Deney çıktıları (CSV) |
-| `notlar/` | Ön kayıtlar (`kararlar.md`, `kararlar_ek.md`) ve `pilot_karari.md` |
+| `notlar/` | Ön kayıtlar (`kararlar.md`, `kararlar_ek.md`, `token_onkayit.md`), `pilot_karari.md`, `arastirma_iyilestirme.md`, `ana_altyapi.md` (ana deney kararları ve kaynakları) |
 
 **Kurulum**
 
@@ -390,6 +394,7 @@ RTX 4090 (24 GB) üzerinde çalışıyor. Qwen3-8B, 8K bağlamda en çok ~18,4 G
 
 ## 13. Kaynaklar
 
+- Ana deney tasarım kararlarının kaynakları (seçenek sırası yanlılığı, ilk token / yazılan cevap, "hiçbiri" seçeneği, soru görünürlüğü, yöntemler): [notlar/ana_altyapi.md](notlar/ana_altyapi.md#kaynaklar)
 - kvpress (NVIDIA): https://github.com/NVIDIA/kvpress
 - KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction (NeurIPS 2025): https://arxiv.org/abs/2505.23416
 - ChunkKV: Semantic-Preserving KV Cache Compression: https://arxiv.org/abs/2502.00299

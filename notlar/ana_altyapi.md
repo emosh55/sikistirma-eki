@@ -1,0 +1,134 @@
+# Ana deney altyapısı: kararlar ve dayanakları
+
+Tarih: 30 Ekim 2026. Bu not `deney/ana.py`, `analiz/k2_esdegerlik.ipynb`, `deney/cift_uret.py` ve `veri/sablon_taslak.jsonl` ile birlikte yazıldı. Her kararın yanında neye dayandığı var: kvpress kaynak kodu, literatür ya da bizim pilot sonucumuz. Ana deney koşmadan önce bu kararlar ön kayda (`notlar/ana_deney_kayit.md`, H3) aktarılır.
+
+## 1. Tek ön doldurma neden doğru? (kvpress 0.5.5 kaynak kodu)
+
+Pilotta her (yöntem, bütçe) için 8K'lık metin baştan okunuyordu. `ana.py` metni bir kez okuyor. Bunun doğru olması için kvpress'in iki şeyi böyle yapması gerekiyordu. Kaynak kodu okundu, ikisi de doğru:
+
+1. **Budama, katmanın dikkati hesaplandıktan sonra.** `BasePress.forward_hook` dikkat katmanının ileri geçişinden sonra çalışıyor. O katmanın dikkati tam önbellekle hesaplanmış oluyor, sonra yalnız o katmanın önbelleği budanıyor. Sonraki katmana giden gizli durum budamadan etkilenmiyor. Yani ön doldurmadaki bütün gizli durumlar ve her yöntemin verdiği puanlar, sıkıştırma olsa da olmasa da aynı.
+2. **Budama = puan → en yüksek k → seçme.** `ScorerPress.compress`: `score()` → `topk(compute_n_kept(...))` → anahtar ve değerlere `gather`. `ana.py` her (yöntem, bütçe) için kvpress'in kendi press nesnesinin `score()`'unu çağırıyor, aynı `topk`'ı alıyor ve tam önbellekten aynı `gather`'ı yapıyor.
+
+Yöntemlere özel ayrıntılar (hepsi koda yansıdı):
+
+| Yöntem | Kaynak kodda gördüğümüz | Sonuç |
+| --- | --- | --- |
+| SnapKV | Son 64 token (gözlem penceresi) en yüksek puanla doldurulup hep tutuluyor. Puanlar bf16 | Bütçenin 64'ü pencereye gidiyor. bf16'da eşit puanlar çok, bu yüzden `topk` her bütçe için ayrı alınıyor (büyük bütçenin ilk k'sı alınmıyor) |
+| ExpectedAttention | İlk 4 token (sink) hep tutuluyor. Puan, bağlamdaki sorgu (query) vektörlerinin ortalama ve kovaryansından; bütçeye bağlı değil | Kontrol: K2 bölüm 3 |
+| Knorm | Puan float32 (0.5.5'te bf16 eşitlik sorunu düzeltilmiş) | Eşitlik kırılması `topk`'a kalmıyor |
+| StreamingLLM | Puan bütçeye bağlı: ilk 4 + son (bütçe − 4) token | Her bütçe için ayrı `score()` çağrılıyor |
+
+**Kanıt:** varsayım kaynak kodundan çıkarıldı, ama K2 notebook'u bunu deneyle sınıyor: 20 bağlamda, 4 yöntem × 3 bütçe için `ana.py`'nin önbelleği ile kvpress'in kendi budadığı önbellek bit bit karşılaştırılıyor. Geçme ölçütü README'deki gibi: aynı ya da olasılıklar 0,001 içinde. Bit düzeyinde aynı çıkmasını bekliyoruz.
+
+**Kazanç:** pilotta bağlam başına 12 koşul × ~1 sn ön doldurma vardı. Şimdi 1 ön doldurma. K2 gerçek hızlanmayı ölçecek.
+
+## 2. Soru biçimi: üç seçenek, 6 sıra (README'de 4 sıra yazıyordu)
+
+**Karar A1.** A/B/C'nin 3! = 6 sırasının hepsi sorulur. Her sırada A+B+C olasılığı 1'e bölünüp seçeneklere dağıtılır, 6 sıranın ortalaması alınır.
+
+**Neden.** Zheng ve ark. (ICLR 2024) çoktan seçmeli soruda modellerin belli harfleri ("A") tercih ettiğini ve bunun asıl kaynağının harf token'ına önsel yatkınlık olduğunu gösterdi. Bütün sıraların ortalaması bu yatkınlığı götürüyor. README'deki 4 sıralı plan ([s0, s1, YOK], [s1, s0, YOK], [YOK, s0, s1], [YOK, s1, s0]) dengeli değil: "yok" hiç B'de durmuyor. Basit bir sınama:
+
+| Model hep "A" diyorsa (A=0,9, B=0,05, C=0,05) | p_doğru | p_karşı | p_yok |
+| --- | --- | --- | --- |
+| 4 sıra | 0,26 | 0,26 | **0,48** |
+| 6 sıra | 0,33 | 0,33 | 0,33 |
+
+4 sırada harf yatkınlığı yapay bir "yok" cevabına dönüşüyor. Bizim ana bağımlı değişkenimiz tam olarak bu ayrım (doğru / karşı / yok). 6 sıra, 4 sıraya göre %50 daha fazla soru demek. Sorular kısa (~50 token), ön doldurmanın yanında ucuz. Süre K2'de ölçülür. İlk iki sıra pilottakiyle (`uc_secenek.py`) aynı. `--siralar 4` ve `--siralar 2` seçenekleri karşılaştırma için duruyor. Sıra başına sonuç `p_siralar` sütununda, yani konum yatkınlığı sonradan da incelenebilir.
+
+**"Metinde bu bilgi yok" seçeneği.** Tam ve ark. (2025) "hiçbiri" seçeneği doğru olduğunda 28 modelin doğruluğunun %30–50 düştüğünü gösterdi. OneRuler (Kim ve ark. 2025) ise "yok" seçeneği eklenince modellerin bunu gereğinden sık seçtiğini buldu. İki yönde de yanlılık olabildiği için C'nin etkisini iki kontrolle ölçüyoruz: iğnesiz koşulda doğru cevap "yok" (pilotta 30/30 yok), tam önbellekte doğru cevap iğnedeki seçenek. Bu iki koşul her çift için ana veride var.
+
+**Harf olasılığı ile modelin yazdığı cevap.** Wang ve ark. (ACL Findings 2024) talimatla eğitilmiş modellerde ilk token olasılığının yazılan cevapla her zaman örtüşmediğini gösterdi (küçük modellerde %60'a varan uyumsuzluk; kısıtlı talimatla azalıyor). Bizim talimatımız kısıtlı ("Yalnızca A, B ya da C harfiyle cevap ver") ve düşünme kapalı. Yine de `ana.py --serbest N` her koşulda modelin cevabını da yazdırıyor. K2 kuru çalışmasında uyum ölçülür, ana deneyde ızgaranın ~%10'unda (README H4, R13).
+
+## 3. Soru sıkıştırmadan sonra (D9'u destekleyen yeni çalışma)
+
+Luo ve ark. (2026, "How Query Visibility Changes KV-Cache Compression Rankings") kvpress 0.5.4 ile aynı bütçede soru önce / soru sonra kurulumlarını karşılaştırdı:
+- Soru sonra verildiğinde SnapKV en çok düşen yöntem (+0,198 fark) ve "baştaki ve son token'ları tut" taban çizgisinin altına iniyor.
+- ExpectedAttention'ın düşüşü küçük (+0,024).
+- Dikkat arka ucu (eager / sdpa) sonuçları −0,22 kaydırabiliyor.
+
+Bizim pilot bulgumuzla aynı yönde (D9: soru önce verilince 512'de bile hata yok). İki sonuç çıkardık:
+- **Karar A2.** Her satıra dikkat arka ucu (`dikkat` sütunu: `sdpa` / `eager`) yazılır. Bütün koşular aynı arka uçla yapılır, K2 de aynı arka uçla.
+- Soru sonra kurulumu (bağlam önbelleğinin tekrar kullanıldığı gerçek senaryo; KVzip, Kim ve ark. 2025) ana kurulum olarak kalır. Soru önce, D9'daki gibi kontrol: `ana.py --soru-once --butceler 512,256,128`.
+
+## 4. Kayıt ve tekrar üretilebilirlik
+
+- **Karar A3.** Her satıra kvpress, transformers ve torch sürümü, dikkat arka ucu ve git commit kimliği yazılır. `deney/` klasöründe commit'lenmemiş değişiklik varsa commit'in sonuna `+degisik` eklenir. Her koşu ayrıca `<cikti>.meta.json` dosyasına bütün argümanlarla ve GPU adıyla eklenir.
+- Kaldığı yerden devam: anahtar (çift, sürüm, konum, bölme, soru yeri, yöntem, bütçe).
+
+## 5. Ölçülen tutulma oranları
+
+Hepsi 36 katman × 8 kafa ortalaması. Ana analizde hangisinin "ek kaybını" en iyi açıkladığına bakılacak (README H-2).
+
+| Sütun | Ne | Neden |
+| --- | --- | --- |
+| `igne_tutulan` | iğne cümlesinin bütün token'ları | iğne kaybı ("yok") |
+| `kelime_tutulan` | cevabı taşıyan kelime | kelime düzeyi kayıp |
+| `ek_tutulan` | gövde dışındaki kısım (gövde şablonda veriliyor; yoksa iki seçeneğin ortak öneki) | ekin kendisi |
+| `fark_tutulan` | iki sürümü ayıran token'lar (pilottakiyle aynı tanım) | pilotla karşılaştırma |
+| `fark_sonrasi_tutulan` | fark'ın başından cümle sonuna (D7, `hedefli_sil.py` ile aynı) | pilot hedefli silmede bilgi sonraki token'lara yayılıyordu |
+| `sonrasi_tutulan` | yalnız fark'tan sonraki token'lar | yayılma etkisini ekten ayırmak |
+| `fark_tam_tutulan` | fark token'larının hepsinin tutulduğu katman × kafa payı | kısmi tutmayı ayırmak |
+| `fark_katman` | katman başına fark tutulması (36 sayı) | madencilikte katman profili |
+
+Ek olarak `log_p_igne` ve `log_p_kelime`: modelin iğneyi ne kadar beklenmedik bulduğu. Ön doldurmanın çıktısından hesaplanıyor, ek süre yok. Bölmeler arası karşılaştırmada ve madencilikte özellik olarak kullanılacak.
+
+## 6. Şablonlar (taslak)
+
+`veri/sablon_taslak.jsonl`: 67 şablon. `python deney/cift_uret.py` ile 201 çift üretiliyor (`veri/ana_ciftler_taslak.jsonl`). Gözden geçirme tablosu: `veri/sablon_kontrol.csv`.
+
+**Ekleri elle değil kod yazıyor.** Ünlü uyumu, kaynaştırma (-ya/-ye), ünsüz benzeşmesi (-dan/-tan), olumsuzluk ve zaman ekleri `cift_uret.py`'de. Böylece yazım hatası olmuyor ve ses değişkenleri planlı dağılıyor. Üretilen her kelime zeyrek ile çözümlenip beklenen ekin (Dat, Abl, Loc, Neg, Past, Narr, Fut, Prog1, Aor, With, Without) orada olduğu denetleniyor: 201/201 tamam. Ünsüz yumuşaması olan kelimeler (kitap → kitaba) kod tarafından reddediliyor; gövde değişince "tek fark" bozulur.
+
+**Dağılım:**
+
+| Kategori | Ek türü | Şablon | Çift | Not |
+| --- | --- | --- | --- | --- |
+| hal_eki | -e / -den | 18 | 54 | fiilin olağan yönü dengeli: 6 hedef (gönderildi...), 6 kaynak (alındı...), 6 nötr (taşındı...) |
+| hal_eki | -de / -den | 6 | 18 | bulunma / ayrılma (gişede / gişeden satıldı) |
+| hal_eki | -e / -de | 6 | 18 | yönelme / bulunma (garaja / garajda park edildi) |
+| olumsuzluk | -di / -medi | 6 | 18 | |
+| olumsuzluk | -miş / -memiş | 5 | 15 | |
+| olumsuzluk | -ecek / -meyecek | 5 | 15 | |
+| olumsuzluk | -iyor / -miyor | 5 | 15 | |
+| olumsuzluk | -ir / -mez | 4 | 12 | olumsuzda ek araya girmiyor, değişiyor |
+| olumsuzluk | değil | 4 | 12 | ek değil ayrı kelime: Türkçe içinde ek / kelime karşılaştırması (H-5'in Türkçe içi karşılığı) |
+| yokluk_eki | -li / -siz | 8 | 24 | isteğe bağlı küçük kategori (yapım eki, olumsuzluğa benzer anlam) |
+
+Hal ekinde ses değişkenleri: -a/-e/-ya/-ye ve -da/-de/-ta/-te, -dan/-den/-tan/-ten'in hepsi var (ayrıntı: `cift_uret.py` çıktısındaki "ses" satırı).
+
+**Bilerek dışarıda bırakılanlar:**
+- **-i / -e** (README'de vardı): aynı fiille iki hâlin de doğal olduğu çift neredeyse yok ("raporu baktı" olmuyor). Fiil değişirse tek fark bozulur.
+- **Kök kategorisi:** ekip arkadaşının planında (4. gün). Taslak yalnız hal eki, olumsuzluk ve -li/-siz.
+- Pilot şablonları (Karar 2): aynı cümleler kullanılmadı. Bazı fiiller ortak (taşındı, gönderildi), cümleler farklı.
+
+**Gözden geçirme (Emre ve ekip arkadaşı).** `veri/sablon_kontrol.csv` Excel'de açılır. Her satırda v1, v2 ve soru var. `dogal_mi` sütununa E/H, gerekirse `not`'a kısa açıklama. Özellikle bakılacaklar:
+1. İki sürüm de doğal Türkçe mi? (ör. "Yakıt istasyona temin edildi" sınırda olabilir)
+2. Fiilin olağan yönü (`fiil_yonu`: e / den / notr) doğru mu? Bu, -den → -e kaymasını açıklayan özellik olacak. Pilotta 13 hatanın çoğu "gönderildi / getirildi" fiillerindeydi.
+3. Soru iki seçeneği de doğal soruyor mu?
+
+Düzeltme `veri/sablon_taslak.jsonl`'da yapılır ve `cift_uret.py` yeniden çalıştırılır. Belge ataması Korkut'ta: `python deney/cift_uret.py --belge-ata` (seçenek kelimeleri ve gövde samanlıkta geçmeyen bir belge seçer).
+
+**Bölümler.** Şablonlar kategori × ek türü × fiil yönü grubu içinde eğitim / geliştirme / test olarak ayrıldı (~%60/20/20, tohum 0). Bir şablonun üç çifti hep aynı bölümde.
+
+**Soru ile iğne arasındaki sözcük örtüşmesi.** Sorular iğnenin kelimelerini tekrar ediyor. NoLiMa (Modarressi ve ark. 2025) böyle birebir örtüşmenin bulmayı kolaylaştırdığını gösterdi. Bizim için bu istenen bir şey: model cümleyi bulsun, belirsizlik yalnız ekte kalsın. Raporda sınırlılık olarak yazılacak. "Doğal iğne" deneyi (H6) bunu kısmen dengeler.
+
+## 7. Sıradaki adımlar
+
+1. Emre Korkut'ta `analiz/k2_esdegerlik.ipynb`'yi çalıştırır (~15 dk). K2 geçerse README Bölüm 8'deki hızlı yol açılır. Geçmezse klasik yol (R2).
+2. Şablon gözden geçirme (Emre + ekip arkadaşı), sonra `--belge-ata`.
+3. H3: ana deney ön kaydı. Bu nottaki A1–A3 ve şablon kuralları oraya taşınır.
+
+## Kaynaklar
+
+- Zheng, Zhou, Meng, Zhou, Huang (2024). *Large Language Models Are Not Robust Multiple Choice Selectors.* ICLR 2024. https://arxiv.org/abs/2309.03882
+- Wang ve ark. (2024). *"My Answer is C": First-Token Probabilities Do Not Match Text Answers in Instruction-Tuned Language Models.* Findings of ACL 2024. https://arxiv.org/abs/2402.14499
+- Tam, Wu, Lin, Chen (2025). *None of the Above, Less of the Right: Parallel Patterns between Humans and LLMs on Multi-Choice Questions Answering.* Findings of ACL 2025. https://arxiv.org/abs/2503.01550
+- Kim ve ark. (2025). *One ruler to measure them all: Benchmarking multilingual long-context language models* (OneRuler). https://arxiv.org/abs/2503.01996
+- Luo, Liang, Liang, Xuan (2026). *How Query Visibility Changes KV-Cache Compression Rankings: A Matched-Budget Audit.* https://arxiv.org/abs/2607.11942
+- Kim ve ark. (2025). *KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction.* NeurIPS 2025. https://arxiv.org/abs/2505.23416
+- Li ve ark. (2024). *SnapKV: LLM Knows What You are Looking for Before Generation.* NeurIPS 2024. https://arxiv.org/abs/2404.14469
+- Devoto, Zhao, Scardapane, Minervini (2024). *A Simple and Effective L2 Norm-Based Strategy for KV Cache Compression.* EMNLP 2024. https://arxiv.org/abs/2406.11430
+- Devoto, Jeblick, Jégou (2025). *Expected Attention: KV Cache Compression by Estimating Attention from Future Queries Distribution.* https://arxiv.org/abs/2510.00636 (kvpress kütüphanesi de bu çalışmada tanıtılıyor)
+- Xiao ve ark. (2024). *Efficient Streaming Language Models with Attention Sinks* (StreamingLLM). ICLR 2024. https://arxiv.org/abs/2309.17453
+- Modarressi ve ark. (2025). *NoLiMa: Long-Context Evaluation Beyond Literal Matching.* ICML 2025. https://arxiv.org/abs/2502.05167
+- Chen, Geh, Grover ve ark. (2026). *The Pitfalls of KV Cache Compression.* ACL 2026. https://arxiv.org/abs/2510.00231
+- Kaynak kodu: kvpress 0.5.5 (`presses/base_press.py`, `scorer_press.py`, `snapkv_press.py`, `knorm_press.py`, `expected_attention_press.py`, `streaming_llm_press.py`, `utils.py`)

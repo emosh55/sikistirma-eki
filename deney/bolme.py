@@ -35,21 +35,26 @@ ALANLAR = [
 ]
 
 
-def bol(kelime, karsi):
-    """Kelimeyi kök ve ek parçalarına ayırır (karşı seçenekle ortak önek = kök)."""
+def bol(kelime, karsi, govde=None):
+    """Kelimeyi kök ve ek parçalarına ayırır (karşı seçenekle ortak önek = kök).
+
+    govde verilirse kök odur (ana set: gişede / gişeden ortak öneki "gişede" olurdu, gövde "gişe")."""
     if "'" in kelime:
         kok, ek = kelime.split("'", 1)
         return kok, ["'", ek]
-    i = 0
-    while i < min(len(kelime), len(karsi)) and kelime[i] == karsi[i]:
-        i += 1
+    if govde and kelime.startswith(govde):
+        i = len(govde)
+    else:
+        i = 0
+        while i < min(len(kelime), len(karsi)) and kelime[i] == karsi[i]:
+            i += 1
     kok, ek = kelime[:i], kelime[i:]
-    if ek[:2] in ("ma", "me") and len(ek) > 2:
+    if ek[:2] in ("ma", "me") and len(ek) > 2 and ek not in ("maz", "mez"):
         return kok, [ek[:2], ek[2:]]
     return kok, [ek]
 
 
-def igne_tokenleri(tok, igne, kelime, karsi, bolme):
+def igne_tokenleri(tok, igne, kelime, karsi, bolme, govde=None):
     """İğneyi (başında boşlukla) token'lar. Döndürür: token listesi, kelime aralığı, ek aralığı, parça yazısı.
 
     normal:  Qwen'in kendi bölmesi.
@@ -58,7 +63,7 @@ def igne_tokenleri(tok, igne, kelime, karsi, bolme):
              token'lanır (kas|aya -> kas|a|ya). Normal bölmeye en yakın morfem bölmesi.
     """
     j = igne.index(kelime)
-    kok, ekler = bol(kelime, karsi)
+    kok, ekler = bol(kelime, karsi, govde)
     enc = lambda s: tok.encode(s, add_special_tokens=False)
     seg = " " + igne
     kb, eb, ks = 1 + j, 1 + j + len(kok), 1 + j + len(kelime)
