@@ -255,3 +255,10 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 - İğnesiz: 152/162 "yok"; P(doğru) > 0,9 olan şablon yok.
 
 **Karar (Emre, 2 Kasım):** K3'e ayırt etme şartı eklenir (tam önbellekte çiftin `ayrim` ≥ 4,4, yani iki sürüm de ~%90 ayrılıyor). de/den ve e/de hipotez testinden çıkar, betimsel raporlanır ("anlamca yakın ek çiftleri"). Hal eki için net yönlü fiillerle yeni e/den şablonları yazılır; test bölümünde hal eki ≥ 30 çift hedeflenir.
+
+**2. parti sonucu (k3_parti2, 36 eğitim + geliştirme çifti):** ayrım medyanı 7,6 (1. parti -e/-den 9,3); ayrım < 4,4 olan 7/36 (1. partide 11/45). Yönü net fiil de tek başına yetmiyor: "Seyirciler sahaya / sahadan koştu" 0,2, "Mahkûmlar avluya / avludan çıktı" 0,4. Ama en iyiler de burada: "göç etti" 16,6–17,7, "kaydırıldı" 10,3–15,9. Toplamda -e/-den çiftlerinin ~%78'i ayırt etme şartını geçiyor; testte 45 çiftten ~35 kalması beklenir.
+
+**Doğallık gözden geçirmesi (Emre 1–100, Mert 101–201; `veri/sablon_kontrol.xlsx`):** 172 E, 29 H.
+- **Çıkarılan 16 çift** (düzeltmesi zor): -e/-den 10 (ana-hal-007, 024, 025–027 "satın alındı" şablonunun tamamı, 030, 031, 040, 042, 046), -e/-de 6 (081, 083, 084, 087, 088, 089). Şablon dosyasında `cikar` ile işaretli; `cift_uret.py` yazmaz ama kimlik ve belge sırası değişmez.
+- **Düzeltilen 13 çift** (notlara göre): ana-olm-044, 045 (zarf "bu yıl", "bu kez"), 052 ("depo olarak"), 066 ("Harç ücreti ret hâlinde"), 076 ("tamamen hazır"), 078 ("oylamaya hazır"), 079 ("yurt dışında geçerli"); ana-yok-004–006 ("faizli olarak verildi"), ana-yok-013–015 (kalıp "Gösteri / Kazı / Yürüyüş izinli yapıldı"). Düzeltilen cümleler yeniden gözden geçirilmeli. Eski ön izleme satırları `k3_onizleme.csv`'den silindi; k3_parti2 yeniden çalışınca eğitim + geliştirmedekiler tekrar ölçülür.
+- 2. partinin 72 çifti için `veri/sablon_kontrol_parti2.xlsx` (Doğal mı + Anlam farklı mı) bekliyor.

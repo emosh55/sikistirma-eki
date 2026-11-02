@@ -5,7 +5,7 @@ ana-hal-003,ana-hal-s01,hal_eki,e/den,e,gelistirme,Yedek parçalar servise gönd
 ana-hal-004,ana-hal-s02,hal_eki,e/den,e,egitim,Toplantı evrakı büroya götürüldü.,Toplantı evrakı bürodan götürüldü.,"Toplantı evrakı büroya mı götürüldü, bürodan mı?",ya,dan,tamam,,
 ana-hal-005,ana-hal-s02,hal_eki,e/den,e,egitim,Kayıt defterleri ofise götürüldü.,Kayıt defterleri ofisten götürüldü.,"Kayıt defterleri ofise mi götürüldü, ofisten mi?",e,ten,tamam,,
 ana-hal-006,ana-hal-s02,hal_eki,e/den,e,egitim,Ses kayıtları stüdyoya götürüldü.,Ses kayıtları stüdyodan götürüldü.,"Ses kayıtları stüdyoya mı götürüldü, stüdyodan mı?",ya,dan,tamam,,
-ana-hal-007,ana-hal-s03,hal_eki,e/den,e,egitim,Şikâyet dilekçesi birime iletildi.,Şikâyet dilekçesi birimden iletildi.,"Şikâyet dilekçesi birime mi iletildi, birimden mi?",e,den,tamam,,
+ana-hal-007,ana-hal-s03,hal_eki,e/den,e,egitim,Şikâyet dilekçesi birime iletildi.,Şikâyet dilekçesi birimden iletildi.,"Şikâyet dilekçesi birime mi iletildi, birimden mi?",e,den,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-008,ana-hal-s03,hal_eki,e/den,e,egitim,Acil durum bildirimi karakola iletildi.,Acil durum bildirimi karakoldan iletildi.,"Acil durum bildirimi karakola mı iletildi, karakoldan mı?",a,dan,tamam,,
 ana-hal-009,ana-hal-s03,hal_eki,e/den,e,egitim,Seçim tutanakları kurula iletildi.,Seçim tutanakları kuruldan iletildi.,"Seçim tutanakları kurula mı iletildi, kuruldan mı?",a,dan,tamam,,
 ana-hal-010,ana-hal-s04,hal_eki,e/den,e,egitim,Kargo paketleri şubeye dağıtıldı.,Kargo paketleri şubeden dağıtıldı.,"Kargo paketleri şubeye mi dağıtıldı, şubeden mi?",ye,den,tamam,,
@@ -22,14 +22,14 @@ ana-hal-020,ana-hal-s07,hal_eki,e/den,den,egitim,Yedek jeneratör hangara alınd
 ana-hal-021,ana-hal-s07,hal_eki,e/den,den,egitim,Eski kayıtlar sunucuya alındı.,Eski kayıtlar sunucudan alındı.,"Eski kayıtlar sunucuya mı alındı, sunucudan mı?",ya,dan,tamam,,-e okuması: içeri alındı
 ana-hal-022,ana-hal-s08,hal_eki,e/den,den,egitim,Arızalı tren depoya çekildi.,Arızalı tren depodan çekildi.,"Arızalı tren depoya mı çekildi, depodan mı?",ya,dan,tamam,,
 ana-hal-023,ana-hal-s08,hal_eki,e/den,den,egitim,Tekne kıyıya çekildi.,Tekne kıyıdan çekildi.,"Tekne kıyıya mı çekildi, kıyıdan mı?",ya,dan,tamam,,
-ana-hal-024,ana-hal-s08,hal_eki,e/den,den,egitim,Gemi havuza çekildi.,Gemi havuzdan çekildi.,"Gemi havuza mı çekildi, havuzdan mı?",a,dan,tamam,,
-ana-hal-025,ana-hal-s09,hal_eki,e/den,den,egitim,Yeni bilgisayarlar belediyeye satın alındı.,Yeni bilgisayarlar belediyeden satın alındı.,"Yeni bilgisayarlar belediyeye mi satın alındı, belediyeden mi?",ye,den,tamam,,-e okuması: ... için satın alındı
-ana-hal-026,ana-hal-s09,hal_eki,e/den,den,egitim,Eğitim setleri üniversiteye satın alındı.,Eğitim setleri üniversiteden satın alındı.,"Eğitim setleri üniversiteye mi satın alındı, üniversiteden mi?",ye,den,tamam,,-e okuması: ... için satın alındı
-ana-hal-027,ana-hal-s09,hal_eki,e/den,den,egitim,Tarihi tablolar galeriye satın alındı.,Tarihi tablolar galeriden satın alındı.,"Tarihi tablolar galeriye mi satın alındı, galeriden mi?",ye,den,tamam,,-e okuması: ... için satın alındı
+ana-hal-024,ana-hal-s08,hal_eki,e/den,den,egitim,Gemi havuza çekildi.,Gemi havuzdan çekildi.,"Gemi havuza mı çekildi, havuzdan mı?",a,dan,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-025,ana-hal-s09,hal_eki,e/den,den,egitim,Yeni bilgisayarlar belediyeye satın alındı.,Yeni bilgisayarlar belediyeden satın alındı.,"Yeni bilgisayarlar belediyeye mi satın alındı, belediyeden mi?",ye,den,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-026,ana-hal-s09,hal_eki,e/den,den,egitim,Eğitim setleri üniversiteye satın alındı.,Eğitim setleri üniversiteden satın alındı.,"Eğitim setleri üniversiteye mi satın alındı, üniversiteden mi?",ye,den,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-027,ana-hal-s09,hal_eki,e/den,den,egitim,Tarihi tablolar galeriye satın alındı.,Tarihi tablolar galeriden satın alındı.,"Tarihi tablolar galeriye mi satın alındı, galeriden mi?",ye,den,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-028,ana-hal-s10,hal_eki,e/den,den,gelistirme,Yakıt istasyona temin edildi.,Yakıt istasyondan temin edildi.,"Yakıt istasyona mı temin edildi, istasyondan mı?",a,dan,tamam,,-e okuması: ... için temin edildi
 ana-hal-029,ana-hal-s10,hal_eki,e/den,den,gelistirme,İlaçlar eczaneye temin edildi.,İlaçlar eczaneden temin edildi.,"İlaçlar eczaneye mi temin edildi, eczaneden mi?",ye,den,tamam,,-e okuması: ... için temin edildi
-ana-hal-030,ana-hal-s10,hal_eki,e/den,den,gelistirme,Kâğıt matbaaya temin edildi.,Kâğıt matbaadan temin edildi.,"Kâğıt matbaaya mı temin edildi, matbaadan mı?",ya,dan,tamam,,-e okuması: ... için temin edildi
-ana-hal-031,ana-hal-s11,hal_eki,e/den,den,egitim,Yolcular gemiye tahliye edildi.,Yolcular gemiden tahliye edildi.,"Yolcular gemiye mi tahliye edildi, gemiden mi?",ye,den,tamam,,
+ana-hal-030,ana-hal-s10,hal_eki,e/den,den,gelistirme,Kâğıt matbaaya temin edildi.,Kâğıt matbaadan temin edildi.,"Kâğıt matbaaya mı temin edildi, matbaadan mı?",ya,dan,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-031,ana-hal-s11,hal_eki,e/den,den,egitim,Yolcular gemiye tahliye edildi.,Yolcular gemiden tahliye edildi.,"Yolcular gemiye mi tahliye edildi, gemiden mi?",ye,den,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-032,ana-hal-s11,hal_eki,e/den,den,egitim,Aileler kampa tahliye edildi.,Aileler kamptan tahliye edildi.,"Aileler kampa mı tahliye edildi, kamptan mı?",a,tan,tamam,,
 ana-hal-033,ana-hal-s11,hal_eki,e/den,den,egitim,Hastalar bahçeye tahliye edildi.,Hastalar bahçeden tahliye edildi.,"Hastalar bahçeye mi tahliye edildi, bahçeden mi?",ye,den,tamam,,
 ana-hal-034,ana-hal-s12,hal_eki,e/den,den,test,Atık su havuza boşaltıldı.,Atık su havuzdan boşaltıldı.,"Atık su havuza mı boşaltıldı, havuzdan mı?",a,dan,tamam,,
@@ -38,13 +38,13 @@ ana-hal-036,ana-hal-s12,hal_eki,e/den,den,test,Yakıt tanka boşaltıldı.,Yakı
 ana-hal-037,ana-hal-s13,hal_eki,e/den,notr,egitim,Laboratuvar cihazları kampüse taşındı.,Laboratuvar cihazları kampüsten taşındı.,"Laboratuvar cihazları kampüse mi taşındı, kampüsten mi?",e,ten,tamam,,
 ana-hal-038,ana-hal-s13,hal_eki,e/den,notr,egitim,Eski mobilyalar bodruma taşındı.,Eski mobilyalar bodrumdan taşındı.,"Eski mobilyalar bodruma mı taşındı, bodrumdan mı?",a,dan,tamam,,
 ana-hal-039,ana-hal-s13,hal_eki,e/den,notr,egitim,Arşiv kutuları binaya taşındı.,Arşiv kutuları binadan taşındı.,"Arşiv kutuları binaya mı taşındı, binadan mı?",ya,dan,tamam,,
-ana-hal-040,ana-hal-s14,hal_eki,e/den,notr,egitim,Ödenek fona aktarıldı.,Ödenek fondan aktarıldı.,"Ödenek fona mı aktarıldı, fondan mı?",a,dan,tamam,,
+ana-hal-040,ana-hal-s14,hal_eki,e/den,notr,egitim,Ödenek fona aktarıldı.,Ödenek fondan aktarıldı.,"Ödenek fona mı aktarıldı, fondan mı?",a,dan,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-041,ana-hal-s14,hal_eki,e/den,notr,egitim,Veriler sisteme aktarıldı.,Veriler sistemden aktarıldı.,"Veriler sisteme mi aktarıldı, sistemden mi?",e,den,tamam,,
-ana-hal-042,ana-hal-s14,hal_eki,e/den,notr,egitim,Hasta kayıtları platforma aktarıldı.,Hasta kayıtları platformdan aktarıldı.,"Hasta kayıtları platforma mı aktarıldı, platformdan mı?",a,dan,tamam,,
+ana-hal-042,ana-hal-s14,hal_eki,e/den,notr,egitim,Hasta kayıtları platforma aktarıldı.,Hasta kayıtları platformdan aktarıldı.,"Hasta kayıtları platforma mı aktarıldı, platformdan mı?",a,dan,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-043,ana-hal-s15,hal_eki,e/den,notr,egitim,Tarihi eserler müzeye nakledildi.,Tarihi eserler müzeden nakledildi.,"Tarihi eserler müzeye mi nakledildi, müzeden mi?",ye,den,tamam,,
 ana-hal-044,ana-hal-s15,hal_eki,e/den,notr,egitim,Fidanlar seraya nakledildi.,Fidanlar seradan nakledildi.,"Fidanlar seraya mı nakledildi, seradan mı?",ya,dan,tamam,,
 ana-hal-045,ana-hal-s15,hal_eki,e/den,notr,egitim,Mahsul ambara nakledildi.,Mahsul ambardan nakledildi.,"Mahsul ambara mı nakledildi, ambardan mı?",a,dan,tamam,,
-ana-hal-046,ana-hal-s16,hal_eki,e/den,notr,test,Trafik köprüye yönlendirildi.,Trafik köprüden yönlendirildi.,"Trafik köprüye mi yönlendirildi, köprüden mi?",ye,den,tamam,,
+ana-hal-046,ana-hal-s16,hal_eki,e/den,notr,test,Trafik köprüye yönlendirildi.,Trafik köprüden yönlendirildi.,"Trafik köprüye mi yönlendirildi, köprüden mi?",ye,den,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-047,ana-hal-s16,hal_eki,e/den,notr,test,Yolcular perona yönlendirildi.,Yolcular perondan yönlendirildi.,"Yolcular perona mı yönlendirildi, perondan mı?",a,dan,tamam,,
 ana-hal-048,ana-hal-s16,hal_eki,e/den,notr,test,Ziyaretçiler girişe yönlendirildi.,Ziyaretçiler girişten yönlendirildi.,"Ziyaretçiler girişe mi yönlendirildi, girişten mi?",e,ten,tamam,,
 ana-hal-049,ana-hal-s17,hal_eki,e/den,notr,gelistirme,Tekneler kooperatife kiralandı.,Tekneler kooperatiften kiralandı.,"Tekneler kooperatife mi kiralandı, kooperatiften mi?",e,ten,tamam,,kiraya verildi / kiralandı ikisi de doğal
@@ -79,15 +79,15 @@ ana-hal-077,ana-hal-s26,hal_eki,e/de,,egitim,Sahne meydana kuruldu.,Sahne meydan
 ana-hal-078,ana-hal-s26,hal_eki,e/de,,egitim,Stantlar fuayeye kuruldu.,Stantlar fuayede kuruldu.,"Stantlar fuayeye mi kuruldu, fuayede mi?",ye,de,tamam,,
 ana-hal-079,ana-hal-s27,hal_eki,e/de,,egitim,Kameralar girişe yerleştirildi.,Kameralar girişte yerleştirildi.,"Kameralar girişe mi yerleştirildi, girişte mi?",e,te,tamam,,
 ana-hal-080,ana-hal-s27,hal_eki,e/de,,egitim,Sensörler tavana yerleştirildi.,Sensörler tavanda yerleştirildi.,"Sensörler tavana mı yerleştirildi, tavanda mı?",a,da,tamam,,
-ana-hal-081,ana-hal-s27,hal_eki,e/de,,egitim,Yangın tüpleri koridora yerleştirildi.,Yangın tüpleri koridorda yerleştirildi.,"Yangın tüpleri koridora mı yerleştirildi, koridorda mı?",a,da,tamam,,
+ana-hal-081,ana-hal-s27,hal_eki,e/de,,egitim,Yangın tüpleri koridora yerleştirildi.,Yangın tüpleri koridorda yerleştirildi.,"Yangın tüpleri koridora mı yerleştirildi, koridorda mı?",a,da,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-082,ana-hal-s28,hal_eki,e/de,,egitim,Duyurular panoya asıldı.,Duyurular panoda asıldı.,"Duyurular panoya mı asıldı, panoda mı?",ya,da,tamam,,
-ana-hal-083,ana-hal-s28,hal_eki,e/de,,egitim,Afişler duvara asıldı.,Afişler duvarda asıldı.,"Afişler duvara mı asıldı, duvarda mı?",a,da,tamam,,
-ana-hal-084,ana-hal-s28,hal_eki,e/de,,egitim,Bayraklar balkona asıldı.,Bayraklar balkonda asıldı.,"Bayraklar balkona mı asıldı, balkonda mı?",a,da,tamam,,
+ana-hal-083,ana-hal-s28,hal_eki,e/de,,egitim,Afişler duvara asıldı.,Afişler duvarda asıldı.,"Afişler duvara mı asıldı, duvarda mı?",a,da,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-084,ana-hal-s28,hal_eki,e/de,,egitim,Bayraklar balkona asıldı.,Bayraklar balkonda asıldı.,"Bayraklar balkona mı asıldı, balkonda mı?",a,da,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-085,ana-hal-s29,hal_eki,e/de,,test,Otobüsler garaja park edildi.,Otobüsler garajda park edildi.,"Otobüsler garaja mı park edildi, garajda mı?",a,da,tamam,,
 ana-hal-086,ana-hal-s29,hal_eki,e/de,,test,Kamyonlar otoparka park edildi.,Kamyonlar otoparkta park edildi.,"Kamyonlar otoparka mı park edildi, otoparkta mı?",a,ta,tamam,,
-ana-hal-087,ana-hal-s29,hal_eki,e/de,,test,Ambulans bahçeye park edildi.,Ambulans bahçede park edildi.,"Ambulans bahçeye mi park edildi, bahçede mi?",ye,de,tamam,,
-ana-hal-088,ana-hal-s30,hal_eki,e/de,,egitim,Fidanlar ormana dikildi.,Fidanlar ormanda dikildi.,"Fidanlar ormana mı dikildi, ormanda mı?",a,da,tamam,,
-ana-hal-089,ana-hal-s30,hal_eki,e/de,,egitim,Çiçekler saksıya dikildi.,Çiçekler saksıda dikildi.,"Çiçekler saksıya mı dikildi, saksıda mı?",ya,da,tamam,,
+ana-hal-087,ana-hal-s29,hal_eki,e/de,,test,Ambulans bahçeye park edildi.,Ambulans bahçede park edildi.,"Ambulans bahçeye mi park edildi, bahçede mi?",ye,de,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-088,ana-hal-s30,hal_eki,e/de,,egitim,Fidanlar ormana dikildi.,Fidanlar ormanda dikildi.,"Fidanlar ormana mı dikildi, ormanda mı?",a,da,tamam,,doğal değil (2 Kasım gözden geçirme)
+ana-hal-089,ana-hal-s30,hal_eki,e/de,,egitim,Çiçekler saksıya dikildi.,Çiçekler saksıda dikildi.,"Çiçekler saksıya mı dikildi, saksıda mı?",ya,da,tamam,,doğal değil (2 Kasım gözden geçirme)
 ana-hal-090,ana-hal-s30,hal_eki,e/de,,egitim,Anıt tepeye dikildi.,Anıt tepede dikildi.,"Anıt tepeye mi dikildi, tepede mi?",ye,de,tamam,,
 ana-olm-001,ana-olm-s01,olumsuzluk,di/medi,,test,Önerge oylamada kabul edildi.,Önerge oylamada kabul edilmedi.,"Önerge oylamada kabul edildi mi, kabul edilmedi mi?",di,medi,tamam,,
 ana-olm-002,ana-olm-s01,olumsuzluk,di/medi,,test,Değişiklik teklifi dün akşam kabul edildi.,Değişiklik teklifi dün akşam kabul edilmedi.,"Değişiklik teklifi dün akşam kabul edildi mi, kabul edilmedi mi?",di,medi,tamam,,
@@ -131,18 +131,18 @@ ana-olm-039,ana-olm-s13,olumsuzluk,ecek/meyecek,,gelistirme,Sefer sayısı yazı
 ana-olm-040,ana-olm-s14,olumsuzluk,ecek/meyecek,,test,Köprü bakım için kapatılacak.,Köprü bakım için kapatılmayacak.,"Köprü bakım için kapatılacak mı, kapatılmayacak mı?",acak,mayacak,tamam,,
 ana-olm-041,ana-olm-s14,olumsuzluk,ecek/meyecek,,test,Şube ay sonunda kapatılacak.,Şube ay sonunda kapatılmayacak.,"Şube ay sonunda kapatılacak mı, kapatılmayacak mı?",acak,mayacak,tamam,,
 ana-olm-042,ana-olm-s14,olumsuzluk,ecek/meyecek,,test,Yol hafta sonu kapatılacak.,Yol hafta sonu kapatılmayacak.,"Yol hafta sonu kapatılacak mı, kapatılmayacak mı?",acak,mayacak,tamam,,
-ana-olm-043,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Sınav tarihi yeniden değiştirilecek.,Sınav tarihi yeniden değiştirilmeyecek.,"Sınav tarihi yeniden değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,,
-ana-olm-044,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Güzergâh yarından itibaren değiştirilecek.,Güzergâh yarından itibaren değiştirilmeyecek.,"Güzergâh yarından itibaren değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,,
-ana-olm-045,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Toplantı yeri son anda değiştirilecek.,Toplantı yeri son anda değiştirilmeyecek.,"Toplantı yeri son anda değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,,
+ana-olm-043,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Sınav tarihi yeniden değiştirilecek.,Sınav tarihi yeniden değiştirilmeyecek.,"Sınav tarihi yeniden değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-044,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Güzergâh bu yıl değiştirilecek.,Güzergâh bu yıl değiştirilmeyecek.,"Güzergâh bu yıl değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-045,ana-olm-s15,olumsuzluk,ecek/meyecek,,egitim,Toplantı yeri bu kez değiştirilecek.,Toplantı yeri bu kez değiştirilmeyecek.,"Toplantı yeri bu kez değiştirilecek mi, değiştirilmeyecek mi?",ecek,meyecek,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
 ana-olm-046,ana-olm-s16,olumsuzluk,ecek/meyecek,,egitim,Seçim bahara ertelenecek.,Seçim bahara ertelenmeyecek.,"Seçim bahara ertelenecek mi, ertelenmeyecek mi?",ecek,meyecek,tamam,,
 ana-olm-047,ana-olm-s16,olumsuzluk,ecek/meyecek,,egitim,Duruşma gelecek aya ertelenecek.,Duruşma gelecek aya ertelenmeyecek.,"Duruşma gelecek aya ertelenecek mi, ertelenmeyecek mi?",ecek,meyecek,tamam,,
 ana-olm-048,ana-olm-s16,olumsuzluk,ecek/meyecek,,egitim,Açılış bir hafta ertelenecek.,Açılış bir hafta ertelenmeyecek.,"Açılış bir hafta ertelenecek mi, ertelenmeyecek mi?",ecek,meyecek,tamam,,
 ana-olm-049,ana-olm-s17,olumsuzluk,iyor/miyor,,test,İndirim hafta sonları uygulanıyor.,İndirim hafta sonları uygulanmıyor.,"İndirim hafta sonları uygulanıyor mu, uygulanmıyor mu?",ıyor,mıyor,tamam,,
 ana-olm-050,ana-olm-s17,olumsuzluk,iyor/miyor,,test,Ücretsiz ulaşım öğrencilere uygulanıyor.,Ücretsiz ulaşım öğrencilere uygulanmıyor.,"Ücretsiz ulaşım öğrencilere uygulanıyor mu, uygulanmıyor mu?",ıyor,mıyor,tamam,,
 ana-olm-051,ana-olm-s17,olumsuzluk,iyor/miyor,,test,Kota bu dönemde uygulanıyor.,Kota bu dönemde uygulanmıyor.,"Kota bu dönemde uygulanıyor mu, uygulanmıyor mu?",ıyor,mıyor,tamam,,
-ana-olm-052,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Eski bina artık kullanılıyor.,Eski bina artık kullanılmıyor.,"Eski bina artık kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,,
-ana-olm-053,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Yeni sistem tüm birimlerde kullanılıyor.,Yeni sistem tüm birimlerde kullanılmıyor.,"Yeni sistem tüm birimlerde kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,,
-ana-olm-054,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Ödenek verimli şekilde kullanılıyor.,Ödenek verimli şekilde kullanılmıyor.,"Ödenek verimli şekilde kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,,
+ana-olm-052,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Eski bina depo olarak kullanılıyor.,Eski bina depo olarak kullanılmıyor.,"Eski bina depo olarak kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-053,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Yeni sistem tüm birimlerde kullanılıyor.,Yeni sistem tüm birimlerde kullanılmıyor.,"Yeni sistem tüm birimlerde kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-054,ana-olm-s18,olumsuzluk,iyor/miyor,,egitim,Ödenek verimli şekilde kullanılıyor.,Ödenek verimli şekilde kullanılmıyor.,"Ödenek verimli şekilde kullanılıyor mu, kullanılmıyor mu?",ıyor,mıyor,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
 ana-olm-055,ana-olm-s19,olumsuzluk,iyor/miyor,,egitim,Tarihi yapı iyi korunuyor.,Tarihi yapı iyi korunmuyor.,"Tarihi yapı iyi korunuyor mu, korunmuyor mu?",uyor,muyor,tamam,,
 ana-olm-056,ana-olm-s19,olumsuzluk,iyor/miyor,,egitim,Sulak alan yasayla korunuyor.,Sulak alan yasayla korunmuyor.,"Sulak alan yasayla korunuyor mu, korunmuyor mu?",uyor,muyor,tamam,,
 ana-olm-057,ana-olm-s19,olumsuzluk,iyor/miyor,,egitim,Kayıtlar güvenli biçimde korunuyor.,Kayıtlar güvenli biçimde korunmuyor.,"Kayıtlar güvenli biçimde korunuyor mu, korunmuyor mu?",uyor,muyor,tamam,,
@@ -152,9 +152,9 @@ ana-olm-060,ana-olm-s20,olumsuzluk,iyor/miyor,,gelistirme,Fiyatlar her hafta izl
 ana-olm-061,ana-olm-s21,olumsuzluk,iyor/miyor,,egitim,Kurs her yıl veriliyor.,Kurs her yıl verilmiyor.,"Kurs her yıl veriliyor mu, verilmiyor mu?",iyor,miyor,tamam,,
 ana-olm-062,ana-olm-s21,olumsuzluk,iyor/miyor,,egitim,Yemek yardımı düzenli olarak veriliyor.,Yemek yardımı düzenli olarak verilmiyor.,"Yemek yardımı düzenli olarak veriliyor mu, verilmiyor mu?",iyor,miyor,tamam,,
 ana-olm-063,ana-olm-s21,olumsuzluk,iyor/miyor,,egitim,Hizmet hafta sonları veriliyor.,Hizmet hafta sonları verilmiyor.,"Hizmet hafta sonları veriliyor mu, verilmiyor mu?",iyor,miyor,tamam,,
-ana-olm-064,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Ödenen ücret iptal hâlinde iade edilir.,Ödenen ücret iptal hâlinde iade edilmez.,"Ödenen ücret iptal hâlinde iade edilir mi, iade edilmez mi?",ir,mez,tamam,,
-ana-olm-065,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Depozito çıkışta iade edilir.,Depozito çıkışta iade edilmez.,"Depozito çıkışta iade edilir mi, iade edilmez mi?",ir,mez,tamam,,
-ana-olm-066,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Harç başvuru reddedilirse iade edilir.,Harç başvuru reddedilirse iade edilmez.,"Harç başvuru reddedilirse iade edilir mi, iade edilmez mi?",ir,mez,tamam,,
+ana-olm-064,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Ödenen ücret iptal hâlinde iade edilir.,Ödenen ücret iptal hâlinde iade edilmez.,"Ödenen ücret iptal hâlinde iade edilir mi, iade edilmez mi?",ir,mez,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-065,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Depozito çıkışta iade edilir.,Depozito çıkışta iade edilmez.,"Depozito çıkışta iade edilir mi, iade edilmez mi?",ir,mez,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-066,ana-olm-s22,olumsuzluk,ir/mez,,egitim,Harç ücreti ret hâlinde iade edilir.,Harç ücreti ret hâlinde iade edilmez.,"Harç ücreti ret hâlinde iade edilir mi, iade edilmez mi?",ir,mez,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
 ana-olm-067,ana-olm-s23,olumsuzluk,ir/mez,,gelistirme,Sınav her dönem tekrarlanır.,Sınav her dönem tekrarlanmaz.,"Sınav her dönem tekrarlanır mı, tekrarlanmaz mı?",ır,maz,tamam,,
 ana-olm-068,ana-olm-s23,olumsuzluk,ir/mez,,gelistirme,Ölçüm ayda bir tekrarlanır.,Ölçüm ayda bir tekrarlanmaz.,"Ölçüm ayda bir tekrarlanır mı, tekrarlanmaz mı?",ır,maz,tamam,,
 ana-olm-069,ana-olm-s23,olumsuzluk,ir/mez,,gelistirme,Tatbikat her yıl tekrarlanır.,Tatbikat her yıl tekrarlanmaz.,"Tatbikat her yıl tekrarlanır mı, tekrarlanmaz mı?",ır,maz,tamam,,
@@ -164,12 +164,12 @@ ana-olm-072,ana-olm-s24,olumsuzluk,ir/mez,,egitim,Kayıtlar otomatik olarak gün
 ana-olm-073,ana-olm-s25,olumsuzluk,ir/mez,,test,Otopark hafta sonu ücretlendirilir.,Otopark hafta sonu ücretlendirilmez.,"Otopark hafta sonu ücretlendirilir mi, ücretlendirilmez mi?",ir,mez,tamam,,
 ana-olm-074,ana-olm-s25,olumsuzluk,ir/mez,,test,Danışmanlık ilk görüşmede ücretlendirilir.,Danışmanlık ilk görüşmede ücretlendirilmez.,"Danışmanlık ilk görüşmede ücretlendirilir mi, ücretlendirilmez mi?",ir,mez,tamam,,
 ana-olm-075,ana-olm-s25,olumsuzluk,ir/mez,,test,Kargo bu bölgede ücretlendirilir.,Kargo bu bölgede ücretlendirilmez.,"Kargo bu bölgede ücretlendirilir mi, ücretlendirilmez mi?",ir,mez,tamam,,
-ana-olm-076,ana-olm-s26,olumsuzluk,degil,,test,Komisyon raporu artık hazır.,Komisyon raporu artık hazır değil.,"Komisyon raporu artık hazır mı, hazır değil mi?",, değil,tamam,,
-ana-olm-077,ana-olm-s26,olumsuzluk,degil,,test,Yeni bina kullanıma hazır.,Yeni bina kullanıma hazır değil.,"Yeni bina kullanıma hazır mı, hazır değil mi?",, değil,tamam,,
-ana-olm-078,ana-olm-s26,olumsuzluk,degil,,test,Bütçe taslağı bugün itibarıyla hazır.,Bütçe taslağı bugün itibarıyla hazır değil.,"Bütçe taslağı bugün itibarıyla hazır mı, hazır değil mi?",, değil,tamam,,
-ana-olm-079,ana-olm-s27,olumsuzluk,degil,,egitim,Eski kimlik kartı hâlâ geçerli.,Eski kimlik kartı hâlâ geçerli değil.,"Eski kimlik kartı hâlâ geçerli mi, geçerli değil mi?",, değil,tamam,,
-ana-olm-080,ana-olm-s27,olumsuzluk,degil,,egitim,İndirim kuponu bu hafta geçerli.,İndirim kuponu bu hafta geçerli değil.,"İndirim kuponu bu hafta geçerli mi, geçerli değil mi?",, değil,tamam,,
-ana-olm-081,ana-olm-s27,olumsuzluk,degil,,egitim,Geçici izin şu anda geçerli.,Geçici izin şu anda geçerli değil.,"Geçici izin şu anda geçerli mi, geçerli değil mi?",, değil,tamam,,
+ana-olm-076,ana-olm-s26,olumsuzluk,degil,,test,Komisyon raporu tamamen hazır.,Komisyon raporu tamamen hazır değil.,"Komisyon raporu tamamen hazır mı, hazır değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-077,ana-olm-s26,olumsuzluk,degil,,test,Yeni bina kullanıma hazır.,Yeni bina kullanıma hazır değil.,"Yeni bina kullanıma hazır mı, hazır değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-078,ana-olm-s26,olumsuzluk,degil,,test,Bütçe taslağı oylamaya hazır.,Bütçe taslağı oylamaya hazır değil.,"Bütçe taslağı oylamaya hazır mı, hazır değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-079,ana-olm-s27,olumsuzluk,degil,,egitim,Eski kimlik kartı yurt dışında geçerli.,Eski kimlik kartı yurt dışında geçerli değil.,"Eski kimlik kartı yurt dışında geçerli mi, geçerli değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-080,ana-olm-s27,olumsuzluk,degil,,egitim,İndirim kuponu bu hafta geçerli.,İndirim kuponu bu hafta geçerli değil.,"İndirim kuponu bu hafta geçerli mi, geçerli değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-olm-081,ana-olm-s27,olumsuzluk,degil,,egitim,Geçici izin şu anda geçerli.,Geçici izin şu anda geçerli değil.,"Geçici izin şu anda geçerli mi, geçerli değil mi?",, değil,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
 ana-olm-082,ana-olm-s28,olumsuzluk,degil,,egitim,Kayıt bu yıl zorunlu.,Kayıt bu yıl zorunlu değil.,"Kayıt bu yıl zorunlu mu, zorunlu değil mi?",, değil,tamam,,
 ana-olm-083,ana-olm-s28,olumsuzluk,degil,,egitim,Kask kullanımı parkurda zorunlu.,Kask kullanımı parkurda zorunlu değil.,"Kask kullanımı parkurda zorunlu mu, zorunlu değil mi?",, değil,tamam,,
 ana-olm-084,ana-olm-s28,olumsuzluk,degil,,egitim,Eğitim yeni personel için zorunlu.,Eğitim yeni personel için zorunlu değil.,"Eğitim yeni personel için zorunlu mu, zorunlu değil mi?",, değil,tamam,,
@@ -179,18 +179,18 @@ ana-olm-087,ana-olm-s29,olumsuzluk,degil,,gelistirme,Personel sayısı hafta son
 ana-yok-001,ana-yok-s01,yokluk_eki,li/siz,,gelistirme,Final maçı seyircili oynandı.,Final maçı seyircisiz oynandı.,"Final maçı seyircili mi oynandı, seyircisiz mi?",li,siz,tamam,,
 ana-yok-002,ana-yok-s01,yokluk_eki,li/siz,,gelistirme,Derbi seyircili oynandı.,Derbi seyircisiz oynandı.,"Derbi seyircili mi oynandı, seyircisiz mi?",li,siz,tamam,,
 ana-yok-003,ana-yok-s01,yokluk_eki,li/siz,,gelistirme,Gösteri maçı seyircili oynandı.,Gösteri maçı seyircisiz oynandı.,"Gösteri maçı seyircili mi oynandı, seyircisiz mi?",li,siz,tamam,,
-ana-yok-004,ana-yok-s02,yokluk_eki,li/siz,,egitim,Kredi faizli verildi.,Kredi faizsiz verildi.,"Kredi faizli mi verildi, faizsiz mi?",li,siz,tamam,,
-ana-yok-005,ana-yok-s02,yokluk_eki,li/siz,,egitim,Destek kredisi faizli verildi.,Destek kredisi faizsiz verildi.,"Destek kredisi faizli mi verildi, faizsiz mi?",li,siz,tamam,,
-ana-yok-006,ana-yok-s02,yokluk_eki,li/siz,,egitim,Esnaf kredisi faizli verildi.,Esnaf kredisi faizsiz verildi.,"Esnaf kredisi faizli mi verildi, faizsiz mi?",li,siz,tamam,,
+ana-yok-004,ana-yok-s02,yokluk_eki,li/siz,,egitim,Kredi faizli olarak verildi.,Kredi faizsiz olarak verildi.,"Kredi faizli mi olarak verildi, faizsiz mi?",li,siz,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-yok-005,ana-yok-s02,yokluk_eki,li/siz,,egitim,Destek kredisi faizli olarak verildi.,Destek kredisi faizsiz olarak verildi.,"Destek kredisi faizli mi olarak verildi, faizsiz mi?",li,siz,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
+ana-yok-006,ana-yok-s02,yokluk_eki,li/siz,,egitim,Esnaf kredisi faizli olarak verildi.,Esnaf kredisi faizsiz olarak verildi.,"Esnaf kredisi faizli mi olarak verildi, faizsiz mi?",li,siz,tamam,, 2 Kasım: doğallık notuna göre düzeltildi
 ana-yok-007,ana-yok-s03,yokluk_eki,li/siz,,test,Yaz kursu ücretli düzenlendi.,Yaz kursu ücretsiz düzenlendi.,"Yaz kursu ücretli mi düzenlendi, ücretsiz mi?",li,siz,tamam,,
 ana-yok-008,ana-yok-s03,yokluk_eki,li/siz,,test,Bilgisayar kursu ücretli düzenlendi.,Bilgisayar kursu ücretsiz düzenlendi.,"Bilgisayar kursu ücretli mi düzenlendi, ücretsiz mi?",li,siz,tamam,,
 ana-yok-009,ana-yok-s03,yokluk_eki,li/siz,,test,Dil kursu ücretli düzenlendi.,Dil kursu ücretsiz düzenlendi.,"Dil kursu ücretli mi düzenlendi, ücretsiz mi?",li,siz,tamam,,
 ana-yok-010,ana-yok-s04,yokluk_eki,li/siz,,egitim,Mevsimlik işçiler sigortalı çalıştırıldı.,Mevsimlik işçiler sigortasız çalıştırıldı.,"Mevsimlik işçiler sigortalı mı çalıştırıldı, sigortasız mı?",lı,sız,tamam,,
 ana-yok-011,ana-yok-s04,yokluk_eki,li/siz,,egitim,Şantiye işçileri sigortalı çalıştırıldı.,Şantiye işçileri sigortasız çalıştırıldı.,"Şantiye işçileri sigortalı mı çalıştırıldı, sigortasız mı?",lı,sız,tamam,,
 ana-yok-012,ana-yok-s04,yokluk_eki,li/siz,,egitim,Fabrika işçileri sigortalı çalıştırıldı.,Fabrika işçileri sigortasız çalıştırıldı.,"Fabrika işçileri sigortalı mı çalıştırıldı, sigortasız mı?",lı,sız,tamam,,
-ana-yok-013,ana-yok-s05,yokluk_eki,li/siz,,egitim,Personel izinli ayrıldı.,Personel izinsiz ayrıldı.,"Personel izinli mi ayrıldı, izinsiz mi?",li,siz,tamam,,izinli olarak ayrıldı daha doğal olabilir
-ana-yok-014,ana-yok-s05,yokluk_eki,li/siz,,egitim,Memur izinli ayrıldı.,Memur izinsiz ayrıldı.,"Memur izinli mi ayrıldı, izinsiz mi?",li,siz,tamam,,izinli olarak ayrıldı daha doğal olabilir
-ana-yok-015,ana-yok-s05,yokluk_eki,li/siz,,egitim,Bekçi izinli ayrıldı.,Bekçi izinsiz ayrıldı.,"Bekçi izinli mi ayrıldı, izinsiz mi?",li,siz,tamam,,izinli olarak ayrıldı daha doğal olabilir
+ana-yok-013,ana-yok-s05,yokluk_eki,li/siz,,egitim,Gösteri izinli yapıldı.,Gösteri izinsiz yapıldı.,"Gösteri izinli mi yapıldı, izinsiz mi?",li,siz,tamam,,"2 Kasım: ""izinli ayrıldı"" doğal bulunmadı (Mert), kalıp değişti"
+ana-yok-014,ana-yok-s05,yokluk_eki,li/siz,,egitim,Kazı izinli yapıldı.,Kazı izinsiz yapıldı.,"Kazı izinli mi yapıldı, izinsiz mi?",li,siz,tamam,,"2 Kasım: ""izinli ayrıldı"" doğal bulunmadı (Mert), kalıp değişti"
+ana-yok-015,ana-yok-s05,yokluk_eki,li/siz,,egitim,Yürüyüş izinli yapıldı.,Yürüyüş izinsiz yapıldı.,"Yürüyüş izinli mi yapıldı, izinsiz mi?",li,siz,tamam,,"2 Kasım: ""izinli ayrıldı"" doğal bulunmadı (Mert), kalıp değişti"
 ana-yok-016,ana-yok-s06,yokluk_eki,li/siz,,test,Cihazlar garantili satıldı.,Cihazlar garantisiz satıldı.,"Cihazlar garantili mi satıldı, garantisiz mi?",li,siz,tamam,,
 ana-yok-017,ana-yok-s06,yokluk_eki,li/siz,,test,Telefonlar garantili satıldı.,Telefonlar garantisiz satıldı.,"Telefonlar garantili mi satıldı, garantisiz mi?",li,siz,tamam,,
 ana-yok-018,ana-yok-s06,yokluk_eki,li/siz,,test,Araçlar garantili satıldı.,Araçlar garantisiz satıldı.,"Araçlar garantili mi satıldı, garantisiz mi?",li,siz,tamam,,

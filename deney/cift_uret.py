@@ -247,6 +247,8 @@ def main():
                      "fiil_yonu": s.get("fiil_yonu", ""), "soru": soru, "secenekler": [w1, w2], "govde": govde,
                      "bolum": bolum[s["sablon_id"]], "dil": "tr"}
             c = {**ortak, "belge_id": ""}
+            if d.get("cikar"):
+                c["cikar"] = d["cikar"]  # yazılmaz; kimlik ve belge sırası değişmesin diye listede kalır
             ciftler.append(c)
             for surum, igne, w, etiket in (("v1", v1, w1, 1), ("v2", v2, w2, 0)):
                 j = igne.index(w)
@@ -255,12 +257,14 @@ def main():
             kontrol.append({"cift_id": cid, "sablon_id": s["sablon_id"], "kategori": s["kategori"],
                             "ek_turu": s["ek_turu"], "fiil_yonu": s.get("fiil_yonu", ""), "bolum": ortak["bolum"],
                             "v1": v1, "v2": v2, "soru": soru, "ses_v1": c["v1"]["ses"], "ses_v2": c["v2"]["ses"],
-                            "zeyrek": durum, "dogal_mi": "", "not": s.get("not", "")})
+                            "zeyrek": durum, "dogal_mi": "", "not": d.get("cikar") or s.get("not", "")})
 
     if args.belge_ata:
         kesif, test = (args.kunye, args.samanlik), (args.test_kunye, args.test_samanlik)
         belge_ata(ciftler, {"egitim": kesif, "gelistirme": kesif, "test": test}, args.model, args.baglam, args.seed)
 
+    cikan = [c for c in ciftler if c.get("cikar")]
+    ciftler = [c for c in ciftler if not c.get("cikar")]
     with open(args.cikti, "w", encoding="utf-8") as f:
         for c in ciftler:
             ortak = {k: v for k, v in c.items() if k not in ("v1", "v2")}
@@ -272,6 +276,7 @@ def main():
         w.writerows(kontrol)
 
     print(f"{len(sablonlar)} şablon, {len(ciftler)} çift -> {args.cikti}, {args.kontrol}")
+    print(f"doğallık gözden geçirmesiyle çıkarılan: {len(cikan)} çift", Counter(c["ek_turu"] for c in cikan))
     print("kategori:", dict(Counter(c["kategori"] for c in ciftler)))
     print("bölüm:", dict(Counter((c["kategori"], c["bolum"]) for c in ciftler)))
     print("ek türü:", dict(Counter(c["ek_turu"] for c in ciftler)))
