@@ -190,3 +190,46 @@ Token düzeyi bulgu (H-T4, H-T5: "-den" token'ları "-e" token'larından daha az
 2. Ana analizde sıkıştırmanın etkisi **aynı bağlamın tam önbellek sonucuna göre** ölçülür (`d_karsi` = p_karşı − tam önbellekteki p_karşı). Tam önbellekteki karışıklık sorunun, sıkıştırmanın değil. Ön kayda girer.
 3. **Knorm iğne ızgarasında kalır (Emre, 2 Kasım).** Davranışı başlı başına bir bulgu: SnapKV ve ExpectedAttention'da bilgi gidince model "yok" diyor; Knorm'da "yok" demeden harfe ve soru sırasına göre tahmin ediyor (emin görünen yanlış cevap). Knorm ayrı raporlanır. En yüksek olasılık < 0,5 olan cevaplar "kararsız" türüne girer, "karşı" sayılmaz. Birincil sürekli ölçü ayırt edilebilirlik (GPT değerlendirmesi): çift başına log(p_v1 / p_v2) farkı.
 4. Başlıktaki soruya bugünkü cevap: iğne düzeyinde sıkıştırma eki seçerek silmiyor, cümleyi bütünüyle siliyor. Biçimbilimin tutulmayı etkilediği bulgusu token düzeyinde (H-T1–H-T5, ön kayıtlı) duruyor.
+
+## 10. Soru biçimi: tam cümle seçenekler (2 Kasım)
+
+`analiz/soru_bicimi.ipynb`, 30 pilot çifti, 60 bağlam, temiz TBMM belgeleri. Sonuçlar: `sonuclar/soru_bicimi_kelime.csv`, `sonuclar/soru_bicimi_cumle.csv`.
+
+| Biçim | Soru | Seçenekler |
+| --- | --- | --- |
+| kelime | Sevkiyat depoya mı yapıldı, depodan mı? (+ ters sırası, 12 soru) | depoya / depodan / yok |
+| cümle | Metne göre aşağıdakilerden hangisi doğru? (6 soru) | Sevkiyat depoya yapıldı. / Sevkiyat depodan yapıldı. / yok |
+
+**Tam önbellek** (her kategoride 20 bağlam):
+
+| Kategori | kelime: doğru, p_dogru | cümle: doğru, p_dogru |
+| --- | --- | --- |
+| hal eki | 19/20, 0,76 | **20/20, 0,94** |
+| olumsuzluk | 18/20, 0,88 | **20/20, 0,95** |
+| kök | 15/20, 0,72 | 18/20, 0,86 (kok-001, kok-005, kok-008 bilinen sorunlu çiftler) |
+
+İğnesiz: iki biçimde de 30/30 "yok".
+
+**Ayırt edilebilirlik ve eğilim** (GPT değerlendirmesindeki öneri). Her çift ve koşul için L = log(p(secenekler[0]) / p(secenekler[1])). `ayrim` = L(v1) − L(v2): model iki sürümü ne kadar ayırıyor. `egilim` = (L(v1) + L(v2)) / 2: ikisi birden hangi tarafa kayıyor (+ = "-e" / olumlu). Medyanlar:
+
+| | hal ayrım | hal eğilim | olumsuzluk ayrım | olumsuzluk eğilim |
+| --- | --- | --- | --- | --- |
+| tam, kelime | 3,1 | −0,4 | 11,6 | **−2,4** |
+| tam, cümle | **12,9** | 0,1 | **18,4** | 0,0 |
+| SnapKV 5120–7168, cümle | 10,1 | 1,2 | 14,8 | −0,6 |
+| ExpectedAttention 5120–7168, cümle | 9,4 | 0,8 | 12,2 | −0,6 |
+| SnapKV 4096, cümle | 1,2 | 0,9 | 5,1 | −3,3 |
+
+Cümle biçiminde tam önbellekte eğilim sıfır ve ayrım 3–4 kat büyük. Kelime biçimi olumsuzlukta bile tam önbellekte "olumsuz" tarafa eğikti.
+
+**Sıkıştırma altında, cümle biçimi** (soru sırası karıştırıcısı yok):
+- Hal ekinde p_karşı: v2'de (doğru "-den") tam 0,08 → 5120–7168'de 0,13–0,15; v1'de (doğru "-e") 0,03 → 0,04–0,05. Yani "-den → -e" yönünde küçük bir asimetri soru sırası olmadan da görünüyor. Ama "karşı" cevap yalnızca 1 satır (hal-010 v2, SnapKV 6144). 10 çift; keşif.
+- Olumsuzlukta p_karşı: v1'de (doğru "ödendi") tam 0,04 → ExpectedAttention 5120–7168'de 0,16; v2'de ~0. "Karşı" cevap 6 satır, 4 çift, hepsi v1 → "olumsuz". Bilgi azalınca model olumsuzluğa kayıyor (pilottaki A/B yatkınlığıyla tutarlı; GPT'nin dediği gibi "bilgi kaybı modeli varsayılan cevaba itebilir").
+- Kökte karşı: 0.
+- "Karşı" üreten benzersiz çift: 5.
+
+**Karar A5.** Ana deney cümle biçimiyle yapılır (`ana.py --soru-bicimi cumle`, varsayılan). Gerekçe: tam önbellekte hal eki ve olumsuzlukta ≥ %90 (K3 ölçütü), soru sırası yatkınlığı yapısal olarak yok, eğilim sıfır, 6 soru yettiği için bağlam başına 4,1 sn (kelime biçiminde 6,4 sn). Kelime biçimi sonuçları pilot / keşif bölümünde kalır.
+
+**Sınırlılık.** Seçenekler iğne cümlesini aynen tekrar ediyor (NoLiMa: birebir örtüşme bulmayı kolaylaştırır). Bu, modelin cümleyi bulmasını kolaylaştırır ve belirsizliği eke bırakır; istediğimiz şey bu. Ama sonuçlar "seçenekler metindeki cümleyle örtüştüğünde" diye sınırlanır.
+
+**Birincil ölçüler (ön kayda):** `ayrim` (sürekli, birincil), cevap türü (doğru / karşı / yok / kararsız), `d_karsi` (tam önbelleğe göre). Raporlarda hata üreten benzersiz çift ve şablon sayısı verilir.

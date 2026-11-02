@@ -21,7 +21,8 @@ dönse de soru hep secenekler[0]'ı önce anıyordu. Toplam 2 × 6 = 12 soru; ik
 
 --soru-bicimi cumle: seçenekler kelime değil iğnenin iki sürümünün tam cümlesi ("A) Sevkiyat depoya yapıldı.").
 Soru metni seçenekleri anmaz, bu yüzden kelime sırası döndürmeye gerek kalmaz (6 soru). soru_sirasi.ipynb'de hal
-ekinde tam önbellekte bile önce anılan seçenek yatkınlığı çıktığı için karşılaştırma amacıyla eklendi.
+ekinde tam önbellekte bile önce anılan seçenek yatkınlığı çıktığı için eklendi. soru_bicimi.ipynb'de (30 pilot çifti)
+tam önbellekte hal eki p_dogru 0,76 -> 0,94, olumsuzluk 0,88 -> 0,95 oldu; 2 Kasım'dan beri varsayılan (A5).
 
 Ölçülen tutulma oranları (katman × kafa ortalaması, bkz. README Bölüm 7):
     igne          iğne cümlesinin tüm token'ları
@@ -370,7 +371,7 @@ def main(argv=None, model=None):
     ap.add_argument("--siralar", type=int, default=6, choices=sorted(SIRALAR))
     ap.add_argument("--soru-sirasi", type=int, default=2, choices=[1, 2],
                     help="2: soru metnindeki kelime sırası da döndürülür (12 soru); 1: yalnız orijinal soru")
-    ap.add_argument("--soru-bicimi", default="kelime", choices=["kelime", "cumle"],
+    ap.add_argument("--soru-bicimi", default="cumle", choices=["kelime", "cumle"],
                     help="kelime: 'depoya mı, depodan mı?'; cumle: seçenekler iğnenin iki sürümünün tam cümlesi")
     ap.add_argument("--soru-once", action="store_true", help="soru bağlamla birlikte sıkıştırılır (D9 kontrolü)")
     ap.add_argument("--streaming-her-konum", action="store_true", help="D6: varsayılan StreamingLLM yalnız son konumda")

@@ -5,7 +5,8 @@
 > **Durum (30 Ekim 2026):** Pilot bitti ve geçti. Temiz TBMM samanlıklarıyla tekrar yapıldı. Token düzeyi ön kayıtlı doğrulama 5/5 hipotezde tuttu. Ana deney kodu (`deney/ana.py`) ve 201 çiftlik şablon taslağı hazır ([karar notu](notlar/ana_altyapi.md)).
 > **K2 geçti (30 Ekim):** tek ön doldurma kvpress ile bit düzeyinde aynı (240/240 koşul). Kuru çalışmada yeni bir yatkınlık bulundu: bilgi azalınca model soruda **önce anılan** seçeneğe kayıyor. Soru metni artık iki kelime sırasıyla soruluyor (karar notu bölüm 8, A4).
 > **Soru sırası kontrolü (2 Kasım):** önce anılan seçenek yatkınlığı gerçek ve hal ekinde tam önbellekte bile var. Dengelenince pilottaki "-den → -e" yönü kayboluyor ve sıkıştırma hal ekinde tam önbelleğin üstüne "karşı" eklemiyor (karar notu bölüm 9).
-> **Şu anki iş:** soru biçimi testi (`analiz/soru_bicimi.ipynb`, ~10 dk): seçenekler kelime yerine tam cümle. Şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
+> **Soru biçimi (2 Kasım):** seçenekler artık iğnenin tam cümlesi ("A) Sevkiyat depoya yapıldı."). Tam önbellekte hal eki 20/20 (p 0,94), olumsuzluk 20/20; soru sırası yatkınlığı yok (karar notu bölüm 10, A5).
+> **Şu anki iş:** şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`), ana deney ön kaydı. TÜBİTAK 2209-A son tarihi 11 Kasım.
 > **Sıradaki:** belge ataması, ana deney ön kaydı (3. hafta).
 
 Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değer" (KV) kaydı tutar. Bellek yetmeyince bu önbellek sıkıştırılır, yani kayıtların bir kısmı atılır. Bu projede iki soruya cevap arıyoruz:
@@ -155,7 +156,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - [ ] Boyutu eşleşmiş rastgele kontrol (hedefli silmede, D4)
 - [x] ⚡ **Eşdeğerlik testi (K2)** (`analiz/k2_esdegerlik.ipynb`): 20 bağlam × 4 yöntem × 3 bütçe = 240 koşulun 240'ı bit düzeyinde aynı, olasılık farkı 0. Soru önce kipi de aynı. Hızlanma 3,3 kat (bağlam başına 4,9 sn'ye 16,5 sn)
 - [x] ⚡ **Soru sırası kontrolü** (`analiz/soru_sirasi.ipynb`): yatkınlık doğrulandı, sonuç karar notu bölüm 9.
-- [ ] ⚡ **Soru biçimi testi** (`analiz/soru_bicimi.ipynb`, ~10 dk): kelime seçenekleri ile tam cümle seçenekleri (`--soru-bicimi cumle`), 30 pilot çifti. Ölçüt: tam önbellekte hal ekinde ≥ %90 ve yatkınlıksız
+- [x] ⚡ **Soru biçimi testi** (`analiz/soru_bicimi.ipynb`): tam cümle seçenekler kazandı, varsayılan oldu (A5). Bağlam başına 4,1 sn
 - Önceki not: kuru çalışmada "karşı" cevapların çoğu soruda önce anılan seçenekti (Knorm 38/43, kökte bile 11/12; hal ekinde SnapKV + ExpectedAttention 7/7). `ana.py --soru-sirasi 2` (varsayılan) soru metnini iki sırayla sorar: 2 × 6 = 12 soru (A4)
 - [x] Her sonuç satırına kvpress / transformers / torch sürümü, dikkat arka ucu (sdpa / eager) ve git commit kimliği yazılır (A2, A3)
 - [x] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): K2 notebook'unun 3. bölümü. Ortalama tutulma bütçe oranına eşit, SnapKV penceresi ve ExpectedAttention'ın ilk 4 token'ı tam tutuluyor; token tabloları doğru
@@ -226,7 +227,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 | Yöntem | SnapKV, ExpectedAttention, Knorm, StreamingLLM (yalnız son konum) | Dikkat tabanlı, soru-bağımsız tasarlanmış, dikkatsiz, konumsal: dört farklı aile |
 | Bütçe | 8K'da 7168, 6144, 5120, 4096, 3072, 2048 (oran 0,90–0,25) | Temiz samanlıkta ayırt edici aralık 6144–4096 (pilot_karari D8) |
 | Soru yeri | Ana: soru sıkıştırmadan sonra. Kontrol: soru önce, 512, 256, 128 | Soru önce verilince 512'de bile hata yok (D9) |
-| Soru | 3 seçenek × 6 harf sırası × 2 kelime sırası = 12 soru | Harf, konum ve "önce anılan seçenek" yatkınlığı ortalamada gider; sıra başına sonuç `p_siralar`, kalıp başına `p_soru_sira` (A1, A4) |
+| Soru | "Metne göre hangisi doğru?" + iğnenin iki sürümü tam cümle + "yok", 6 harf sırası | Soru seçenekleri anmadığı için önce anılan seçenek yatkınlığı yok; harf yatkınlığı 6 sırayla gider (A1, A5). Kelime biçimi (12 soru, A4) yardımcı |
 | Kontrol | Çift başına iğnesiz; pozitif kontrol (son konum) | |
 
 **Ön kayda girecek hipotezler (taslak):**
@@ -243,9 +244,9 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 | | Bağlam sayısı | Koşul / bağlam | Klasik yol | Hızlı yol (Bölüm 8) |
 | --- | --- | --- | --- | --- |
-| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~5,5 saat (12 soruyla ölçülen 11,4 sn/bağlam) |
-| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~4 saat |
-| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~9,5 saat |
+| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~3 saat (cümle biçimi, 6 soru; Knorm dahil tahmin) |
+| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~2 saat |
+| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~5 saat |
 
 Hızlı yol K2'de ölçüldü: 3,3 kat. Süre artık çoğunlukla soru adımında (koşul × 12 soru), ön doldurmada değil.
 
