@@ -268,3 +268,4 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 **2. parti gözden geçirmesi (Emre, `veri/sablon_kontrol_parti2.xlsx`):** 72 çiftten 12'si çıkarıldı (10 "doğal değil", 3 "anlam farkı yok"; "aktı" şablonunun üçü dahil). Toplam çıkarılan 31, kalan 308 çift (kök dahil).
 
 **3. parti (2 Kasım, Emre'nin onayıyla):** testte -e/-den çifti 37'ye düşünce 6 şablon daha (18 çift, hepsi test): geçti, kaçtı, gitti, geri çağrıldı, yüzdü, sürüldü. Testte -e/-den 55 çift. Model ön izlemesi yok (test açılmaz); yalnız doğallık kontrolü (`veri/sablon_kontrol_parti3.xlsx`). "yurta" hatası (doğrusu "yurda") yakalandı, "pansiyon" ile değiştirildi; zeyrek bu yanlış biçimi kabul ediyordu.
+3. parti gözden geçirmesi (Emre): 6 çift çıkarıldı ("geri çağrıldı" şablonunun üçü anlam farkı yok; hazineden geçti, iskeleden / tekneden yüzdü doğal değil). Testte -e/-den 49 çift.
