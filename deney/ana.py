@@ -19,6 +19,10 @@ Soru metnindeki kelime sırası da döndürülür (--soru-sirasi 2, varsayılan)
 (Knorm'da karşı cevapların 38/43'ü, kök kontrolünde bile 11/12). Harf sırası bunu dengelemiyor, çünkü harfler
 dönse de soru hep secenekler[0]'ı önce anıyordu. Toplam 2 × 6 = 12 soru; iki kalıbın ayrı ortalaması p_soru_sira'da.
 
+--soru-bicimi cumle: seçenekler kelime değil iğnenin iki sürümünün tam cümlesi ("A) Sevkiyat depoya yapıldı.").
+Soru metni seçenekleri anmaz, bu yüzden kelime sırası döndürmeye gerek kalmaz (6 soru). soru_sirasi.ipynb'de hal
+ekinde tam önbellekte bile önce anılan seçenek yatkınlığı çıktığı için karşılaştırma amacıyla eklendi.
+
 Ölçülen tutulma oranları (katman × kafa ortalaması, bkz. README Bölüm 7):
     igne          iğne cümlesinin tüm token'ları
     kelime        cevabı taşıyan kelime (ör. depodan)
@@ -57,6 +61,7 @@ YONTEMLER = {
     "streaming": "StreamingLLMPress", "random": "RandomPress",
 }
 YOK = {"tr": "Metinde bu bilgi yok", "en": "The text does not contain this information"}
+CUMLE_SORU = {"tr": "Metne göre aşağıdakilerden hangisi doğru?", "en": "According to the text, which of the following is true?"}
 TALIMAT = {"tr": "Yalnızca A, B ya da C harfiyle cevap ver.", "en": "Answer only with the letter A, B or C."}
 SORU = {"tr": "Soru", "en": "Question"}
 # Seçenek sıraları: 0 = secenekler[0], 1 = secenekler[1], 2 = "yok". İlk ikisi pilottaki (uc_secenek.py) sıralar.
@@ -68,7 +73,7 @@ SIRALAR = {
 ARALIKLAR = ["igne", "kelime", "ek", "fark", "fark_sonrasi", "sonrasi"]
 ALANLAR = [
     "cift_id", "sablon_id", "kategori", "ek_turu", "fiil_yonu", "ses", "bolum", "surum", "etiket", "dil", "belge_id",
-    "konum", "bolme", "soru_yeri",
+    "konum", "bolme", "soru_yeri", "soru_bicimi",
     "yontem", "butce", "butce_orani", "baglam_token", "kalan_token", "igne_bas", "igne_konum",
     "igne_tok", "kelime_tok", "ek_tok", "fark_tok", "parcalar", "log_p_igne", "log_p_kelime",
     *[f"{a}_tutulan" for a in ARALIKLAR], "fark_tam_tutulan", "fark_katman",
@@ -365,6 +370,8 @@ def main(argv=None, model=None):
     ap.add_argument("--siralar", type=int, default=6, choices=sorted(SIRALAR))
     ap.add_argument("--soru-sirasi", type=int, default=2, choices=[1, 2],
                     help="2: soru metnindeki kelime sırası da döndürülür (12 soru); 1: yalnız orijinal soru")
+    ap.add_argument("--soru-bicimi", default="kelime", choices=["kelime", "cumle"],
+                    help="kelime: 'depoya mı, depodan mı?'; cumle: seçenekler iğnenin iki sürümünün tam cümlesi")
     ap.add_argument("--soru-once", action="store_true", help="soru bağlamla birlikte sıkıştırılır (D9 kontrolü)")
     ap.add_argument("--streaming-her-konum", action="store_true", help="D6: varsayılan StreamingLLM yalnız son konumda")
     ap.add_argument("--serbest", type=int, default=0, help="ilk soru sırasında en çok N token'lık serbest cevap")
@@ -402,7 +409,8 @@ def main(argv=None, model=None):
     yapilan = set()
     if os.path.exists(args.cikti):
         for r in csv.DictReader(open(args.cikti, encoding="utf-8")):
-            yapilan.add((r["cift_id"], r["surum"], r["konum"], r["bolme"], r["soru_yeri"], r["yontem"], r["butce"]))
+            yapilan.add((r["cift_id"], r["surum"], r["konum"], r["bolme"], r["soru_yeri"], r["soru_bicimi"], r["yontem"],
+                         r["butce"]))
     yeni = not os.path.exists(args.cikti) or os.path.getsize(args.cikti) == 0
     if not yeni:
         with open(args.cikti, encoding="utf-8") as f:
@@ -425,17 +433,23 @@ def main(argv=None, model=None):
         dil = satir.get("dil", "tr")
         s0, s1 = satir["secenekler"]
         dogru_i = 0 if satir["dogru"] == s0 else 1
-        secenek_metni = [s0, s1, YOK[dil]]
-        kaliplar = [satir["soru"]] + ([soru_ters(satir["soru"], s0, s1)] if args.soru_sirasi == 2 else [])
+        karsi_satir = surumler.get((satir["cift_id"], "v2" if satir["surum"] == "v1" else "v1"))
+        if args.soru_bicimi == "cumle":
+            if karsi_satir is None:
+                raise ValueError(f"{satir['cift_id']}: cumle biçimi için öbür sürüm gerekli")
+            cumle = [satir["igne"] if i == dogru_i else karsi_satir["igne"] for i in (0, 1)]
+            secenek_metni, kaliplar = [*cumle, YOK[dil]], [CUMLE_SORU[dil]]
+        else:
+            secenek_metni = [s0, s1, YOK[dil]]
+            kaliplar = [satir["soru"]] + ([soru_ters(satir["soru"], s0, s1)] if args.soru_sirasi == 2 else [])
         sorular_metin = [soru_metni(q, [secenek_metni[i] for i in sira], dil) for q in kaliplar for sira in siralar]
         puan = lambda olas: puanla_kaliplar(olas, siralar, dogru_i, len(kaliplar))
         ortak = {k: satir.get(k, "") for k in ("cift_id", "sablon_id", "kategori", "ek_turu", "fiil_yonu", "ses", "bolum",
                                                "surum", "etiket", "dil", "belge_id")}
-        ortak.update(samanlik_sayim(samanlik, s0, s1), **bilgi, soru_yeri=soru_yeri)
-        karsi_satir = surumler.get((satir["cift_id"], "v2" if satir["surum"] == "v1" else "v1"))
+        ortak.update(samanlik_sayim(samanlik, s0, s1), **bilgi, soru_yeri=soru_yeri, soru_bicimi=args.soru_bicimi)
 
         # İğnesiz kontrol: çift başına bir kez, tam önbellek, soru sonra. Beklenen cevap: yok.
-        anahtar = (satir["cift_id"], "", "", "", "sonra", "ignesiz", "")
+        anahtar = (satir["cift_id"], "", "", "", "sonra", args.soru_bicimi, "ignesiz", "")
         if args.ignesiz and not args.soru_once and anahtar not in yapilan:
             yapilan.add(anahtar)
             baglam_str, soru_eki = sohbet_parcalari(tok, samanlik)
@@ -457,7 +471,8 @@ def main(argv=None, model=None):
             ys = [y for y in yontemler if y != "streaming" or konum == "son" or args.streaming_her_konum]
             for bolme in args.bolmeler.split(","):
                 kosullar = [("tam", None)] + [(y, b) for y in ys for b in butceler]
-                anahtarlar = {k: (satir["cift_id"], satir["surum"], konum, bolme, soru_yeri, k[0], str(k[1] or ""))
+                anahtarlar = {k: (satir["cift_id"], satir["surum"], konum, bolme, soru_yeri, args.soru_bicimi, k[0],
+                                  str(k[1] or ""))
                               for k in kosullar}
                 if all(a in yapilan for a in anahtarlar.values()):
                     continue

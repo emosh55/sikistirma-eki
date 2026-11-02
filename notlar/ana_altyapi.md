@@ -166,3 +166,27 @@ Token düzeyi bulgu (H-T4, H-T5: "-den" token'ları "-e" token'larından daha az
 - Modarressi ve ark. (2025). *NoLiMa: Long-Context Evaluation Beyond Literal Matching.* ICML 2025. https://arxiv.org/abs/2502.05167
 - Chen, Geh, Grover ve ark. (2026). *The Pitfalls of KV Cache Compression.* ACL 2026. https://arxiv.org/abs/2510.00231
 - Kaynak kodu: kvpress 0.5.5 (`presses/base_press.py`, `scorer_press.py`, `snapkv_press.py`, `knorm_press.py`, `expected_attention_press.py`, `streaming_llm_press.py`, `utils.py`)
+
+## 9. Soru sırası kontrolünün sonucu (2 Kasım)
+
+`analiz/soru_sirasi.ipynb`, aynı 20 bağlam, 12 soru (2 kelime sırası × 6 harf sırası). Sonuç: `sonuclar/k2/sira.csv`.
+
+**Önce anılan seçenek yatkınlığı gerçek.** `kayma` = bir seçeneğin soruda önce anıldığındaki olasılığı ile sonra anıldığındaki olasılığı arasındaki fark (iki seçeneğin ortalaması):
+
+| Yöntem | hal | kök | olumsuzluk |
+| --- | --- | --- | --- |
+| tam önbellek | **0,24** | 0,00 | 0,00 |
+| SnapKV | 0,17 | 0,01 | 0,03 |
+| ExpectedAttention | 0,20 | 0,05 | 0,02 |
+| Knorm | 0,28 | 0,22 | 0,02 |
+
+- **Hal ekinde tam önbellekte bile var.** hal-003 v1'de iğne "-e", soru "-den"i önce anınca model %97 "-den" diyor. Olumsuzlukta ve kökte tam önbellekte kayma yok. Yani hal eki sorusunu model sıkıştırma olmadan da tam okuyamıyor; seçeneklerden önce anılana yaslanıyor.
+- **İki sıra dengelenince hal ekinde yön kalmıyor.** Dengeli ortalamada tam önbellekte p("-e" | doğru "-den") 0,15, p("-den" | doğru "-e") 0,25. SnapKV 5120–7168'de 0,20 ve 0,19. Pilottaki "-den → -e" yönü, "-e"nin hep önce anılmasından geliyordu.
+- **Sıkıştırma hal ekinde tam önbelleğin üstüne karşı eklemiyor.** Dengeli p_karşı: tam 0,20, SnapKV 5120–7168 0,20, ExpectedAttention 0,22. "Karşı" cevap sayısı SnapKV'de 3'ten 1'e, ExpectedAttention'da 4'ten 1'e düştü.
+- **Knorm** satırlarının %44'ünde en yüksek olasılık 0,5'in altında; p_karşı kök kontrolünde de ~0,3–0,4. Bilgi yokken harfe ve sıraya göre cevap veriyor.
+
+**Sonuçlar ve yapılacaklar.**
+1. Bugünkü kelime seçenekli soru hal ekinde yetersiz. Tam cümle seçenekli biçim (`ana.py --soru-bicimi cumle`) `analiz/soru_bicimi.ipynb`'de 30 pilot çiftiyle karşılaştırılıyor. Hangisi tam önbellekte hal ekinde ≥ %90 ve yatkınlıksız çıkarsa ana deney onunla yapılır.
+2. Ana analizde sıkıştırmanın etkisi **aynı bağlamın tam önbellek sonucuna göre** ölçülür (`d_karsi` = p_karşı − tam önbellekteki p_karşı). Tam önbellekteki karışıklık sorunun, sıkıştırmanın değil. Ön kayda girer.
+3. Knorm'un iğne düzeyindeki cevapları gürültü. Token düzeyi analizde (H-T1) kalır; iğne ızgarasından çıkarılması önerildi (Emre'nin kararı).
+4. Başlıktaki soruya bugünkü cevap: iğne düzeyinde sıkıştırma eki seçerek silmiyor, cümleyi bütünüyle siliyor. Biçimbilimin tutulmayı etkilediği bulgusu token düzeyinde (H-T1–H-T5, ön kayıtlı) duruyor.

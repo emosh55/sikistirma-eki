@@ -4,7 +4,8 @@
 
 > **Durum (30 Ekim 2026):** Pilot bitti ve geçti. Temiz TBMM samanlıklarıyla tekrar yapıldı. Token düzeyi ön kayıtlı doğrulama 5/5 hipotezde tuttu. Ana deney kodu (`deney/ana.py`) ve 201 çiftlik şablon taslağı hazır ([karar notu](notlar/ana_altyapi.md)).
 > **K2 geçti (30 Ekim):** tek ön doldurma kvpress ile bit düzeyinde aynı (240/240 koşul). Kuru çalışmada yeni bir yatkınlık bulundu: bilgi azalınca model soruda **önce anılan** seçeneğe kayıyor. Soru metni artık iki kelime sırasıyla soruluyor (karar notu bölüm 8, A4).
-> **Şu anki iş:** soru sırası kontrolü (`analiz/soru_sirasi.ipynb`, Korkut'ta, ~5 dk) ve şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
+> **Soru sırası kontrolü (2 Kasım):** önce anılan seçenek yatkınlığı gerçek ve hal ekinde tam önbellekte bile var. Dengelenince pilottaki "-den → -e" yönü kayboluyor ve sıkıştırma hal ekinde tam önbelleğin üstüne "karşı" eklemiyor (karar notu bölüm 9).
+> **Şu anki iş:** soru biçimi testi (`analiz/soru_bicimi.ipynb`, ~10 dk): seçenekler kelime yerine tam cümle. Şablonların gözden geçirilmesi (`veri/sablon_kontrol.csv`).
 > **Sıradaki:** belge ataması, ana deney ön kaydı (3. hafta).
 
 Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değer" (KV) kaydı tutar. Bellek yetmeyince bu önbellek sıkıştırılır, yani kayıtların bir kısmı atılır. Bu projede iki soruya cevap arıyoruz:
@@ -153,7 +154,9 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
   - [x] İğnenin log olasılığı (`log_p_igne`, `log_p_kelime`), seçenek kelimelerinin samanlıkta geçme sayısı, isteğe bağlı serbest cevap (`--serbest`)
 - [ ] Boyutu eşleşmiş rastgele kontrol (hedefli silmede, D4)
 - [x] ⚡ **Eşdeğerlik testi (K2)** (`analiz/k2_esdegerlik.ipynb`): 20 bağlam × 4 yöntem × 3 bütçe = 240 koşulun 240'ı bit düzeyinde aynı, olasılık farkı 0. Soru önce kipi de aynı. Hızlanma 3,3 kat (bağlam başına 4,9 sn'ye 16,5 sn)
-- [ ] ⚡ **Soru sırası kontrolü** (`analiz/soru_sirasi.ipynb`, ~5 dk): kuru çalışmada "karşı" cevapların çoğu soruda önce anılan seçenekti (Knorm 38/43, kökte bile 11/12; hal ekinde SnapKV + ExpectedAttention 7/7). `ana.py --soru-sirasi 2` (varsayılan) soru metnini iki sırayla sorar: 2 × 6 = 12 soru (A4)
+- [x] ⚡ **Soru sırası kontrolü** (`analiz/soru_sirasi.ipynb`): yatkınlık doğrulandı, sonuç karar notu bölüm 9.
+- [ ] ⚡ **Soru biçimi testi** (`analiz/soru_bicimi.ipynb`, ~10 dk): kelime seçenekleri ile tam cümle seçenekleri (`--soru-bicimi cumle`), 30 pilot çifti. Ölçüt: tam önbellekte hal ekinde ≥ %90 ve yatkınlıksız
+- Önceki not: kuru çalışmada "karşı" cevapların çoğu soruda önce anılan seçenekti (Knorm 38/43, kökte bile 11/12; hal ekinde SnapKV + ExpectedAttention 7/7). `ana.py --soru-sirasi 2` (varsayılan) soru metnini iki sırayla sorar: 2 × 6 = 12 soru (A4)
 - [x] Her sonuç satırına kvpress / transformers / torch sürümü, dikkat arka ucu (sdpa / eager) ve git commit kimliği yazılır (A2, A3)
 - [x] ⚡ 5 elle kontrol (pilot E1'de eksik kalmıştı): K2 notebook'unun 3. bölümü. Ortalama tutulma bütçe oranına eşit, SnapKV penceresi ve ExpectedAttention'ın ilk 4 token'ı tam tutuluyor; token tabloları doğru
 - [ ] Şablon yazımı: kategori başına 25–30 şablon. **Taslağı Claude üretir**, Emre ve ekip arkadaşı her çifti doğallık ve "tek fark" açısından kontrol eder (en büyük riski, R1, böyle küçültürüz)
