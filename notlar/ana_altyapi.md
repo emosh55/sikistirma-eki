@@ -233,3 +233,25 @@ Cümle biçiminde tam önbellekte eğilim sıfır ve ayrım 3–4 kat büyük. K
 **Sınırlılık.** Seçenekler iğne cümlesini aynen tekrar ediyor (NoLiMa: birebir örtüşme bulmayı kolaylaştırır). Bu, modelin cümleyi bulmasını kolaylaştırır ve belirsizliği eke bırakır; istediğimiz şey bu. Ama sonuçlar "seçenekler metindeki cümleyle örtüştüğünde" diye sınırlanır.
 
 **Birincil ölçüler (ön kayda):** `ayrim` (sürekli, birincil), cevap türü (doğru / karşı / yok / kararsız), `d_karsi` (tam önbelleğe göre). Raporlarda hata üreten benzersiz çift ve şablon sayısı verilir.
+
+## 11. K3 ön izleme: taslak çiftler tam önbellekte (2 Kasım)
+
+`analiz/k3_onizleme.ipynb`, `sonuclar/k3_onizleme.csv`. Eğitim + geliştirme, 162 çift, orta konum, cümle biçimi, tam önbellek ve iğnesiz. Bağlam başına 1,4 sn.
+
+Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 (doğrulama belgeleri).
+
+| Ek türü | Çift | Ayrım medyanı (tam) | Ayrım < 4,4 |
+| --- | --- | --- | --- |
+| hal e/den | 45 | 9,3 | 11 |
+| hal de/den | 15 | 2,6 | 11 |
+| hal e/de | 15 | 2,7 | 10 |
+| olumsuzluk (hepsi) | 69 | 17,7 | 0 |
+| yokluk -li/-siz | 18 | 18,4 | 0 |
+
+- Cevap türüne bakınca sorun görünmüyor (hal 145/150 bağlam "doğru"), ama olasılıklar zayıf: hal ekinde p_doğru ortalaması 0,69–0,85, olumsuzlukta 0,87–1,00.
+- **Neden:** zayıf hal satırlarında model iki cümleyi ayıramıyor ve **önce yazılan cümleyi** seçiyor (doğru cümle önce yazılınca p 0,92, sonra yazılınca 0,27). 6 sıranın ortalaması bunu dengeleyip ~0,6 veriyor.
+- **de/den ve e/de çiftlerinin çoğu neredeyse eş anlamlı:** "Duyuru sitede / siteden yayınlandı", "Çadırlar sahile / sahilde kuruldu", "Kriz bakanlıkta / bakanlıktan yönetildi". İki cümle aynı olayı anlatıyor; model tam önbellekte bile ayırmıyor. Bu şablonlar biçim farkını ölçüyor ama anlam farkını ölçmüyor. Doğallık gözden geçirmesi bunu yakalamaz (cümleler doğal).
+- e/den'de zayıf olanlar da yön belirsiz fiiller: "temin edildi", "satın alındı", "devredildi", "çekildi", "nakledildi" (ambar). Net yönlü fiiller (gönderildi, taşındı, yollandı, götürüldü, tahliye edildi) iyi.
+- İğnesiz: 152/162 "yok"; P(doğru) > 0,9 olan şablon yok.
+
+**Öneri (Emre'nin kararını bekliyor):** K3'e ayırt etme şartı eklenir (tam önbellekte çiftin `ayrim` ≥ 4,4, yani iki sürüm de ~%90 ayrılıyor). de/den ve e/de hipotez testinden çıkar, betimsel raporlanır ("anlamca yakın ek çiftleri"). Hal eki için net yönlü fiillerle yeni e/den şablonları yazılır; test bölümünde hal eki ≥ 30 çift hedeflenir.
