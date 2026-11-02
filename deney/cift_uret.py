@@ -116,6 +116,20 @@ def cift_kur(s, d):
         alanlar = ({**d, "isim": w1}, {**d, "isim": w2})
         yer = "{isim}"
         kontrol = [(w1, ["With"]), (w2, ["Without"])]
+    elif k == "kok":
+        # Kök kontrolü: iki sürüm aynı ekle, farklı kelimeyle ayrılır. isim: ortak hal eki (s["ek"]);
+        # fiil: ortak zaman (görülen geçmiş, olumlu). govde boş: ayrışan kısım kelimenin tamamı.
+        govde = ""
+        if et == "isim":
+            w1, w2 = hal_eki(d["yer1"], s["ek"]), hal_eki(d["yer2"], s["ek"])
+            alanlar = ({**d, "yer": w1}, {**d, "yer": w2})
+            yer = "{yer}"
+            kontrol = [(w1, [HAL_ID[s["ek"]]]), (w2, [HAL_ID[s["ek"]]])]
+        else:
+            w1, w2 = fiil_cekim(d["kok1"], "di/medi", False), fiil_cekim(d["kok2"], "di/medi", False)
+            alanlar = ({**d, "yuklem": w1}, {**d, "yuklem": w2})
+            yer = "{yuklem}"
+            kontrol = [(w, ["Past"]) for w in (w1, w2) if " " not in w]
     else:
         raise ValueError(k)
     v1, v2 = s["kalip"].format(**alanlar[0]), s["kalip"].format(**alanlar[1])
@@ -200,7 +214,8 @@ def belge_ata(ciftler, havuzlar, model, baglam, seed):
     for c in ciftler:
         yollar, metin = yuklu[havuzlar[c["bolum"]]]
         belgeler = sorted(yollar)
-        uygun = [b for b in belgeler if not any(gecer(w, metin[b]) for w in (*c["secenekler"], c["govde"]))]
+        aranan = [w for w in (*c["secenekler"], c["govde"], *c.get("kokler", [])) if w]
+        uygun = [b for b in belgeler if not any(gecer(w, metin[b]) for w in aranan)]
         if not uygun:
             uygun = [b for b in belgeler if not any(gecer(w, metin[b]) for w in c["secenekler"])]
             c["belge_notu"] = "gövde samanlıkta geçiyor"
@@ -246,6 +261,8 @@ def main():
             ortak = {"cift_id": cid, "sablon_id": s["sablon_id"], "kategori": s["kategori"], "ek_turu": s["ek_turu"],
                      "fiil_yonu": s.get("fiil_yonu", ""), "soru": soru, "secenekler": [w1, w2], "govde": govde,
                      "bolum": bolum[s["sablon_id"]], "dil": "tr"}
+            if k_kok := [d[x] for x in ("yer1", "yer2") if x in d]:
+                ortak["kokler"] = k_kok  # belge seçiminde yalın kök de aranır
             c = {**ortak, "belge_id": ""}
             if d.get("cikar"):
                 c["cikar"] = d["cikar"]  # yazılmaz; kimlik ve belge sırası değişmesin diye listede kalır

@@ -10,7 +10,7 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 
 ## 2. Veri
 
-- **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök (Mert'in şablonları).
+- **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök kontrolü (22 şablon, 66 çift: 14 isim şablonu aynı hal ekiyle farklı yer adı, "merkeze / şubeye gönderildi"; 8 fiil şablonu aynı zamanla farklı fiil, "onaylandı / reddedildi"; 2. parti bölmesi).
 - **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
 - **Belge seçimi:** seçenek kelimeleri ve gövde samanlığın ilk 8000 token'ında geçmez (`cift_uret.py --belge-ata`).
 - **Tasarım kararları yalnızca eğitim ve geliştirme ile alınır.** Test bu belgeyle kilitlenene kadar çalıştırılmaz.
@@ -81,7 +81,8 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 ## 9. Kilit öncesi yapılacaklar
 
-- [ ] Şablon gözden geçirme (Emre + Mert), kök şablonları
+- [x] Şablon gözden geçirme (Emre + Mert), 1. parti
+- [ ] 2. parti ve kök şablonlarının gözden geçirmesi (doğal mı + anlam farklı mı)
 - [ ] `cift_uret.py --belge-ata` (Korkut), çıktı `veri/ana_ciftler.jsonl`
 - [ ] Eğitim + geliştirme ile kuru koşu: süre, K3 eleme sayıları
 - [ ] Emre onayı → kilit commit'i
