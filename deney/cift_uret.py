@@ -169,21 +169,30 @@ def bolumle(sablonlar, seed):
     return bolum
 
 
-def belge_ata(ciftler, kunye, samanlik, model, baglam, seed):
+def belge_ata(ciftler, havuzlar, model, baglam, seed):
     """Her çifte, iki seçenek kelimesinin ve gövdenin samanlıkta (ilk `baglam` token) geçmediği bir belge atar.
-    Belgeler dengeli kullanılır (en az kullanılan uygun belge)."""
+    Belgeler dengeli kullanılır (en az kullanılan uygun belge).
+
+    havuzlar: {bolum: (kunye, samanlik_deseni)}. Belge bölmesi (GPT değerlendirmesi, 2 Kasım): eğitim ve geliştirme
+    çiftleri keşif belgelerine (TBMM 28/2-3), test çiftleri doğrulama belgelerine (27/5, 28/4) gider. Böylece test hem
+    yeni şablonda hem yeni belgede ölçülür. Seçilen dosya yolu çiftin `samanlik` alanına yazılır."""
     import pandas as pd
     from transformers import AutoTokenizer
     from dongu import samanlik_oku
 
     tok = AutoTokenizer.from_pretrained(model)
-    k = pd.read_csv(kunye)
-    belgeler = sorted(k[k["dahil"] == True]["belge_id"])
-    metin = {b: kucuk(samanlik_oku(tok, samanlik.format(belge_id=b), baglam)) for b in belgeler}
     gecer = lambda w, m: re.search(rf"(?<!\w){re.escape(kucuk(w))}(?!\w)", m) is not None
     rng = random.Random(seed)
+    yuklu = {}
+    for bolum, (kunye, desen) in havuzlar.items():
+        if (kunye, desen) not in yuklu:
+            k = pd.read_csv(kunye)
+            yollar = {b: desen.format(belge_id=b) for b in sorted(k[k["dahil"] == True]["belge_id"])}
+            yuklu[(kunye, desen)] = (yollar, {b: kucuk(samanlik_oku(tok, y, baglam)) for b, y in yollar.items()})
     kullanim = Counter()
     for c in ciftler:
+        yollar, metin = yuklu[havuzlar[c["bolum"]]]
+        belgeler = sorted(yollar)
         uygun = [b for b in belgeler if not any(gecer(w, metin[b]) for w in (*c["secenekler"], c["govde"]))]
         if not uygun:
             uygun = [b for b in belgeler if not any(gecer(w, metin[b]) for w in c["secenekler"])]
@@ -191,8 +200,10 @@ def belge_ata(ciftler, kunye, samanlik, model, baglam, seed):
         rng.shuffle(uygun)
         b = min(uygun, key=lambda x: kullanim[x])
         kullanim[b] += 1
-        c["belge_id"] = b
-    print(f"belge ataması: {len(kullanim)} belge, belge başına en çok {max(kullanim.values())} çift")
+        c["belge_id"], c["samanlik"] = b, yollar[b]
+    for bolum in sorted(havuzlar):
+        bs = Counter(c["belge_id"] for c in ciftler if c["bolum"] == bolum)
+        print(f"belge ataması, {bolum}: {sum(bs.values())} çift, {len(bs)} belge, belge başına en çok {max(bs.values())}")
 
 
 def main():
@@ -204,6 +215,8 @@ def main():
     ap.add_argument("--belge-ata", action="store_true")
     ap.add_argument("--kunye", default="veri/tbmm_kunye.csv")
     ap.add_argument("--samanlik", default="veri/ham/{belge_id}.txt")
+    ap.add_argument("--test-kunye", default="veri/dogrulama_kunye.csv")
+    ap.add_argument("--test-samanlik", default="veri/dogrulama/ham/{belge_id}.txt")
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--baglam", type=int, default=8000)
     args = ap.parse_args()
@@ -238,7 +251,8 @@ def main():
                             "zeyrek": durum, "dogal_mi": "", "not": s.get("not", "")})
 
     if args.belge_ata:
-        belge_ata(ciftler, args.kunye, args.samanlik, args.model, args.baglam, args.seed)
+        kesif, test = (args.kunye, args.samanlik), (args.test_kunye, args.test_samanlik)
+        belge_ata(ciftler, {"egitim": kesif, "gelistirme": kesif, "test": test}, args.model, args.baglam, args.seed)
 
     with open(args.cikti, "w", encoding="utf-8") as f:
         for c in ciftler:

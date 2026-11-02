@@ -1,0 +1,89 @@
+# Ana deney ön kaydı (TASLAK)
+
+Tarih: 2 Kasım 2026. **Durum: taslak.** Şablon gözden geçirmesi bitince Emre'nin onayıyla kilitlenir; kilit commit'i bu dosyanın tarihini kanıtlar. Kilitten sonra test bölümü bir kez çalıştırılır. Sonuç görüldükten sonraki her değişiklik en alttaki "Sapmalar" bölümüne yazılır.
+
+Dayanaklar: `notlar/ana_altyapi.md` (A1–A5, bölüm 8–10), `notlar/pilot_karari.md` (D1–D11), GPT değerlendirmesi (`/mnt/project-files/notlar/gpt_raporu_degerlendirme.md`).
+
+## 1. Soru
+
+Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (hal eki, olumsuzluk), ek içermeyen bir ayrımdan (kök kontrolü) daha çok bozuyor mu? Bozuyorsa model hangi yöne kayıyor?
+
+## 2. Veri
+
+- **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök (Mert'in şablonları).
+- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
+- **Belge seçimi:** seçenek kelimeleri ve gövde samanlığın ilk 8000 token'ında geçmez (`cift_uret.py --belge-ata`).
+- **Tasarım kararları yalnızca eğitim ve geliştirme ile alınır.** Test bu belgeyle kilitlenene kadar çalıştırılmaz.
+
+## 3. Koşullar
+
+| Boyut | Değer |
+| --- | --- |
+| Model | Qwen3-8B, bf16, sdpa, düşünme kapalı. Llama ayrı bir ek kayıtla |
+| Bağlam | 8000 token |
+| Konum | baş / orta / son |
+| Yöntem | SnapKV, ExpectedAttention (ana); Knorm (ayrı raporlanır); StreamingLLM (yalnız son konum, kontrol) |
+| Bütçe | 7168, 6144, 5120, 4096, 3072, 2048 |
+| Soru yeri | Ana: sıkıştırmadan sonra. Kontrol: soru önce, 4096 ve 2048 (ana ile ortak bütçe) ile 512 |
+| Soru | "Metne göre aşağıdakilerden hangisi doğru?" + iğnenin iki sürümü tam cümle + "Metinde bu bilgi yok", 6 harf sırası (A5) |
+| Kontrol | Çift başına iğnesiz (tam önbellek); tam önbellek her bağlamda |
+| Serbest cevap | Geliştirme bölümünde, ilk soru sırasında 8 token |
+
+Kod: `deney/ana.py` (commit kilit anında yazılır). K2: tek ön doldurma kvpress ile bit düzeyinde aynı (240/240).
+
+## 4. Ölçüler
+
+Her bağlam (çift × sürüm × konum) ve koşul için, 6 sıranın olasılık ortalaması (`p_dogru`, `p_karsi`, `p_yok`). Ham A+B+C kütlesi (`kutle`) ayrıca kaydedilir.
+
+- **Birincil: `ayrim`.** L = log(p(seçenek 0) / p(seçenek 1)), olasılıklara 1e-4 eklenerek. `ayrim` = L(v1) − L(v2), aynı çift, konum ve koşulda. Model iki sürümü ne kadar ayırıyor.
+- **`egilim`** = (L(v1) + L(v2)) / 2. İki sürüm birlikte hangi tarafa kayıyor (+ = "-e" / olumlu / ilk şehir).
+- **Cevap türü:** en yüksek olasılık 0,5'in altındaysa **kararsız**; değilse en yüksek olasılığa göre doğru / karşı / yok. Eşitlikte (fark < 1e-6) kararsız.
+- **`d_karsi`** = p_karşı − aynı bağlamın tam önbellekteki p_karşı.
+- Tutulma oranları (`igne_`, `kelime_`, `ek_`, `fark_`, `fark_sonrasi_`, `fark_tam_tutulan`) mekanizma için, betimsel.
+
+## 5. Eleme (K3)
+
+Bir bağlam, tam önbellekte cevap türü "doğru" değilse o bağlamın bütün koşullarından çıkar. `ayrim` için iki sürüm de kalmalı. İğnesiz koşulda P(doğru) > 0,9 olan şablon çıkar. **Kategori başına çıkarılan çift ve şablon sayısı raporlanır.** Kalan çift sayısı bir kategoride 30'un altına düşerse o kategori yalnızca betimsel raporlanır.
+
+## 6. Hipotezler (test bölümü, SnapKV ve ExpectedAttention ayrı ayrı)
+
+Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alınır. Bütçe grubu: **üst** (5120–7168) ve **alt** (2048–4096).
+
+| Kod | Hipotez | Ölçü | Test |
+| --- | --- | --- | --- |
+| H-A1 | Üst bütçelerde ayrımın tam önbelleğe göre göreli kaybı, hal ekinde kök kontrolünden büyük | 1 − ayrim(sıkıştırma) / ayrim(tam), çift başına | Mann–Whitney U, tek yönlü (hal > kök) |
+| H-A2 | Aynısı, olumsuzluk için | aynı | aynı (olumsuzluk > kök) |
+| H-A3 | Üst bütçelerde olumsuzlukta eğilim olumsuz tarafa kayar | egilim(sıkıştırma) − egilim(tam), çift başına | Wilcoxon işaretli sıra, tek yönlü (< 0) |
+| H-A4 | Üst bütçelerde hal ekinde eğilim "-e" tarafına kayar | aynı | Wilcoxon, tek yönlü (> 0) |
+
+- 4 hipotez × 2 yöntem = 8 test, Holm, α = 0,05.
+- Etki: medyan fark ve şablon düzeyinde küme bootstrap %95 GA (2000 tekrar, tohum 0).
+- H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor.
+- Karar kuralı: Holm sonrası p < 0,05 ve yön doğru → doğrulandı; yön doğru, p ≥ 0,05 → zayıf; yön ters → doğrulanmadı.
+
+**İkincil (betimsel, test yok):** cevap türü dağılımı bütçe × kategori; "karşı" üreten benzersiz çift ve şablon sayısı; alt bütçeler; Knorm (kararsız payı dahil); konum; soru önce kontrolü; ses değişkenleri; fiil yönü; serbest cevap uyumu; karışık etkili lojistik model (çift, şablon, belge rastgele etkiler).
+
+## 7. Madencilik (H-3)
+
+- **Görev:** bağlam × koşul düzeyinde "doğru değil" (ve ayrıca "karşı") tahmini; çift düzeyinde ayrım kaybı regresyonu.
+- **Özellik setleri:** temel = yöntem, bütçe, konum, iğne token sayısı, kelimenin alt token sayısı, ek ayrı token mı, parçalar, log_p_igne; + kategori; + ince biçim (ek türü, ses değişkeni, fiil yönü, kelime sıklığı).
+- **Doğrulama:** iki ayrı gruplu çapraz doğrulama: şablona göre ve belgeye göre. Aynı çiftin iki sürümü, bütün konum ve bütçeleri aynı katlamada.
+- **Ölçüt:** PR-AUC (pozitif sınıf oranıyla birlikte), regresyonda R². Kazanç = set farkı, katlamalar üzerinden bootstrap GA. Ön koşul: temel set yeterince güçlü (tokenlaşma özellikleri dahil).
+- SHAP ve Apriori betimseldir, nedensellik iddiası taşımaz.
+
+## 8. Ayrı ek kayıtla gelecekler
+
+- **Geri yükleme müdahalesi (H5):** sıkıştırılmış önbelleğe ayırt edici token'ların KV kayıtlarını tam önbellekten geri koymak; kontrol olarak aynı sayıda katman-kafa-konum kaydını rastgele geri koymak; bütçe eşit sürümde eklenen kadar kaydı en düşük puanlılardan çıkarmak.
+- **Seçim aktarma:** soruyu gören koşulun seçtiği metin konumlarını soru içermeyen önbelleğe uygulayıp soruyu sonra sormak.
+- **Llama-3.1-8B** ve **İngilizce** set.
+
+## 9. Kilit öncesi yapılacaklar
+
+- [ ] Şablon gözden geçirme (Emre + Mert), kök şablonları
+- [ ] `cift_uret.py --belge-ata` (Korkut), çıktı `veri/ana_ciftler.jsonl`
+- [ ] Eğitim + geliştirme ile kuru koşu: süre, K3 eleme sayıları
+- [ ] Emre onayı → kilit commit'i
+
+## Sapmalar
+
+(Kilitten sonra doldurulur.)

@@ -427,7 +427,7 @@ def main(argv=None, model=None):
     samanliklar = {}
     t0 = time.time()
     for j, satir in enumerate(satirlar, 1):
-        yol = args.samanlik.format(**satir)
+        yol = satir.get("samanlik") or args.samanlik.format(**satir)
         if yol not in samanliklar:
             samanliklar[yol] = samanlik_oku(tok, yol, args.baglam)
         samanlik = samanliklar[yol]
