@@ -56,13 +56,13 @@ Soru: Fatura mart ayında ödendi mi, ödenmedi mi?
 A) ödendi   B) ödenmedi   C) Metinde bu bilgi yok
 ```
 
-Cevap üç gruptan birine girer:
+Cevap üç gruptan birine girer. Bunlar gözlenen davranıştır, mekanizma değil (GPT değerlendirmesi, 2 Kasım):
 
 | Cevap | Anlamı |
 | --- | --- |
-| **doğru** | Bilgi korunmuş |
-| **karşı** | Cümle duruyor ama ek kaybolmuş, model öbür sürümü okumuş (aradığımız hata) |
-| **yok** | Cümle bütünüyle kaybolmuş |
+| **doğru** | Model doğru sürümün cevabını seçti (bilgiyi kullanmış ya da tahmin etmiş olabilir) |
+| **karşı** | Model öbür sürümün cevabını seçti. Nedeni (ek kaybı, soru sırası, model yatkınlığı) ayrıca sınanır |
+| **yok** | Model bilginin metinde olmadığını söyledi (bilgi erişilemez ya da kullanılamaz olabilir) |
 
 A/B iki sırayla sorulur, olasılıkların ortalaması alınır. Yalnızca harf token'larının olasılığına bakılır, model serbest metin üretmez.
 
@@ -243,9 +243,9 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 | | Bağlam sayısı | Koşul / bağlam | Klasik yol | Hızlı yol (Bölüm 8) |
 | --- | --- | --- | --- | --- |
-| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~4,5 saat (12 soruyla tahmin) |
-| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~3 saat |
-| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~7,5 saat |
+| Qwen, Türkçe | 600 öğe × 3 konum = 1.800 | ~25 | ~14 saat | ~5,5 saat (12 soruyla ölçülen 11,4 sn/bağlam) |
+| Qwen, İngilizce | 400 × 3 = 1.200 | ~25 | ~9 saat | ~4 saat |
+| Llama, ikisi | 3.000 | ~25 | ~23 saat | ~9,5 saat |
 
 Hızlı yol K2'de ölçüldü: 3,3 kat. Süre artık çoğunlukla soru adımında (koşul × 12 soru), ön doldurmada değil.
 
