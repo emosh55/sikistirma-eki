@@ -177,9 +177,9 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 - [x] Çiftler şablonlardan üretilir, şablonlar **önce** eğitim / geliştirme / test olarak ayrılır (sızıntı önlemi): `cift_uret.py`, grup içinde ~%60/20/20
 - [ ] ⚡ Tam önbellek ve iğnesiz eleme koşusu (K3): tam önbellekte yanlış ya da iğnesiz tahmin edilebilen çiftler kurala göre çıkar
 - [ ] İngilizce çiftler: olumsuzluk (paid / not paid) ve yön (to / from the depot). Türkçedeki hal eki karşılaştırmasının doğrudan karşılığı
-- [ ] **Ana deney ön kaydı** (`notlar/ana_deney_kayit.md`): hipotezler, birincil ölçüt, analiz planı, eşikler (bkz. [Bölüm 6](#6-ana-deney-tasarımı))
+- [ ] **Ana deney ön kaydı** ([`notlar/ana_deney_kayit.md`](notlar/ana_deney_kayit.md), **taslak hazır**): birincil ölçü `ayrim`, H-A1–H-A4, K3 eleme, madencilik setleri. Şablonlar bitince Emre'nin onayıyla kilitlenir
 - [x] ⚡ Kuru çalışma: 20 bağlam tam ızgara (K2 notebook'unun 4. bölümü). Bağlam başına 7,7 sn (8 token serbest cevap dahil). Harf olasılığı ile serbest cevap uyumu %100 (380 satır). Knorm satırlarının %42'sinde en yüksek olasılık 0,5'in altında: model bilgiyi kaybedince "yok" demiyor, harfe göre cevap veriyor
-- [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir. Kod hazır: `cift_uret.py --belge-ata` (Korkut'ta), `ana.py` sayıları her satıra yazıyor
+- [ ] **Samanlık kontrolü:** seçenek kelimeleri (ör. "şantiye", "Bursa") samanlıkta geçiyorsa o çift başka belgeye konur; geçme sayısı özellik olarak kaydedilir. Kod hazır: `cift_uret.py --belge-ata` (Korkut'ta), `ana.py` sayıları her satıra yazıyor. Belgeler de bölünür: test çiftleri doğrulama belgelerine (27/5, 28/4) gider
 - [ ] **Rapor iskeleti:** giriş, literatür ve yöntem bölümleri şimdiden yazılmaya başlar (deney koşarken). Rapordaki şekillerin listesi dondurulur (Bölüm 7)
 
 ### H4 (16 – 22 Kasım): ana deney
