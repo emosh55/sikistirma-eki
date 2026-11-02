@@ -364,6 +364,7 @@ def main(argv=None, model=None):
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--baglam", type=int, default=8000)
     ap.add_argument("--kategoriler", default="", help="virgülle; boşsa hepsi")
+    ap.add_argument("--bolumler", default="", help="virgülle (egitim,gelistirme,test); boşsa hepsi")
     ap.add_argument("--konumlar", default="dosya", help="'dosya' = satırdaki konum; ya da bas,orta,son")
     ap.add_argument("--yontemler", default="snapkv,expected,knorm,streaming")
     ap.add_argument("--butceler", default="7168,6144,5120,4096,3072,2048")
@@ -395,7 +396,9 @@ def main(argv=None, model=None):
     tum = [json.loads(s) for s in open(args.ciftler, encoding="utf-8") if s.strip()]
     surumler = {(r["cift_id"], r["surum"]): r for r in tum}
     kategoriler = set(args.kategoriler.split(",")) - {""}
-    satirlar = [r for r in tum if not kategoriler or r["kategori"] in kategoriler]
+    bolumler = set(args.bolumler.split(",")) - {""}
+    satirlar = [r for r in tum if (not kategoriler or r["kategori"] in kategoriler)
+                and (not bolumler or r.get("bolum") in bolumler)]
     if args.sinir:
         satirlar = satirlar[:args.sinir]
     yontemler = [y for y in args.yontemler.split(",") if y]
