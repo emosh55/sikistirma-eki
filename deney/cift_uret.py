@@ -151,19 +151,26 @@ class Denetci:
                               or "çözümleme yok")
 
 
+# Parti başına (test, geliştirme) payı. 1. partinin eğitim + geliştirme sonuçları görüldü (K3 ön izleme), bölmesi
+# sabit kalmalı: parti 1 önce ve aynı rastgele sırayla bölünür. 2. parti (yeni -e/-den şablonları) test gücü için.
+PAYLAR = {1: (0.2, 0.2), 2: (0.5, 0.25)}
+
+
 def bolumle(sablonlar, seed):
-    """Şablonları (kategori, ek türü, fiil yönü) grubu içinde eğitim / geliştirme / test olarak ayırır (~%60/20/20)."""
+    """Şablonları (parti, kategori, ek türü, fiil yönü) grubu içinde eğitim / geliştirme / test olarak ayırır
+    (parti 1: ~%60/20/20, parti 2: ~%25/25/50)."""
     rng = random.Random(seed)
     gruplar = defaultdict(list)
     for s in sablonlar:
-        gruplar[(s["kategori"], s["ek_turu"], s.get("fiil_yonu", ""))].append(s["sablon_id"])
+        gruplar[(s.get("parti", 1), s["kategori"], s["ek_turu"], s.get("fiil_yonu", ""))].append(s["sablon_id"])
     bolum = {}
-    for _, ids in sorted(gruplar.items()):
+    for anahtar, ids in sorted(gruplar.items()):
+        p_test, p_gel = PAYLAR[anahtar[0]]
         ids = sorted(ids)
         rng.shuffle(ids)
         n = len(ids)
-        n_test = max(1, round(0.2 * n)) if n >= 3 else 0
-        n_gel = max(1, round(0.2 * n)) if n >= 3 else 0
+        n_test = max(1, round(p_test * n)) if n >= 3 else 0
+        n_gel = max(1, round(p_gel * n)) if n >= 3 else 0
         for j, i in enumerate(ids):
             bolum[i] = "test" if j < n_test else "gelistirme" if j < n_test + n_gel else "egitim"
     return bolum

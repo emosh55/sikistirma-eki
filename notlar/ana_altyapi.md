@@ -254,4 +254,4 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 - e/den'de zayıf olanlar da yön belirsiz fiiller: "temin edildi", "satın alındı", "devredildi", "çekildi", "nakledildi" (ambar). Net yönlü fiiller (gönderildi, taşındı, yollandı, götürüldü, tahliye edildi) iyi.
 - İğnesiz: 152/162 "yok"; P(doğru) > 0,9 olan şablon yok.
 
-**Öneri (Emre'nin kararını bekliyor):** K3'e ayırt etme şartı eklenir (tam önbellekte çiftin `ayrim` ≥ 4,4, yani iki sürüm de ~%90 ayrılıyor). de/den ve e/de hipotez testinden çıkar, betimsel raporlanır ("anlamca yakın ek çiftleri"). Hal eki için net yönlü fiillerle yeni e/den şablonları yazılır; test bölümünde hal eki ≥ 30 çift hedeflenir.
+**Karar (Emre, 2 Kasım):** K3'e ayırt etme şartı eklenir (tam önbellekte çiftin `ayrim` ≥ 4,4, yani iki sürüm de ~%90 ayrılıyor). de/den ve e/de hipotez testinden çıkar, betimsel raporlanır ("anlamca yakın ek çiftleri"). Hal eki için net yönlü fiillerle yeni e/den şablonları yazılır; test bölümünde hal eki ≥ 30 çift hedeflenir.

@@ -11,7 +11,7 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 ## 2. Veri
 
 - **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök (Mert'in şablonları).
-- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
+- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
 - **Belge seçimi:** seçenek kelimeleri ve gövde samanlığın ilk 8000 token'ında geçmez (`cift_uret.py --belge-ata`).
 - **Tasarım kararları yalnızca eğitim ve geliştirme ile alınır.** Test bu belgeyle kilitlenene kadar çalıştırılmaz.
 
@@ -43,7 +43,7 @@ Her bağlam (çift × sürüm × konum) ve koşul için, 6 sıranın olasılık 
 
 ## 5. Eleme (K3)
 
-Bir bağlam, tam önbellekte cevap türü "doğru" değilse o bağlamın bütün koşullarından çıkar. `ayrim` için iki sürüm de kalmalı. İğnesiz koşulda P(doğru) > 0,9 olan şablon çıkar. **Kategori başına çıkarılan çift ve şablon sayısı raporlanır.** Kalan çift sayısı bir kategoride 30'un altına düşerse o kategori yalnızca betimsel raporlanır.
+Bir bağlam, tam önbellekte cevap türü "doğru" değilse o bağlamın bütün koşullarından çıkar. `ayrim` için iki sürüm de kalmalı. **Ayırt etme şartı:** bir çift, bir konumda tam önbellekteki `ayrim` < 4,4 ise (iki sürüm ~%90 ayrılmıyor) o konumda çıkar. Gerekçe: K3 ön izlemede (karar notu §11) birçok hal çifti tam önbellekte ayrılmadı; ayrılmayan çiftte sıkıştırmanın etkisi ölçülemez. İğnesiz koşulda P(doğru) > 0,9 olan şablon çıkar. **Kategori başına çıkarılan çift ve şablon sayısı raporlanır.** Kalan çift sayısı bir kategoride 30'un altına düşerse o kategori yalnızca betimsel raporlanır.
 
 ## 6. Hipotezler (test bölümü, SnapKV ve ExpectedAttention ayrı ayrı)
 
@@ -51,7 +51,7 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 | Kod | Hipotez | Ölçü | Test |
 | --- | --- | --- | --- |
-| H-A1 | Üst bütçelerde ayrımın tam önbelleğe göre göreli kaybı, hal ekinde kök kontrolünden büyük | 1 − ayrim(sıkıştırma) / ayrim(tam), çift başına | Mann–Whitney U, tek yönlü (hal > kök) |
+| H-A1 | Üst bütçelerde ayrımın tam önbelleğe göre göreli kaybı, hal ekinde (yalnız -e/-den) kök kontrolünden büyük | 1 − ayrim(sıkıştırma) / ayrim(tam), çift başına | Mann–Whitney U, tek yönlü (hal > kök) |
 | H-A2 | Aynısı, olumsuzluk için | aynı | aynı (olumsuzluk > kök) |
 | H-A3 | Üst bütçelerde olumsuzlukta eğilim olumsuz tarafa kayar | egilim(sıkıştırma) − egilim(tam), çift başına | Wilcoxon işaretli sıra, tek yönlü (< 0) |
 | H-A4 | Üst bütçelerde hal ekinde eğilim "-e" tarafına kayar | aynı | Wilcoxon, tek yönlü (> 0) |
@@ -60,6 +60,8 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 - Etki: medyan fark ve şablon düzeyinde küme bootstrap %95 GA (2000 tekrar, tohum 0).
 - H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor.
 - Karar kuralı: Holm sonrası p < 0,05 ve yön doğru → doğrulandı; yön doğru, p ≥ 0,05 → zayıf; yön ters → doğrulanmadı.
+
+**-de/-den ve -e/-de:** hipotez testine girmez; "anlamca yakın ek çiftleri" olarak betimsel raporlanır (K3 ön izlemede tam önbellekte ayrım medyanı 2,6–2,7; çoğu çift aynı olayı anlatıyor). Emre'nin kararı, 2 Kasım.
 
 **İkincil (betimsel, test yok):** cevap türü dağılımı bütçe × kategori; "karşı" üreten benzersiz çift ve şablon sayısı; alt bütçeler; Knorm (kararsız payı dahil); konum; soru önce kontrolü; ses değişkenleri; fiil yönü; serbest cevap uyumu; karışık etkili lojistik model (çift, şablon, belge rastgele etkiler).
 
