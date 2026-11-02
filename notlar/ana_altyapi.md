@@ -266,3 +266,5 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 **Düzeltmelerden sonra (commit 30534c1):** düzeltilen 8 eğitim + geliştirme çiftinin hepsi tam önbellekte doğru, ayrım 15,6–18,4. Eğitim + geliştirmede ayırt etme şartını geçen: hal -e/-den 57/72, -de/-den 5/15, -e/-de 3/10; olumsuzluk 69/69; -li/-siz 15/15. Kilit öncesi kalan: 2. parti doğallık + anlam kontrolü, **kök şablonları (H-A1/H-A2'nin kontrol grubu, henüz yok)**.
 
 **2. parti gözden geçirmesi (Emre, `veri/sablon_kontrol_parti2.xlsx`):** 72 çiftten 12'si çıkarıldı (10 "doğal değil", 3 "anlam farkı yok"; "aktı" şablonunun üçü dahil). Toplam çıkarılan 31, kalan 308 çift (kök dahil).
+
+**3. parti (2 Kasım, Emre'nin onayıyla):** testte -e/-den çifti 37'ye düşünce 6 şablon daha (18 çift, hepsi test): geçti, kaçtı, gitti, geri çağrıldı, yüzdü, sürüldü. Testte -e/-den 55 çift. Model ön izlemesi yok (test açılmaz); yalnız doğallık kontrolü (`veri/sablon_kontrol_parti3.xlsx`). "yurta" hatası (doğrusu "yurda") yakalandı, "pansiyon" ile değiştirildi; zeyrek bu yanlış biçimi kabul ediyordu.

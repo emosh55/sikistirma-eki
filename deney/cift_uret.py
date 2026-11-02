@@ -31,7 +31,7 @@ KALIN = "aıou"
 SERT = "fstkçşhp"
 DORTLU = {"a": "ı", "ı": "ı", "o": "u", "u": "u", "e": "i", "i": "i", "ö": "ü", "ü": "ü"}
 # Sonu p/ç/t/k olup ünlüyle başlayan ek alınca yumuşamayan çok heceli kelimeler (elle doğrulandı)
-YUMUSAMAZ = {"otopark", "şirket"}
+YUMUSAMAZ = {"otopark", "şirket", "devlet"}
 # zeyrek beklenen ek kimlikleri; demet = seçeneklerden biri yeter (zeyrek olumlu geleceği yalnız sıfat-fiil, FutPart, çözüyor)
 ZAMAN = {"di/medi": "Past", "mis/memis": "Narr", "ecek/meyecek": ("Fut", "FutPart"), "iyor/miyor": "Prog1",
          "ir/mez": "Aor"}
@@ -167,7 +167,7 @@ class Denetci:
 
 # Parti başına (test, geliştirme) payı. 1. partinin eğitim + geliştirme sonuçları görüldü (K3 ön izleme), bölmesi
 # sabit kalmalı: parti 1 önce ve aynı rastgele sırayla bölünür. 2. parti (yeni -e/-den şablonları) test gücü için.
-PAYLAR = {1: (0.2, 0.2), 2: (0.5, 0.25)}
+PAYLAR = {1: (0.2, 0.2), 2: (0.5, 0.25), 3: (1.0, 0.0)}  # 3. parti: test gücü için ek -e/-den şablonları, hepsi test
 
 
 def bolumle(sablonlar, seed):
@@ -183,7 +183,7 @@ def bolumle(sablonlar, seed):
         ids = sorted(ids)
         rng.shuffle(ids)
         n = len(ids)
-        n_test = max(1, round(p_test * n)) if n >= 3 else 0
+        n_test = n if p_test >= 1 else max(1, round(p_test * n)) if n >= 3 else 0
         n_gel = max(1, round(p_gel * n)) if n >= 3 else 0
         for j, i in enumerate(ids):
             bolum[i] = "test" if j < n_test else "gelistirme" if j < n_test + n_gel else "egitim"
