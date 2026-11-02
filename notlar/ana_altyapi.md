@@ -269,3 +269,7 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 
 **3. parti (2 Kasım, Emre'nin onayıyla):** testte -e/-den çifti 37'ye düşünce 6 şablon daha (18 çift, hepsi test): geçti, kaçtı, gitti, geri çağrıldı, yüzdü, sürüldü. Testte -e/-den 55 çift. Model ön izlemesi yok (test açılmaz); yalnız doğallık kontrolü (`veri/sablon_kontrol_parti3.xlsx`). "yurta" hatası (doğrusu "yurda") yakalandı, "pansiyon" ile değiştirildi; zeyrek bu yanlış biçimi kabul ediyordu.
 3. parti gözden geçirmesi (Emre): 6 çift çıkarıldı ("geri çağrıldı" şablonunun üçü anlam farkı yok; hazineden geçti, iskeleden / tekneden yüzdü doğal değil). Testte -e/-den 49 çift.
+
+**Kök ön izlemesi (commit ff9e9aa):** 33 eğitim + geliştirme kök çiftinin 32'si ayırt etme şartını geçiyor (isim 21/21, fiil 11/12; geçemeyen "ertelendi / iptal edildi", 1,4). Ayrım medyanı isim 17,7, fiil 18,4; iğnesiz 33/33 "yok". Dikkat: hal -e/-den tam önbellekte bile kökten belirgin şekilde daha az ayrılıyor (medyan ~9 / ~18). H-A1 göreli kayıp kullandığı için bu fark hesaba katılıyor, ama raporda ayrıca söylenmeli: model hal ekini sıkıştırmasız da zayıf okuyor.
+
+**Olumsuzluk 3. parti:** testte olumsuzluk 18 çiftti (30 sınırının altında). 5 şablon (15 çift, hepsi test) eklendi: onaylandı, teslim edilmiş, uygulanacak, denetleniyor, kabul edilir. Testte olumsuzluk 33. Gözden geçirme: `veri/sablon_kontrol_olumsuzluk3.xlsx`.
