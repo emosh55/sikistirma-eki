@@ -273,3 +273,4 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 **Kök ön izlemesi (commit ff9e9aa):** 33 eğitim + geliştirme kök çiftinin 32'si ayırt etme şartını geçiyor (isim 21/21, fiil 11/12; geçemeyen "ertelendi / iptal edildi", 1,4). Ayrım medyanı isim 17,7, fiil 18,4; iğnesiz 33/33 "yok". Dikkat: hal -e/-den tam önbellekte bile kökten belirgin şekilde daha az ayrılıyor (medyan ~9 / ~18). H-A1 göreli kayıp kullandığı için bu fark hesaba katılıyor, ama raporda ayrıca söylenmeli: model hal ekini sıkıştırmasız da zayıf okuyor.
 
 **Olumsuzluk 3. parti:** testte olumsuzluk 18 çiftti (30 sınırının altında). 5 şablon (15 çift, hepsi test) eklendi: onaylandı, teslim edilmiş, uygulanacak, denetleniyor, kabul edilir. Testte olumsuzluk 33. Gözden geçirme: `veri/sablon_kontrol_olumsuzluk3.xlsx`.
+Olumsuzluk 3. parti gözden geçirmesi (Emre): 15/15 E.
