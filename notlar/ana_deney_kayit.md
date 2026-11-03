@@ -44,7 +44,7 @@ Her bağlam (çift × sürüm × konum) ve koşul için, 6 sıranın olasılık 
 
 ## 5. Eleme (K3)
 
-Bir bağlam, tam önbellekte cevap türü "doğru" değilse o bağlamın bütün koşullarından çıkar. `ayrim` için iki sürüm de kalmalı. **Ayırt etme şartı:** bir çift, bir konumda tam önbellekteki `ayrim` < 4,4 ise (iki sürüm ~%90 ayrılmıyor) o konumda çıkar. Gerekçe: K3 ön izlemede (karar notu §11) birçok hal çifti tam önbellekte ayrılmadı; ayrılmayan çiftte sıkıştırmanın etkisi ölçülemez. İğnesiz koşulda P(doğru) > 0,9 olan şablon çıkar. **Kategori başına çıkarılan çift ve şablon sayısı raporlanır.** Kalan çift sayısı bir kategoride 30'un altına düşerse o kategori yalnızca betimsel raporlanır.
+Bir bağlam, tam önbellekte cevap türü "doğru" değilse o bağlamın bütün koşullarından çıkar. `ayrim` için iki sürüm de kalmalı. **Ayırt etme şartı:** bir çift, bir konumda tam önbellekteki `ayrim` < 4,4 ise (iki sürüm ~%90 ayrılmıyor) o konumda çıkar. Gerekçe: K3 ön izlemede (karar notu §11) birçok hal çifti tam önbellekte ayrılmadı; ayrılmayan çiftte sıkıştırmanın etkisi ölçülemez. İğnesiz koşulda (iğne yok, tam önbellek) model iki seçenekten birine > 0,9 olasılık veriyorsa (cevabı metinden değil önbilgisinden geliyor) o **çift** çıkar (kuru koşuda 209 çiftten 1). **Kategori başına çıkarılan çift ve şablon sayısı raporlanır.** Kalan çift sayısı (iğnesiz ve K3 sonrası, en az bir konumda kalan) bir grupta (hal -e/-den, olumsuzluk, kök) 30'un altına düşerse o grubu içeren hipotezler yalnızca betimsel raporlanır. Beklenen test sayıları (kuru koşudaki geçme oranlarıyla): hal -e/-den ~45, olumsuzluk ~32, kök ~35.
 
 ## 6. Hipotezler (test bölümü, SnapKV ve ExpectedAttention ayrı ayrı)
 
@@ -58,6 +58,7 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 | H-A4 | Üst bütçelerde hal ekinde eğilim "-e" tarafına kayar | aynı | Wilcoxon, tek yönlü (> 0) |
 
 - 4 hipotez × 2 yöntem = 8 test, Holm, α = 0,05.
+- **Analiz kodu:** `analiz/test_analiz.py` (kilitle birlikte donar; kuru koşu verisinde denendi). Çalıştırma: `python analiz/test_analiz.py sonuclar/test.csv`.
 - Etki: medyan fark ve şablon düzeyinde küme bootstrap %95 GA (2000 tekrar, tohum 0).
 - H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor. Kuru koşuda (eğitim + geliştirme, karar notu §12) H-A1, H-A3, H-A4 yönünde sonuç çıktı, H-A2 çıkmadı; H-A2 yine de yazıldığı gibi sınanır.
 - **Duyarlılık (betimsel, Holm dışı):** kök çiftlerinin tam önbellekteki ayrımı hal çiftlerinden yüksek (kuru koşu medyanı ~18'e ~9). Bu yüzden H-A1 ve H-A2, yalnız tam önbellekte `ayrim` ≥ 15 olan çiftlerle de raporlanır.

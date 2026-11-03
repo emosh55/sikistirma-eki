@@ -321,3 +321,28 @@ Olumsuzluk 3. parti gözden geçirmesi (Emre): 15/15 E.
 **Serbest cevap:** model harfli soruda tek bir harf üretiyor (A/B/C; 8 token hakkını kullanmıyor), yani gerçek bir "kendi cümlesiyle" cevap değil; ön kayıttaki "serbest cevap uyumu" bu olarak okunur. Açgözlü üretilen harf, ilk sıradaki en olası harfle 980/980 aynı: olasılık okumamız modelin gerçek çıktısını yansıtıyor. Tek sıranın cevabı ile 6 sıra ortalamasının cevabı %88 uyumlu; uyumsuzluğun çoğu (60 satır) tek sırada "doğru"nun "karşı"ya dönmesi, yani bilinen ilk seçenek eğilimi. 6 sıra ortalamasının gerekçesi.
 
 **İngilizce çiftler (aynı gün):** çeviriler ve kontrolü Claude; Emre test bölümünden rastgele 20 satırı (tohum 2026) kontrol etti: 18 E, 2 H. "İlçe → district" doğru, değişmedi. "Ücretsiz → without a fee" az doğal ("free" daha yaygın) ama ek ↔ kelime eşlemesini korumak için bilerek bırakıldı; raporda not. Dosya `veri/ingilizce_rastgele20_kontrol.xlsx`.
+
+## 14. Kilit öncesi denetim (3 Kasım)
+
+Emre kilitten önce kapsamlı bir kontrol istedi. Analiz kodu: `analiz/test_analiz.py` (ön kayıtlı analiz; kuru koşuda denendi).
+
+**Testte kalacak çift (tahmin, kuru koşu geçme oranlarıyla):** hal -e/-den 49 → ~45, olumsuzluk 33 → ~32, kök 36 → ~35. Üçü de 30 sınırının üstünde.
+
+**Güç (test n'si; kuru koşu çiftlerinden şablon düzeyinde yeniden örnekleme, 2000 tekrar; en katı Holm eşiği 0,05/8 / düz 0,05):**
+
+| | Üst bütçe SnapKV | Üst Expected | Alt bütçe SnapKV | Alt Expected |
+| --- | --- | --- | --- | --- |
+| H-A1 hal > kök | 0,98 / 1,00 | 1,00 / 1,00 | 0,88 / 0,98 | 0,92 / 0,98 |
+| H-A2 olumsuzluk > kök | 0,00 / 0,03 | 0,01 / 0,04 | 0,00 / 0,02 | 0,06 / 0,19 |
+| H-A3 olumsuzluk eğilim < 0 | 0,30 / 0,62 | 0,18 / 0,48 | 0,72 / 0,93 | 0,87 / 0,97 |
+| H-A4 hal eğilim > 0 | 0,33 / 0,64 | 0,52 / 0,78 | 0,24 / 0,56 | 0,49 / 0,80 |
+
+- H-A1 güçlü. H-A2 büyük olasılıkla sıfır çıkacak (kuru koşuda da öyleydi); yazıldığı gibi kalır.
+- H-A3 üst bütçede zayıf, alt bütçede güçlü: olumsuz yöne kayma bütçe düştükçe büyüyor (üst −0,04 / −0,08; alt −0,75 / −1,12). Öneri: H-A3'ü alt bütçede (2048–4096) sınamak. Karar Emre'nin.
+- H-A4 iki bütçe grubunda da orta güçte; SnapKV'de tam önbellekte ayrımı yüksek çiftlerde kayboluyor. Olduğu gibi kalır, sonuç dürüstçe raporlanır.
+
+**Kod ↔ ön kayıt:** `ana.py` varsayılanları ön kayıtla aynı (bütçeler 7168–2048, SnapKV / Expected / Knorm / StreamingLLM yalnız son konum, 6 harf sırası, cümle biçimi, iğnesiz açık). Test belgeleri (48) keşif belgeleriyle kesişmiyor.
+
+**Netleştirilen kurallar (ön kayıt metninde):** iğnesiz eleme simetrik ve çift düzeyinde (önceki metin "P(doğru) > 0,9 olan şablon" diyordu; iğnesiz satırda "doğru" yalnız v1'i gösterdiğinden olumsuz yöndeki önbilgiyi kaçırıyordu, örnek olm-019 p_karşı 0,9999); 30 sınırının nasıl sayıldığı; analiz kodu.
+
+**Analiz kodu kuru koşu verisinde (keşif, yalnız deneme):** H-A1 iki yöntemde doğrulandı (p_holm < 10⁻⁴), H-A2 doğrulanmadı / zayıf, H-A3 ve H-A4 doğrulandı (n = 64–66 iken). Testte n daha küçük olacağı için H-A3 / H-A4 için yukarıdaki güç tablosu geçerli.
