@@ -372,3 +372,23 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 **Keşif (ön kayıtlı değil, `analiz/test_kesif.py`):** SnapKV'de hal kaybı kuru koşuda 0,23, testte 0,07; düşüş her partide var (parti 1: 0,12, parti 2: 0,08, parti 3: 0,06), yani yeni şablonlardan değil, büyük olasılıkla belge kümesinden (doğrulama belgeleri 27/5, 28/4) ya da keşifteki etkinin abartılı çıkmasından (kazananın laneti). ExpectedAttention'da düşüş daha az (0,25 → 0,17). Konum: iki kümede de kayıp baş ve ortada, son konumda yok.
 
 **Sapma:** yok. Analiz kilitli kodla, yazıldığı gibi çalıştırıldı.
+
+## 16. Veri madenciliği (H-3): ilk tam çalıştırma (3 Kasım)
+
+`analiz/madencilik.ipynb` (Emre çalıştırdı, Korkut), tablolar `sonuclar/madencilik.xlsx`. Veri: kuru koşu + test, sıkıştırma satırları (SnapKV, ExpectedAttention, Knorm), K3 sonrası 35.928 satır, 338 çift, 122 şablon, 102 belge. Ders kontrol listesinin 16 adımı notebook'ta işaretli.
+
+**Set karşılaştırması (PR-AUC, gruplu 5 kat × 3 tekrar, kazanç %95 GA):**
+
+| Alt küme / hedef | Pozitif oranı | temel | + kategori | + ince | Kazanç (ince) |
+| --- | --- | --- | --- | --- | --- |
+| Hepsi / doğru değil | 0,287 | 0,70 | 0,70 | 0,72 | +0,013 / +0,015 |
+| Hepsi / karşı | 0,090 | 0,30 / 0,31 | 0,31 | 0,38 / 0,39 | **+0,073 / +0,076** |
+| Üst bütçe / doğru değil | 0,057 | 0,20 / 0,18 | 0,21 / 0,19 | 0,23 / 0,21 | +0,021 / +0,017 |
+| Üst bütçe / karşı | 0,015 | 0,031 | 0,034 | 0,057 | **+0,024 / +0,022** |
+
+(şablona / belgeye göre gruplama; bütün ince kazançların GA'sı sıfırın üstünde)
+
+- **Yorum:** modelin yanlış cevap verip vermediğini neredeyse tamamen bütçe ve iğnenin konumu belirliyor (SHAP: bütçe oranı 1,40, konum 0,37, sonra yöntem). Biçimbilim buna az şey katıyor. Ama cevabın **öbür sürüme dönüp dönmediğini** (karşı) ek türü, ses ve sürüm belirgin biçimde daha iyi tahmin ediyor: PR-AUC 0,30'dan 0,38'e; üst bütçede 0,031'den 0,057'ye (neredeyse iki kat). Kısaca: bütçe bilginin gidip gitmediğini, ek ise **hangi yöne** yanlış okunacağını belirliyor.
+- **Apriori (SnapKV + Expected, taban karşı oranı %2,3):** en güçlü kurallar olumlu sürümün olumsuz okunması: "alt bütçe & -di/-medi & olumlu sürüm" → karşı, güven %13,7, lift 6,0; "alt bütçe & değil & olumlu sürüm" → lift 5,9. H-A3 bulgusunun kural madenciliğindeki karşılığı.
+- **Çift düzeyi regresyon:** göreli ayrım kaybı çift özellikleriyle tahmin edilemiyor (R² 0,02–0,08). Kayıp çift içinde bağlama ve konuma bağlı; çiftin kendisi belirleyici değil.
+- Keşif niteliğinde (test verisi H-1 için ön kayıtlı analizde kullanıldıktan sonra); hiperparametre seçimi bütün veride, setler aynı ayarla yarışıyor.
