@@ -1,6 +1,6 @@
-# Ek ön kayıt: Llama-3.1-8B-Instruct ile tekrar (TASLAK)
+# Ek ön kayıt: Llama-3.1-8B-Instruct ile tekrar (KİLİTLİ, 3 Kasım 2026)
 
-Tarih: 3 Kasım 2026. **Durum: taslak.** Emre'nin onayıyla kilitlenir; kilitten sonra koşu bir kez yapılır.
+Tarih: 3 Kasım 2026. **Durum: kilitli.** Emre'nin onayıyla (3 Kasım, 14:39). Kilitten sonra koşu bir kez yapılır; kod bu kilit commit'indeki hâliyle geçerli.
 
 Ana ön kayıt (`notlar/ana_deney_kayit.md`, kilit 46f1107) ile **her şey aynı**, yalnız model farklı:
 
