@@ -86,7 +86,7 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 - [x] Şablon gözden geçirme (Emre + Mert), 1. parti
 - [x] 2. ve 3. parti gözden geçirmesi (Emre)
 - [x] Kök şablonlarının gözden geçirmesi (Emre, 3 Kasım): 66 çiftten 7'si H, `cikar`; 3. parti 2 kök şablonu (6 çift)
-- [ ] 3. parti kök çiftlerinin gözden geçirmesi (Emre)
+- [x] 3. parti kök çiftlerinin gözden geçirmesi (Emre, 3 Kasım): 6/6 E
 - [x] `cift_uret.py --belge-ata` (Korkut); çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
 - [x] Eğitim + geliştirme ile kuru koşu (155 dk, karar notu §12) ve kuru koşu 2 (soru önce, serbest; §13)
 - [ ] Emre onayı → kilit commit'i (kod commit'i buraya yazılır)
