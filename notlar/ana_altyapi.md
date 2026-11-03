@@ -346,3 +346,29 @@ Emre kilitten önce kapsamlı bir kontrol istedi. Analiz kodu: `analiz/test_anal
 **Netleştirilen kurallar (ön kayıt metninde):** iğnesiz eleme simetrik ve çift düzeyinde (önceki metin "P(doğru) > 0,9 olan şablon" diyordu; iğnesiz satırda "doğru" yalnız v1'i gösterdiğinden olumsuz yöndeki önbilgiyi kaçırıyordu, örnek olm-019 p_karşı 0,9999); 30 sınırının nasıl sayıldığı; analiz kodu.
 
 **Analiz kodu kuru koşu verisinde (keşif, yalnız deneme):** H-A1 iki yöntemde doğrulandı (p_holm < 10⁻⁴), H-A2 doğrulanmadı / zayıf, H-A3 ve H-A4 doğrulandı (n = 64–66 iken). Testte n daha küçük olacağı için H-A3 / H-A4 için yukarıdaki güç tablosu geçerli.
+
+## 15. Test sonuçları: ön kayıtlı ana deney (3 Kasım)
+
+`analiz/test_kosu.ipynb` (commit 46f1107 ile, kilitten sonra kod değişmedi), `sonuclar/test.csv`, `sonuclar/test_soru_once.csv`. Analiz kilitli koddan: `python analiz/test_analiz.py sonuclar/test.csv`, çıktı `sonuclar/test_analiz_cikti.txt`. 129 test çifti, 48 doğrulama belgesi.
+
+**Eleme:** hal -e/-den 49 → 39 çift (K3), kök 36 → 36, olumsuzluk 33 → 31 (2'si iğnesiz kuralıyla). Hepsi ≥ 30, hipotezler geçerli.
+
+**Hipotezler (Holm, 8 test):**
+
+| | SnapKV | ExpectedAttention |
+| --- | --- | --- |
+| H-A1 hal > kök, ayrım kaybı (üst bütçe) | zayıf: fark 0,03 [−0,04, 0,11], p_holm 0,49 | **doğrulandı:** fark 0,12 [0,05, 0,19], p_holm 0,001 |
+| H-A2 olumsuzluk > kök | doğrulanmadı (−0,01) | doğrulanmadı (−0,02) |
+| H-A3 olumsuzluk eğilimi < 0 (alt bütçe) | **doğrulandı:** −1,17 [−1,66, −0,37], p_holm 0,0001 | **doğrulandı:** −1,27 [−1,97, −0,73], p_holm < 10⁻⁵ |
+| H-A4 hal eğilimi > 0 (üst bütçe) | zayıf: +0,13 [0,01, 0,22], p_holm 0,09 | zayıf: +0,09, p_holm 0,88 |
+
+Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
+
+- **Okuma:** olumsuzlukta sıkıştırma modeli "olumsuz" cevaba itiyor (iki yöntemde, güçlü). Hal ekinin kökten fazla bozulması ExpectedAttention'da doğrulandı, SnapKV'de yön aynı ama anlamlı değil. Olumsuzluk ayrımı kökten fazla bozulmuyor (bilgi kaybı aynı, yönü farklı).
+- **Duyarlılık (ayrım_tam ≥ 15):** test hal çiftlerinden yalnız 7'si bu eşiği geçiyor (tam önbellek ayrım medyanı hal 8,8, kök 18,2); hal hipotezleri için bilgi vermiyor. H-A3 bu alt kümede de sürüyor.
+- **Soru önce kontrolü (test):** SnapKV / ExpectedAttention 512'de bile %97–99 doğru; tam önbellekle aynı. Kuru koşu 2 tekrarlandı.
+- **Cevap türleri, üst bütçe:** "karşı" hal %1,6 / %1,1, olumsuzluk %0,4 / %0,2, kök 0. StreamingLLM son konumda %98 doğru, Knorm kararsız %10,6.
+
+**Keşif (ön kayıtlı değil, `analiz/test_kesif.py`):** SnapKV'de hal kaybı kuru koşuda 0,23, testte 0,07; düşüş her partide var (parti 1: 0,12, parti 2: 0,08, parti 3: 0,06), yani yeni şablonlardan değil, büyük olasılıkla belge kümesinden (doğrulama belgeleri 27/5, 28/4) ya da keşifteki etkinin abartılı çıkmasından (kazananın laneti). ExpectedAttention'da düşüş daha az (0,25 → 0,17). Konum: iki kümede de kayıp baş ve ortada, son konumda yok.
+
+**Sapma:** yok. Analiz kilitli kodla, yazıldığı gibi çalıştırıldı.

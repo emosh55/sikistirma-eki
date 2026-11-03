@@ -1,0 +1,63 @@
+=== sonuclar/test.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    39      19              0
+hal_yakin          5           2     5       2              0
+kok               36          13    36      13              0
+olumsuzluk        33          11    31      11              2
+yokluk             6           2     6       2              0
+
+=== Hipotez testleri (birincil, Holm 8 test; H-A3 alt bütçe)
+hipotez   yontem     n   etki  ga_alt  ga_ust       p  yon_dogru  p_holm        karar
+   H-A1   snapkv 39/36  0.034  -0.040   0.110    0.12       True    0.49        zayıf
+   H-A2   snapkv 31/36 -0.007  -0.088   0.044    0.81      False       1 doğrulanmadı
+   H-A3   snapkv    31 -1.165  -1.659  -0.367   2e-05       True 0.00014   doğrulandı
+   H-A4   snapkv    39  0.126   0.012   0.217   0.019       True   0.093        zayıf
+   H-A1 expected 39/36  0.116   0.048   0.193 0.00024       True  0.0014   doğrulandı
+   H-A2 expected 31/36 -0.019  -0.068   0.015    0.94      False       1 doğrulanmadı
+   H-A3 expected    31 -1.270  -1.967  -0.733 8.1e-07       True 6.5e-06   doğrulandı
+   H-A4 expected    39  0.087  -0.255   0.387    0.29       True    0.88        zayıf
+
+=== Duyarlılık: yalnız tam önbellekte ayrım >= 15 (betimsel, Holm dışı)
+hipotez   yontem     n   etki  ga_alt  ga_ust       p  yon_dogru  p_holm        karar
+   H-A1   snapkv  7/35  0.023  -0.030   0.149    0.23       True       1        zayıf
+   H-A2   snapkv 30/35 -0.016  -0.077   0.057    0.76      False       1 doğrulanmadı
+   H-A3   snapkv    30 -1.155  -1.626  -0.801 1.2e-06       True 8.2e-06   doğrulandı
+   H-A4   snapkv     7  0.000  -0.366   0.087    0.58      False       1 doğrulanmadı
+   H-A1 expected  7/35  0.031  -0.032   0.268   0.096       True    0.58        zayıf
+   H-A2 expected 30/35 -0.024  -0.060   0.013    0.96      False       1 doğrulanmadı
+   H-A3 expected    30 -1.538  -2.080  -1.180 4.2e-07       True 3.3e-06   doğrulandı
+   H-A4 expected     7 -0.000  -0.683   0.315    0.53      False       1 doğrulanmadı
+
+=== Cevap türleri, üst bütçe
+snapkv
+karar       dogru  kararsiz  karsi    yok
+grup                                     
+hal         0.925     0.015  0.016  0.044
+hal_yakin   0.867     0.033  0.000  0.100
+kok         0.927     0.006  0.000  0.066
+olumsuzluk  0.945     0.005  0.004  0.046
+yokluk      0.917     0.000  0.000  0.083
+karşı üreten benzersiz çift / şablon: {'cift': {'hal': 6, 'olumsuzluk': 2}, 'sablon': {'hal': 4, 'olumsuzluk': 2}}
+expected
+karar       dogru  kararsiz  karsi    yok
+grup                                     
+hal         0.951     0.020  0.011  0.018
+hal_yakin   0.956     0.011  0.011  0.022
+kok         0.958     0.002  0.000  0.040
+olumsuzluk  0.982     0.004  0.002  0.013
+yokluk      0.981     0.000  0.000  0.019
+karşı üreten benzersiz çift / şablon: {'cift': {'hal': 5, 'hal_yakin': 1, 'olumsuzluk': 1}, 'sablon': {'hal': 4, 'hal_yakin': 1, 'olumsuzluk': 1}}
+
+=== Grup medyanları (çift başına): ayrım kaybı / eğilim kayması
+                       hal     hal_yakin           kok    olumsuzluk        yokluk
+snapkv üst    0.07 / +0.13  0.40 / +0.63  0.04 / -0.00  0.03 / -0.12  0.06 / -0.31
+snapkv alt    0.63 / +0.32  0.88 / +0.68  0.45 / +0.08  0.54 / -1.17  0.58 / +0.06
+expected üst  0.17 / +0.09  0.16 / +0.04  0.05 / -0.00  0.04 / -0.21  0.00 / +0.07
+expected alt  0.72 / +0.71  0.86 / +0.34  0.49 / -0.10  0.53 / -1.27  0.44 / -1.05
+knorm üst     0.75 / +0.19  0.90 / -0.77  0.69 / +0.45  0.58 / +0.49  0.63 / -0.53
+knorm alt     0.96 / +0.46  0.99 / -0.48  0.93 / +0.23  0.95 / +0.92  0.93 / +1.03
+
+StreamingLLM son konum doğru oranı: 0.981
+Knorm kararsız oranı: 0.106

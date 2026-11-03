@@ -95,4 +95,4 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 ## Sapmalar
 
-(Kilitten sonra doldurulur.)
+Yok (3 Kasım). Test koşusu ve analiz kilitli kodla (46f1107) yapıldı; sonuçlar karar notu §15. Testten sonra yapılan her ek analiz "keşif" diye işaretlenir.
