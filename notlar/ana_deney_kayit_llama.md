@@ -14,4 +14,4 @@ Ana ön kayıt (`notlar/ana_deney_kayit.md`, kilit 46f1107) ile **her şey aynı
 
 ## Sapmalar
 
-(Kilitten sonra doldurulur.)
+1. **Model kaynağı (koşudan önce, 3 Kasım 14:45):** `meta-llama/Llama-3.1-8B-Instruct` izin gerektiriyor ve Korkut'ta izin yok (401). Aynı ağırlıkların izin istemeyen kopyası kullanılır: `NousResearch/Meta-Llama-3.1-8B-Instruct`, erişilemezse `unsloth/Llama-3.1-8B-Instruct`. Hangisinin kullanıldığı notebook çıktısında ve CSV'nin model bilgisinde. Hiçbir veri görülmeden yapıldı; başka değişiklik yok.
