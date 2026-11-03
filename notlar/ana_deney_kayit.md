@@ -10,8 +10,8 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 
 ## 2. Veri
 
-- **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök kontrolü (22 şablon, 66 çift: 14 isim şablonu aynı hal ekiyle farklı yer adı, "merkeze / şubeye gönderildi"; 8 fiil şablonu aynı zamanla farklı fiil, "onaylandı / reddedildi"; 2. parti bölmesi).
-- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). 3. parti (6 -e/-den ve 5 olumsuzluk şablonu, 3 Kasım) tamamen teste gider. Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
+- **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök kontrolü (24 şablon, 72 çift: 15 isim şablonu aynı hal ekiyle farklı yer adı, "merkeze / şubeye gönderildi"; 9 fiil şablonu aynı zamanla farklı fiil, "onaylandı / reddedildi"; 22'si 2. parti bölmesiyle, 2'si 3. partide).
+- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). 3. parti (6 -e/-den, 5 olumsuzluk ve 2 kök şablonu, 2–3 Kasım) tamamen teste gider. Kök gözden geçirmesinde 3 test çifti çıktığı için 2 kök şablonu eklendi; kök testi 36 çift. Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
 - **Doğallık gözden geçirmesi:** Emre ve Mert her çifte "doğal mı" ve "anlam farklı mı" (E/H) dedi; H alan çiftler şablon dosyasında `cikar` ile işaretlenir ve üretilmez (çift numaraları ve belge sırası değişmesin diye listede kalır). Kök çiftlerini Emre gözden geçirdi.
 - **Belge seçimi:** seçenek kelimeleri ve gövde samanlığın ilk 8000 token'ında geçmez (`cift_uret.py --belge-ata`).
 - **Tasarım kararları yalnızca eğitim ve geliştirme ile alınır.** Test bu belgeyle kilitlenene kadar çalıştırılmaz.
@@ -25,7 +25,7 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 | Konum | baş / orta / son |
 | Yöntem | SnapKV, ExpectedAttention (ana); Knorm (ayrı raporlanır); StreamingLLM (yalnız son konum, kontrol) |
 | Bütçe | 7168, 6144, 5120, 4096, 3072, 2048 |
-| Soru yeri | Ana: sıkıştırmadan sonra. Kontrol: soru önce, 4096 ve 2048 (ana ile ortak bütçe) ile 512 |
+| Soru yeri | Ana: sıkıştırmadan sonra. Kontrol: soru önce, orta konum, SnapKV / ExpectedAttention / Knorm, 4096 ve 2048 (ana ile ortak bütçe) ile 512 |
 | Soru | "Metne göre aşağıdakilerden hangisi doğru?" + iğnenin iki sürümü tam cümle + "Metinde bu bilgi yok", 6 harf sırası (A5) |
 | Kontrol | Çift başına iğnesiz (tam önbellek); tam önbellek her bağlamda |
 | Serbest cevap | Geliştirme bölümünde, ilk soru sırasında 8 token. Kuru koşu 2'de yapıldı: model yalnız harf üretiyor, üretilen harf ilk sıranın en olası harfiyle 980/980 aynı. Testte tekrarlanmaz |
@@ -85,7 +85,8 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 - [x] Şablon gözden geçirme (Emre + Mert), 1. parti
 - [x] 2. ve 3. parti gözden geçirmesi (Emre)
-- [ ] Kök şablonlarının gözden geçirmesi (Emre), H olanlar `cikar`
+- [x] Kök şablonlarının gözden geçirmesi (Emre, 3 Kasım): 66 çiftten 7'si H, `cikar`; 3. parti 2 kök şablonu (6 çift)
+- [ ] 3. parti kök çiftlerinin gözden geçirmesi (Emre)
 - [x] `cift_uret.py --belge-ata` (Korkut); çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
 - [x] Eğitim + geliştirme ile kuru koşu (155 dk, karar notu §12) ve kuru koşu 2 (soru önce, serbest; §13)
 - [ ] Emre onayı → kilit commit'i (kod commit'i buraya yazılır)
