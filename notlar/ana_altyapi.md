@@ -298,3 +298,26 @@ Olumsuzluk 3. parti gözden geçirmesi (Emre): 15/15 E.
 - H-A4 yönünde: hal ekinde eğilim "-e"ye kayıyor (p ≤ 0,007). Soru sırası ve harf sırası dengeli, cümle biçimi; yani pilottaki -den → -e yönü bu tasarımda geri geldi. ExpectedAttention'da taban kontrolünde de sürüyor (+0,22); SnapKV'de ayrımı yüksek çiftlerde sıfıra yakın.
 - Cevap türleri, üst bütçe SnapKV: "karşı" hal %2,2, olumsuzluk %1,5, kök %0,2. Karşı üreten benzersiz çift: hal 22 (18 şablon), olumsuzluk 21 (14), kök 2.
 - Knorm: üst bütçede bile kayıp 0,5–0,8, kararsız %10,5; ayrı raporlanır (karar). StreamingLLM son konumda %98 doğru (iğne pencerede, beklenen).
+
+## 13. Kuru koşu 2: soru önce ve serbest cevap (3 Kasım)
+
+`analiz/kuru_kosu2.ipynb`, `sonuclar/kuru_soru_once.csv`, `sonuclar/kuru_serbest.csv`, analiz `analiz/kuru2_analiz.py`. Geliştirme bölümü (70 çift), orta konum. Karşılaştırma: kuru koşudaki aynı çift ve konumlar (soru sonra).
+
+**Soru önce (soru metinle birlikte sıkıştırılıyor):** sıkıştırma neredeyse hiç kayıp vermiyor.
+
+| | soru önce | soru sonra |
+| --- | --- | --- |
+| SnapKV 4096, ayrım kaybı (medyan) | 0,00 | 0,42 |
+| SnapKV 2048 | 0,00 | 1,00 |
+| ExpectedAttention 4096 | 0,00 | 0,54 |
+| ExpectedAttention 2048 | 0,00 | 1,00 |
+| Knorm 4096 | 0,13 | 0,89 |
+| Doğru cevap, SnapKV / Expected 512 | %97 / %96 | (sonra koşulunda 512 yok) |
+
+- Eşli Wilcoxon, her yöntem ve bütçede soru önce < soru sonra, p < 10⁻⁸. Soru önce kipinde hal ile kök arasında anlamlı fark yok (SnapKV 4096'da kayıplar 0,01 / 0,00).
+- **Yorum:** sıkıştırıcı soruyu (iki aday cümleyi) görünce iğneyi tutuyor; 512 token'da bile. Kayıp, ve hal ekinin kökten fazla kaybı, **soruyu bilmeden sıkıştırma** durumuna özgü (önbelleğin sonraki sorular için saklandığı, gerçekçi çok-soru kullanımı). Ana koşulun "soru sonra" olması (D9) bu yüzden doğru; raporda bu kontrol, bulgunun sınırını çizen sonuç olarak verilir.
+- Knorm soruyu kullanmayan bir yöntem olduğu hâlde soru önce kipinde daha iyi (4096'da 0,13). Muhtemel sebep: soru da önbellekte ve soru iki aday cümleyi içeriyor; sıkıştırma sonrası soru jetonlarının bir kısmı kalıyor. Betimsel not.
+
+**Serbest cevap:** model harfli soruda tek bir harf üretiyor (A/B/C; 8 token hakkını kullanmıyor), yani gerçek bir "kendi cümlesiyle" cevap değil; ön kayıttaki "serbest cevap uyumu" bu olarak okunur. Açgözlü üretilen harf, ilk sıradaki en olası harfle 980/980 aynı: olasılık okumamız modelin gerçek çıktısını yansıtıyor. Tek sıranın cevabı ile 6 sıra ortalamasının cevabı %88 uyumlu; uyumsuzluğun çoğu (60 satır) tek sırada "doğru"nun "karşı"ya dönmesi, yani bilinen ilk seçenek eğilimi. 6 sıra ortalamasının gerekçesi.
+
+**İngilizce çiftler (aynı gün):** çeviriler ve kontrolü Claude; Emre test bölümünden rastgele 20 satırı (tohum 2026) kontrol etti: 18 E, 2 H. "İlçe → district" doğru, değişmedi. "Ücretsiz → without a fee" az doğal ("free" daha yaygın) ama ek ↔ kelime eşlemesini korumak için bilerek bırakıldı; raporda not. Dosya `veri/ingilizce_rastgele20_kontrol.xlsx`.
