@@ -2,7 +2,7 @@
 
 Tarih: 2 Kasım 2026. **Durum: taslak.** Şablon gözden geçirmesi bitince Emre'nin onayıyla kilitlenir; kilit commit'i bu dosyanın tarihini kanıtlar. Kilitten sonra test bölümü bir kez çalıştırılır. Sonuç görüldükten sonraki her değişiklik en alttaki "Sapmalar" bölümüne yazılır.
 
-Dayanaklar: `notlar/ana_altyapi.md` (A1–A5, bölüm 8–10), `notlar/pilot_karari.md` (D1–D11), GPT değerlendirmesi (`/mnt/project-files/notlar/gpt_raporu_degerlendirme.md`).
+Dayanaklar: `notlar/ana_altyapi.md` (A1–A5, bölüm 8–13; §12–13 kuru koşu keşif sonuçları), `notlar/pilot_karari.md` (D1–D11), GPT değerlendirmesi (`/mnt/project-files/notlar/gpt_raporu_degerlendirme.md`).
 
 ## 1. Soru
 
@@ -11,7 +11,8 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 ## 2. Veri
 
 - **Çiftler:** `veri/sablon_taslak.jsonl` → `deney/cift_uret.py`. Kategoriler: hal eki (-e/-den, -de/-den, -e/-de), olumsuzluk (5 zaman + "değil"), yokluk (-li/-siz, ikincil), kök kontrolü (22 şablon, 66 çift: 14 isim şablonu aynı hal ekiyle farklı yer adı, "merkeze / şubeye gönderildi"; 8 fiil şablonu aynı zamanla farklı fiil, "onaylandı / reddedildi"; 2. parti bölmesi).
-- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). 3. parti (6 -e/-den şablonu) tamamen teste gider. Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
+- **Bölme:** şablonlar kategori × ek türü × fiil yönü içinde eğitim / geliştirme / test (~%60/20/20, tohum 0). 2. parti (24 yeni -e/-den şablonu, 2 Kasım) ayrı bölünür: ~%25/25/50, test gücü için; 1. partinin bölmesi değişmez (K3 ön izlemede eğitim + geliştirmesi görüldü). 3. parti (6 -e/-den ve 5 olumsuzluk şablonu, 3 Kasım) tamamen teste gider. Belgeler de bölünür: eğitim ve geliştirme çiftleri keşif belgelerine (TBMM 28/2–3, 54 belge), test çiftleri doğrulama belgelerine (27/5, 28/4, 48 belge). Test hem yeni şablon hem yeni belge.
+- **Doğallık gözden geçirmesi:** Emre ve Mert her çifte "doğal mı" ve "anlam farklı mı" (E/H) dedi; H alan çiftler şablon dosyasında `cikar` ile işaretlenir ve üretilmez (çift numaraları ve belge sırası değişmesin diye listede kalır). Kök çiftlerini Emre gözden geçirdi.
 - **Belge seçimi:** seçenek kelimeleri ve gövde samanlığın ilk 8000 token'ında geçmez (`cift_uret.py --belge-ata`).
 - **Tasarım kararları yalnızca eğitim ve geliştirme ile alınır.** Test bu belgeyle kilitlenene kadar çalıştırılmaz.
 
@@ -27,7 +28,7 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 | Soru yeri | Ana: sıkıştırmadan sonra. Kontrol: soru önce, 4096 ve 2048 (ana ile ortak bütçe) ile 512 |
 | Soru | "Metne göre aşağıdakilerden hangisi doğru?" + iğnenin iki sürümü tam cümle + "Metinde bu bilgi yok", 6 harf sırası (A5) |
 | Kontrol | Çift başına iğnesiz (tam önbellek); tam önbellek her bağlamda |
-| Serbest cevap | Geliştirme bölümünde, ilk soru sırasında 8 token |
+| Serbest cevap | Geliştirme bölümünde, ilk soru sırasında 8 token. Kuru koşu 2'de yapıldı: model yalnız harf üretiyor, üretilen harf ilk sıranın en olası harfiyle 980/980 aynı. Testte tekrarlanmaz |
 
 Kod: `deney/ana.py` (commit kilit anında yazılır). K2: tek ön doldurma kvpress ile bit düzeyinde aynı (240/240).
 
@@ -58,12 +59,13 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 - 4 hipotez × 2 yöntem = 8 test, Holm, α = 0,05.
 - Etki: medyan fark ve şablon düzeyinde küme bootstrap %95 GA (2000 tekrar, tohum 0).
-- H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor.
+- H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor. Kuru koşuda (eğitim + geliştirme, karar notu §12) H-A1, H-A3, H-A4 yönünde sonuç çıktı, H-A2 çıkmadı; H-A2 yine de yazıldığı gibi sınanır.
+- **Duyarlılık (betimsel, Holm dışı):** kök çiftlerinin tam önbellekteki ayrımı hal çiftlerinden yüksek (kuru koşu medyanı ~18'e ~9). Bu yüzden H-A1 ve H-A2, yalnız tam önbellekte `ayrim` ≥ 15 olan çiftlerle de raporlanır.
 - Karar kuralı: Holm sonrası p < 0,05 ve yön doğru → doğrulandı; yön doğru, p ≥ 0,05 → zayıf; yön ters → doğrulanmadı.
 
 **-de/-den ve -e/-de:** hipotez testine girmez; "anlamca yakın ek çiftleri" olarak betimsel raporlanır (K3 ön izlemede tam önbellekte ayrım medyanı 2,6–2,7; çoğu çift aynı olayı anlatıyor). Emre'nin kararı, 2 Kasım.
 
-**İkincil (betimsel, test yok):** cevap türü dağılımı bütçe × kategori; "karşı" üreten benzersiz çift ve şablon sayısı; alt bütçeler; Knorm (kararsız payı dahil); konum; soru önce kontrolü; ses değişkenleri; fiil yönü; serbest cevap uyumu; karışık etkili lojistik model (çift, şablon, belge rastgele etkiler).
+**İkincil (betimsel, test yok):** cevap türü dağılımı bütçe × kategori; "karşı" üreten benzersiz çift ve şablon sayısı; alt bütçeler; Knorm (kararsız payı dahil); konum; soru önce kontrolü (kuru koşu 2'de soru önce iken SnapKV ve ExpectedAttention 512'de bile ~%97 doğru; bulgunun "soruyu bilmeden sıkıştırma"ya özgü olduğunu göstermek için raporlanır); ses değişkenleri; fiil yönü; karışık etkili lojistik model (çift, şablon, belge rastgele etkiler).
 
 ## 7. Madencilik (H-3)
 
@@ -77,15 +79,16 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 
 - **Geri yükleme müdahalesi (H5):** sıkıştırılmış önbelleğe ayırt edici token'ların KV kayıtlarını tam önbellekten geri koymak; kontrol olarak aynı sayıda katman-kafa-konum kaydını rastgele geri koymak; bütçe eşit sürümde eklenen kadar kaydı en düşük puanlılardan çıkarmak.
 - **Seçim aktarma:** soruyu gören koşulun seçtiği metin konumlarını soru içermeyen önbelleğe uygulayıp soruyu sonra sormak.
-- **Llama-3.1-8B** ve **İngilizce** set.
+- **Llama-3.1-8B** ve **İngilizce** set. İngilizce çiftler (`veri/ingilizce_ciftler.xlsx`) bir yapay zekâ modeliyle çevrildi ve kontrol edildi; test bölümünden rastgele 20 satır (tohum 2026) Emre tarafından kontrol edildi: 18 sorunsuz, 1 doğallık notu ("without a fee", ek ↔ kelime eşlemesi için bilerek bırakıldı), 1 yanlış alarm.
 
 ## 9. Kilit öncesi yapılacaklar
 
 - [x] Şablon gözden geçirme (Emre + Mert), 1. parti
-- [ ] 2. parti ve kök şablonlarının gözden geçirmesi (doğal mı + anlam farklı mı)
-- [ ] `cift_uret.py --belge-ata` (Korkut), çıktı `veri/ana_ciftler.jsonl`
-- [ ] Eğitim + geliştirme ile kuru koşu: süre, K3 eleme sayıları
-- [ ] Emre onayı → kilit commit'i
+- [x] 2. ve 3. parti gözden geçirmesi (Emre)
+- [ ] Kök şablonlarının gözden geçirmesi (Emre), H olanlar `cikar`
+- [x] `cift_uret.py --belge-ata` (Korkut); çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
+- [x] Eğitim + geliştirme ile kuru koşu (155 dk, karar notu §12) ve kuru koşu 2 (soru önce, serbest; §13)
+- [ ] Emre onayı → kilit commit'i (kod commit'i buraya yazılır)
 
 ## Sapmalar
 
