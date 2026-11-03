@@ -274,3 +274,27 @@ Belge ataması: eğitim 123 çift / 54 belge, geliştirme 39 / 33, test 39 / 39 
 
 **Olumsuzluk 3. parti:** testte olumsuzluk 18 çiftti (30 sınırının altında). 5 şablon (15 çift, hepsi test) eklendi: onaylandı, teslim edilmiş, uygulanacak, denetleniyor, kabul edilir. Testte olumsuzluk 33. Gözden geçirme: `veri/sablon_kontrol_olumsuzluk3.xlsx`.
 Olumsuzluk 3. parti gözden geçirmesi (Emre): 15/15 E.
+
+## 12. Kuru koşu: eğitim + geliştirme, ana deneyin tamamı (3 Kasım)
+
+`analiz/kuru_kosu.ipynb`, `sonuclar/kuru_kosu.csv`, analiz `analiz/kuru_analiz.py`. 209 çift (Mert'in kök kontrolü henüz işlenmedi), 3 konum, SnapKV / ExpectedAttention / Knorm, StreamingLLM son konumda, 6 bütçe.
+
+**Süre:** 155 dk, bağlam başına 7,2 sn, en yüksek GPU belleği 19,4 GB. Test bölümü (141 çift) aynı koşullarla ~1,7 saat. Soru-önce kontrolü ve serbest cevap ayrıca.
+
+**K3:** tam önbellekte doğru olmayan bağlamlar ve ayrım < 4,4 olan çift-konumlar çıktı. En az bir konumda kalan çift: hal -e/-den 64/67, kök 33/33, olumsuzluk 67/67, -li/-siz 15/15, -de/-den ve -e/-de 10/25.
+
+**Keşif sonuçları (test değil; çift başına konum ortalaması, üst bütçe 5120–7168):**
+
+| | hal -e/-den | kök | olumsuzluk |
+| --- | --- | --- | --- |
+| Ayrım kaybı, SnapKV | 0,23 | 0,07 | 0,04 |
+| Ayrım kaybı, ExpectedAttention | 0,25 | 0,03 | 0,04 |
+| Eğilim kayması, SnapKV | +0,19 | 0,00 | −0,03 |
+| Eğilim kayması, ExpectedAttention | +0,22 | 0,00 | −0,07 |
+
+- H-A1 yönünde (hal > kök): iki yöntemde de p < 0,001. **Taban kontrolü:** yalnız tam önbellekte ayrımı ≥ 15 olan çiftlerde de sürüyor (SnapKV 0,25 / 0,08; Expected 0,17 / 0,03; p < 0,001). Yani "hal çiftleri zaten zayıftı" açıklaması yetmiyor.
+- H-A2 yönünde değil: olumsuzluğun kaybı kökle aynı (p 0,65–0,76).
+- H-A3 yönünde: olumsuzlukta eğilim olumsuza kayıyor, üst bütçede küçük (p < 0,01), alt bütçede büyük (−0,75 / −1,13).
+- H-A4 yönünde: hal ekinde eğilim "-e"ye kayıyor (p ≤ 0,007). Soru sırası ve harf sırası dengeli, cümle biçimi; yani pilottaki -den → -e yönü bu tasarımda geri geldi. ExpectedAttention'da taban kontrolünde de sürüyor (+0,22); SnapKV'de ayrımı yüksek çiftlerde sıfıra yakın.
+- Cevap türleri, üst bütçe SnapKV: "karşı" hal %2,2, olumsuzluk %1,5, kök %0,2. Karşı üreten benzersiz çift: hal 22 (18 şablon), olumsuzluk 21 (14), kök 2.
+- Knorm: üst bütçede bile kayıp 0,5–0,8, kararsız %10,5; ayrı raporlanır (karar). StreamingLLM son konumda %98 doğru (iğne pencerede, beklenen).
