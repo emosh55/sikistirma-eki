@@ -116,8 +116,8 @@ def hipotezler(aralik_A3=UST, kosul=None, baslik=""):
     return r
 
 
-ana = hipotezler(baslik="Hipotez testleri (birincil, Holm 8 test)")
-hipotezler(kosul=lambda x: x.ayrim_tam >= 15, baslik="Duyarlılık: yalnız tam önbellekte ayrım >= 15 (betimsel, Holm dışı)")
+ana = hipotezler(aralik_A3=ALT, baslik="Hipotez testleri (birincil, Holm 8 test; H-A3 alt bütçe)")
+hipotezler(aralik_A3=ALT, kosul=lambda x: x.ayrim_tam >= 15, baslik="Duyarlılık: yalnız tam önbellekte ayrım >= 15 (betimsel, Holm dışı)")
 
 # --- İkincil, betimsel
 print("\n=== Cevap türleri, üst bütçe")

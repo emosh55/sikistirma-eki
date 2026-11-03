@@ -1,6 +1,6 @@
-# Ana deney ön kaydı (TASLAK)
+# Ana deney ön kaydı (KİLİTLİ, 3 Kasım 2026)
 
-Tarih: 2 Kasım 2026. **Durum: taslak.** Şablon gözden geçirmesi bitince Emre'nin onayıyla kilitlenir; kilit commit'i bu dosyanın tarihini kanıtlar. Kilitten sonra test bölümü bir kez çalıştırılır. Sonuç görüldükten sonraki her değişiklik en alttaki "Sapmalar" bölümüne yazılır.
+Tarih: 2 Kasım 2026 (taslak), **3 Kasım 2026 kilitlendi**. **Durum: kilitli.** Emre'nin onayıyla (3 Kasım, 11:05). Kilit commit'i bu dosyanın tarihini kanıtlar; kod ve analiz kodu (`deney/`, `analiz/test_analiz.py`) o commit'teki hâliyle geçerlidir. Kilitten sonra test bölümü bir kez çalıştırılır. Sonuç görüldükten sonraki her değişiklik en alttaki "Sapmalar" bölümüne yazılır.
 
 Dayanaklar: `notlar/ana_altyapi.md` (A1–A5, bölüm 8–13; §12–13 kuru koşu keşif sonuçları), `notlar/pilot_karari.md` (D1–D11), GPT değerlendirmesi (`/mnt/project-files/notlar/gpt_raporu_degerlendirme.md`).
 
@@ -30,7 +30,7 @@ Sıkıştırma, Türkçede anlamı değiştiren ekleri taşıyan ayrımları (ha
 | Kontrol | Çift başına iğnesiz (tam önbellek); tam önbellek her bağlamda |
 | Serbest cevap | Geliştirme bölümünde, ilk soru sırasında 8 token. Kuru koşu 2'de yapıldı: model yalnız harf üretiyor, üretilen harf ilk sıranın en olası harfiyle 980/980 aynı. Testte tekrarlanmaz |
 
-Kod: `deney/ana.py` (commit kilit anında yazılır). K2: tek ön doldurma kvpress ile bit düzeyinde aynı (240/240).
+Kod: `deney/ana.py`, kilit commit'indeki hâli. K2: tek ön doldurma kvpress ile bit düzeyinde aynı (240/240).
 
 ## 4. Ölçüler
 
@@ -54,13 +54,13 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 | --- | --- | --- | --- |
 | H-A1 | Üst bütçelerde ayrımın tam önbelleğe göre göreli kaybı, hal ekinde (yalnız -e/-den) kök kontrolünden büyük | 1 − ayrim(sıkıştırma) / ayrim(tam), çift başına | Mann–Whitney U, tek yönlü (hal > kök) |
 | H-A2 | Aynısı, olumsuzluk için | aynı | aynı (olumsuzluk > kök) |
-| H-A3 | Üst bütçelerde olumsuzlukta eğilim olumsuz tarafa kayar | egilim(sıkıştırma) − egilim(tam), çift başına | Wilcoxon işaretli sıra, tek yönlü (< 0) |
+| H-A3 | **Alt bütçelerde (2048–4096)** olumsuzlukta eğilim olumsuz tarafa kayar | egilim(sıkıştırma) − egilim(tam), çift başına | Wilcoxon işaretli sıra, tek yönlü (< 0) |
 | H-A4 | Üst bütçelerde hal ekinde eğilim "-e" tarafına kayar | aynı | Wilcoxon, tek yönlü (> 0) |
 
 - 4 hipotez × 2 yöntem = 8 test, Holm, α = 0,05.
 - **Analiz kodu:** `analiz/test_analiz.py` (kilitle birlikte donar; kuru koşu verisinde denendi). Çalıştırma: `python analiz/test_analiz.py sonuclar/test.csv`.
 - Etki: medyan fark ve şablon düzeyinde küme bootstrap %95 GA (2000 tekrar, tohum 0).
-- H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor. Kuru koşuda (eğitim + geliştirme, karar notu §12) H-A1, H-A3, H-A4 yönünde sonuç çıktı, H-A2 çıkmadı; H-A2 yine de yazıldığı gibi sınanır.
+- H-A3 ve H-A4 keşifte görüldü (soru biçimi testi, 10 çift); burada sınanıyor. Kuru koşuda (eğitim + geliştirme, karar notu §12) H-A1, H-A3, H-A4 yönünde sonuç çıktı, H-A2 çıkmadı; H-A2 yine de yazıldığı gibi sınanır. **H-A3 kilitten önce alt bütçeye taşındı** (Emre'nin kararı, 3 Kasım): kuru koşuda kayma üstte küçük (−0,04 / −0,08), altta büyük (−0,75 / −1,12); test n'siyle güç üstte ~0,2–0,3, altta ~0,7–0,9 (karar notu §14). Test verisi görülmeden, yalnız eğitim + geliştirmeye dayanarak.
 - **Duyarlılık (betimsel, Holm dışı):** kök çiftlerinin tam önbellekteki ayrımı hal çiftlerinden yüksek (kuru koşu medyanı ~18'e ~9). Bu yüzden H-A1 ve H-A2, yalnız tam önbellekte `ayrim` ≥ 15 olan çiftlerle de raporlanır.
 - Karar kuralı: Holm sonrası p < 0,05 ve yön doğru → doğrulandı; yön doğru, p ≥ 0,05 → zayıf; yön ters → doğrulanmadı.
 
@@ -90,7 +90,8 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 - [x] 3. parti kök çiftlerinin gözden geçirmesi (Emre, 3 Kasım): 6/6 E
 - [x] `cift_uret.py --belge-ata` (Korkut); çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
 - [x] Eğitim + geliştirme ile kuru koşu (155 dk, karar notu §12) ve kuru koşu 2 (soru önce, serbest; §13)
-- [ ] Emre onayı → kilit commit'i (kod commit'i buraya yazılır)
+- [x] Kilit öncesi denetim (karar notu §14), H-A3 alt bütçeye
+- [x] Emre onayı → kilit commit'i (3 Kasım)
 
 ## Sapmalar
 
