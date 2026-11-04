@@ -1,5 +1,6 @@
 # Büyük veya yeniden üretilebilir dosyalar (her bilgisayarda betikle üretilir)
 veri/ham/
+veri/en_ham/
 veri/html/
 *.log
 
