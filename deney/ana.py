@@ -37,6 +37,14 @@ tam önbellekte hal eki p_dogru 0,76 -> 0,94, olumsuzluk 0,88 -> 0,95 oldu; 2 Ka
     python deney/ana.py --ciftler veri/ana_ciftler.jsonl --konumlar bas,orta,son --cikti sonuclar/ana_qwen.csv
     python deney/ana.py --soru-once --butceler 512,256,128 --cikti sonuclar/ana_once.csv     (D9 kontrolü)
     python deney/ana.py --bolmeler normal,morfem --kategoriler hal_eki --cikti sonuclar/ana_morfem.csv
+    python deney/ana.py --geri fark,rastgele,igne --yontemler snapkv,expected --cikti sonuclar/geri.csv   (H5)
+
+--geri (H5, geri yükleme; varsayılan kapalı, kapalıyken çıktı eskisiyle aynı): her (yöntem, bütçe) için ek koşullar
+"yontem+fark", "yontem+rastgele", "yontem+igne". Bütçe eşit: yöntemin tuttuğu token'lara, her katman ve kafada,
+seçilen konumlar zorla eklenir; yer açmak için tutulanlardan en düşük puanlı olanlar çıkarılır (topk sırası).
+    fark      iki sürümü ayıran token'lar (fark boşsa, ör. olumlu sürümde "değil" yok: cevap kelimesinin token'ları)
+    rastgele  aynı sayıda, o kafada tutulmamış rastgele konum (iğne dışından); kontrol
+    igne      iğne cümlesinin bütün token'ları (üst sınır)
 """
 
 import argparse
@@ -45,6 +53,7 @@ import json
 import os
 import re
 import subprocess
+import zlib
 import time
 from importlib.metadata import version
 
@@ -89,6 +98,7 @@ ALANLAR = [
 
 def press_yap(yontem, butce, k_len):
     """kvpress press'i; oran pilottaki gibi (dongu.press_kur), böylece compute_n_kept tam olarak `butce` verir."""
+    yontem = yontem.split("+")[0]
     if butce >= k_len:
         raise ValueError(f"bütçe {butce} bağlamdan ({k_len}) küçük olmalı")
     oran = 1 - (butce + 0.5) / k_len
@@ -167,8 +177,37 @@ def tutulma(indeksler, k_len, araliklar):
     return r
 
 
+def geri_uygula(indeksler, tur, araliklar, k_len, tohum):
+    """H5: tutulan indekslere (katman başına (1, kafa, n), topk sırasıyla) seçilen konumları zorla ekler; n sabit kalır,
+    yer açmak için en düşük puanlılar (listenin sonu) çıkar. tur: fark, rastgele, igne."""
+    hedef = araliklar["fark"] or araliklar["kelime"]
+    if tur == "igne":
+        hedef = araliklar["igne"]
+    f = hedef[1] - hedef[0]
+    cihaz = indeksler[0].device
+    F = torch.arange(hedef[0], hedef[1], device=cihaz)
+    igne = araliklar["igne"]
+    uretec = torch.Generator().manual_seed(tohum)
+    yeni = []
+    for idx in indeksler:
+        _, H, n = idx.shape
+        assert f < n, "geri konulacak token sayısı bütçeden küçük olmalı"
+        if tur == "rastgele":                # kafa başına: o kafada tutulmamış, iğne dışı f konum
+            tutulan = torch.zeros(H, k_len, dtype=torch.bool, device=cihaz).scatter_(1, idx[0], True)
+            tutulan[:, igne[0]:igne[1]] = True
+            gurultu = torch.rand(H, k_len, generator=uretec).to(cihaz).masked_fill(tutulan, 2.0)
+            Fh = gurultu.topk(f, dim=1, largest=False).indices.unsqueeze(0)           # (1, H, f)
+        else:
+            Fh = F.view(1, 1, f).expand(1, H, f)
+        # Fh'de olmayanlar önde, kendi (puan) sıralarıyla kalır; ilk n - f tanesi tutulur
+        var = (idx.unsqueeze(-1) == Fh.unsqueeze(-2)).any(-1)                         # (1, H, n)
+        sira = torch.sort(var.to(torch.int8), dim=-1, stable=True).indices
+        yeni.append(torch.cat([Fh, idx.gather(-1, sira)[..., :n - f]], dim=-1))
+    return yeni
+
+
 @torch.no_grad()
-def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_aralik=None):
+def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_aralik=None, geri=None):
     """Bir bağlamın bütün koşulları.
 
     birimler: [(önek_ids, [soru_ids, ...])]. Soru sonra: tek birim (bağlam, bütün sorular). Soru önce: sıra başına bir birim
@@ -177,12 +216,14 @@ def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_ar
     Döndürür: {kosul: {"olas": [[pA, pB, pC], ...], "kalan": int, "indeksler": [...], "serbest": [...]}},
               ve logp_aralik verilmişse ilk birimin ön doldurmasından o aralıkların log olasılıkları.
     İndeksler (tutulma oranları için) ilk birimden alınır; soru önce kipinde bu, ilk soru sırasının ön doldurmasıdır.
+    geri: {"araliklar": ..., "tohum": int}; "yontem+tur" koşulları için (H5, geri_uygula).
     """
     sonuc = {k: {"olas": [], "serbest": []} for k in kosullar}
     log_p = None
     for b, (onek, sorular) in enumerate(birimler):
         k_len = onek.shape[1]
-        kayit = CokluKayit({k: press_yap(*k, k_len) for k in kosullar if k[0] != "tam"})
+        taban = {(k[0].split("+")[0], k[1]) for k in kosullar if k[0] != "tam"}
+        kayit = CokluKayit({k: press_yap(*k, k_len) for k in sorted(taban)})
         cache = DynamicCache()
         with kayit(model):
             h = model.model(input_ids=onek, past_key_values=cache).last_hidden_state
@@ -195,6 +236,11 @@ def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_ar
                     log_p[ad] = round(lp.gather(1, onek[0, ar[0]:ar[1], None]).sum().item(), 3)
         del h
         tam = [(l.keys, l.values) for l in cache.layers]
+        for k in kosullar:
+            if "+" in k[0]:
+                y, tur = k[0].split("+")
+                kayit.indeksler[k] = geri_uygula(kayit.indeksler[(y, k[1])], tur, geri["araliklar"], k_len,
+                                                 geri["tohum"] + k[1])
         for k in kosullar:
             onbellek_kur(cache, tam, None if k[0] == "tam" else kayit.indeksler[k])
             sonuc[k]["kalan"] = cache.get_seq_length()
@@ -379,6 +425,8 @@ def main(argv=None, model=None):
     ap.add_argument("--serbest", type=int, default=0, help="ilk soru sırasında en çok N token'lık serbest cevap")
     ap.add_argument("--ignesiz", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--sinir", type=int, default=0, help="yalnız ilk N satır (kuru çalışma)")
+    ap.add_argument("--geri", default="", help="H5 geri yükleme: fark,rastgele,igne (boşsa kapalı)")
+    ap.add_argument("--geri-yontemler", default="snapkv,expected")
     args = ap.parse_args(argv)
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -404,6 +452,11 @@ def main(argv=None, model=None):
     yontemler = [y for y in args.yontemler.split(",") if y]
     butceler = [int(b) for b in args.butceler.split(",") if b]
     siralar = SIRALAR[args.siralar]
+    geri_turler = [g for g in args.geri.split(",") if g]
+    geri_yontem = set(args.geri_yontemler.split(",")) if geri_turler else set()
+    assert set(geri_turler) <= {"fark", "rastgele", "igne"}, args.geri
+    if geri_turler and args.soru_once:
+        raise ValueError("--geri soru önce kipinde yok")
     soru_yeri = "once" if args.soru_once else "sonra"
 
     os.makedirs(os.path.dirname(args.cikti) or ".", exist_ok=True)
@@ -475,6 +528,7 @@ def main(argv=None, model=None):
             ys = [y for y in yontemler if y != "streaming" or konum == "son" or args.streaming_her_konum]
             for bolme in args.bolmeler.split(","):
                 kosullar = [("tam", None)] + [(y, b) for y in ys for b in butceler]
+                kosullar += [(f"{y}+{g}", b) for y in ys if y in geri_yontem for g in geri_turler for b in butceler]
                 anahtarlar = {k: (satir["cift_id"], satir["surum"], konum, bolme, soru_yeri, args.soru_bicimi, k[0],
                                   str(k[1] or ""))
                               for k in kosullar}
@@ -492,7 +546,8 @@ def main(argv=None, model=None):
                                                for q in sorular_metin])]
                 kosullar = [k for k in kosullar if k[1] is None or k[1] < k_len]
                 logp_aralik = {"igne": ar["igne"], "kelime": ar["kelime"]}
-                sonuc, log_p = baglam_isle(model, birimler, kosullar, harfler, eos, args.serbest, logp_aralik)
+                geri = {"araliklar": ar, "tohum": zlib.crc32(f"{satir['cift_id']}|{satir['surum']}|{konum}".encode())}
+                sonuc, log_p = baglam_isle(model, birimler, kosullar, harfler, eos, args.serbest, logp_aralik, geri)
                 sure = round(time.time() - t, 2)
                 ozet = []
                 for k in kosullar:
