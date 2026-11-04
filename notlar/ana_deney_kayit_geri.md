@@ -1,6 +1,6 @@
-# Ek ön kayıt: H5 geri yükleme (TASLAK, 4 Kasım 2026)
+# Ek ön kayıt: H5 geri yükleme (KİLİTLİ, 4 Kasım 2026)
 
-Tarih: 4 Kasım 2026. **Durum: taslak.** Emre onaylayınca kilitlenir; kilitten sonra koşu bir kez yapılır.
+Tarih: 4 Kasım 2026. **Durum: kilitli.** Emre'nin onayıyla (4 Kasım, 14:33). Kilitten sonra koşu bir kez yapılır; kod bu kilit commit'indeki hâliyle geçerli.
 
 Soru: sıkıştırmada kaybolan ayrım, iki seçeneği ayıran token'ların (ek, "değil" vb.) önbellekten atılmasından mı geliyor? Bu token'ları geri koyunca kayıp düzeliyor mu? Düzeliyorsa "ayırt edici token'ı koruyan sıkıştırma" fikri doğrudan desteklenir.
 
