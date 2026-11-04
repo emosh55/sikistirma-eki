@@ -410,3 +410,15 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 **Tutulma:** ayrı ek token'ı daha çok tutulmuyor; ExpectedAttention'da ek token'ının tutulma oranı biraz düşüyor (0,815 → 0,79).
 
 **Yorum:** bulgu Qwen'in eki kökle birleştirmesinin bir yan ürünü değil; ek ayrı token olunca durum düzelmiyor, biraz kötüleşiyor. Tokenlaşmayı değiştirmek bir çözüm değil (model alışmadığı bölmede eki zaten daha zayıf okuyor, "Broken Tokens" ile uyumlu). Çözüm sıkıştırma tarafında aranmalı: ayırt edici token'ları koruyan ya da geri koyan bir kural (H5 geri yükleme deneyi, TÜBİTAK önerisindeki "eki koruyan sıkıştırma").
+
+## 18. Llama-3.1-8B-Instruct ile test tekrarı (ek ön kayıt, 4 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_llama.md` (Sapma 3: yalnız resmi `meta-llama/Llama-3.1-8B-Instruct`). Koşu commit 05412d4, `sonuclar/llama_test.csv` (16 383 satır, Qwen testiyle aynı ızgara, eksiksiz). Ön kontrol geçti: 20/20 doğru, kütle 0,9995. Analiz `analiz/llama_analiz_atla.py` (test_analiz.py ile aynı, yalnız boş kalan duyarlılık bölümü atlanır, Sapma 4), çıktı `sonuclar/llama_analiz_cikti.txt`.
+
+**Tam önbellek:** Llama çoğu soruyu doğru cevaplıyor (hal %97, kök %94, olumsuzluk %97) ama çok daha az emin. Ayrım medyanı hal 2,3 (Qwen 6,0), kök 4,3 (Qwen 18,4), olumsuzluk 5,5 (Qwen 18,4); p_yok ortalaması 0,10–0,16 (Qwen 0,01–0,02).
+
+**Ön kayıtlı sonuç:** K3'ün ayrım eşiği (4,4) çoğu çifti eliyor: hal 49 → 4, kök 36 → 22, olumsuzluk 33 → 29. Üç grup da 30'un altında, bu yüzden **kurala göre bütün hipotezler yalnız betimsel**. Yön yine de Qwen'le aynı: H-A1 etki SnapKV 0,09, Expected 0,14 (hal > kök); H-A3 SnapKV −0,31 (p_holm 0,014), Expected −0,49 (p_holm 5,5e-05), yani düşük bütçede olumsuzluk "olumsuz"a kayıyor. H-A2 yine yok.
+
+**Keşif (ön kayıtlı değil, `analiz/llama_kesif_esiksiz.py`):** eşik Qwen'e göre seçilmişti; eşik 0 alınınca (yalnız tam önbellekte doğru şartı) hal 49, kök 35, olumsuzluk 32 çift kalıyor. H-A1 Expected 0,09 (p_holm 0,02), SnapKV 0,09 (p_holm 0,075); H-A3 iki yöntemde de güçlü (−0,21 / −0,45); H-A2 ve H-A4 yok. Qwen'deki tablo (Expected'de hal > kök doğrulandı, SnapKV zayıf; H-A3 güçlü) Llama'da aynen tekrar ediyor.
+
+**Yorum:** iki bulgu (hal ekinin kökten fazla kaybolması, olumsuzluğun düşük bütçede olumsuza kayması) iki farklı modelde aynı yönde. Llama Türkçe eki tam önbellekte bile zayıf ayırıyor, bu yüzden ön kayıtlı kural Llama sonucunu "betimsel" sayıyor; raporda böyle yazılmalı, eşiksiz keşif ayrıca verilir. StreamingLLM son konum doğru 0,88; Knorm kararsız oranı 0,17.
