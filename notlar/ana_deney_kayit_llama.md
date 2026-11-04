@@ -15,3 +15,4 @@ Ana ön kayıt (`notlar/ana_deney_kayit.md`, kilit 46f1107) ile **her şey aynı
 ## Sapmalar
 
 1. **Model kaynağı (koşudan önce, 3 Kasım 14:45):** `meta-llama/Llama-3.1-8B-Instruct` izin gerektiriyor ve Korkut'ta izin yok (401). Aynı ağırlıkların izin istemeyen kopyası kullanılır: `NousResearch/Meta-Llama-3.1-8B-Instruct`, erişilemezse `unsloth/Llama-3.1-8B-Instruct`. Hangisinin kullanıldığı notebook çıktısında ve CSV'nin model bilgisinde. Hiçbir veri görülmeden yapıldı; başka değişiklik yok.
+2. **Sıra (koşudan önce, 3 Kasım 20:05):** Emre resmi izni istedi. Notebook önce `meta-llama/Llama-3.1-8B-Instruct`'ı dener; izin gelmemişse 1. maddedeki kopyalar. Ağırlıklar aynı; hangi kaynağın kullanıldığı çıktıda yazar.
