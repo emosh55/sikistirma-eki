@@ -392,3 +392,21 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 - **Apriori (SnapKV + Expected, taban karşı oranı %2,3):** en güçlü kurallar olumlu sürümün olumsuz okunması: "alt bütçe & -di/-medi & olumlu sürüm" → karşı, güven %13,7, lift 6,0; "alt bütçe & değil & olumlu sürüm" → lift 5,9. H-A3 bulgusunun kural madenciliğindeki karşılığı.
 - **Çift düzeyi regresyon:** göreli ayrım kaybı çift özellikleriyle tahmin edilemiyor (R² 0,02–0,08). Kayıp çift içinde bağlama ve konuma bağlı; çiftin kendisi belirleyici değil.
 - Keşif niteliğinde (test verisi H-1 için ön kayıtlı analizde kullanıldıktan sonra); hiperparametre seçimi bütün veride, setler aynı ayarla yarışıyor.
+
+## 17. Keşif: ek ayrı token olunca (morfem / minimal bölme, test çiftleri, 4 Kasım)
+
+**Ön kayıtlı değil.** `analiz/bolme_test.ipynb` (commit 7c9b990), `sonuclar/test_bolme.csv`; analiz `analiz/bolme_analiz.py`, çıktı `sonuclar/bolme_analiz_cikti.txt`. Test bölümü, hal eki 54 + olumsuzluk 30 çift ("değil" hariç), SnapKV ve ExpectedAttention, 6 bütçe, 3 konum. Normal bölme `sonuclar/test.csv`'den. K3 her bölmede kendi tam önbelleğine göre.
+
+**Tam önbellek (sıkıştırma yok):** eki zorla ayrı token yapmak okumayı bozuyor.
+
+| | normal | morfem | minimal |
+| --- | --- | --- | --- |
+| hal -e/-den doğru oranı | 0,99 | 0,93 | 0,93 |
+| hal -e/-den ayrım medyanı | 6,3 | 3,7 | 3,8 |
+| olumsuzluk doğru oranı | 0,98 | 0,92 | 0,92 |
+
+**Sıkıştırma altında (üst bütçe, K3 sonrası):** ayrı token eki korumuyor. ExpectedAttention'da hal kaybı artıyor (normal 0,17 → morfem 0,23, minimal 0,24; eşli Wilcoxon p 0,01 / 0,003), SnapKV'de değişmiyor (0,07). "Karşı" cevap hal -e/-den'de iki katı (Expected %1,6 → %3,8–3,9; SnapKV %1,7 → %2,8–3,0). Olumsuzlukta fark yok (morfem ve minimal olumsuzlukta aynı bölmeyi veriyor).
+
+**Tutulma:** ayrı ek token'ı daha çok tutulmuyor; ExpectedAttention'da ek token'ının tutulma oranı biraz düşüyor (0,815 → 0,79).
+
+**Yorum:** bulgu Qwen'in eki kökle birleştirmesinin bir yan ürünü değil; ek ayrı token olunca durum düzelmiyor, biraz kötüleşiyor. Tokenlaşmayı değiştirmek bir çözüm değil (model alışmadığı bölmede eki zaten daha zayıf okuyor, "Broken Tokens" ile uyumlu). Çözüm sıkıştırma tarafında aranmalı: ayırt edici token'ları koruyan ya da geri koyan bir kural (H5 geri yükleme deneyi, TÜBİTAK önerisindeki "eki koruyan sıkıştırma").

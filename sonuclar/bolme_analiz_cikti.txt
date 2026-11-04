@@ -1,0 +1,84 @@
+=== Tam önbellek: doğru oranı ve ayrım medyanı (bölme × grup)
+             dogru               p_karsi              
+bolme      minimal morfem normal minimal morfem normal
+grup                                                  
+hal_eden     0.932  0.929  0.986   0.244  0.248  0.179
+hal_yakin    0.967  0.933  1.000   0.177  0.185  0.125
+olumsuzluk   0.922  0.922  0.983   0.073  0.073  0.015
+
+=== Tam önbellek ayrım medyanı (K3 öncesi 4,4 eşiği uygulanmadan)
+bolme       minimal  morfem  normal
+grup                               
+hal_eden        3.8     3.7     6.3
+hal_yakin       6.4     6.2     7.8
+olumsuzluk     18.4    18.4    18.4
+
+=== üst bütçe: çift başına medyan kayıp / eğilim kayması
+surum                 kayip               d_egilim              
+bolme               minimal morfem normal  minimal morfem normal
+yontem   grup                                                   
+expected hal_eden      0.24   0.23   0.17     0.02  -0.01   0.09
+         hal_yakin     0.29   0.29   0.16     0.31  -0.01   0.04
+         olumsuzluk    0.06   0.06   0.04    -0.21  -0.21  -0.22
+snapkv   hal_eden      0.15   0.07   0.07    -0.04  -0.05   0.13
+         hal_yakin     0.41   0.40   0.40     0.13  -0.20   0.63
+         olumsuzluk    0.04   0.04   0.03    -0.02  -0.02  -0.14
+  snapkv   hal_eden   morfem -normal: medyan +0.00, n=28, Wilcoxon p=0.44
+  snapkv   hal_eden   minimal-normal: medyan +0.01, n=28, Wilcoxon p=0.179
+  snapkv   olumsuzluk morfem -normal: medyan +0.00, n=27, Wilcoxon p=0.955
+  snapkv   olumsuzluk minimal-normal: medyan +0.00, n=27, Wilcoxon p=0.955
+  expected hal_eden   morfem -normal: medyan +0.03, n=28, Wilcoxon p=0.0119
+  expected hal_eden   minimal-normal: medyan +0.08, n=28, Wilcoxon p=0.0027
+  expected olumsuzluk morfem -normal: medyan +0.00, n=27, Wilcoxon p=0.594
+  expected olumsuzluk minimal-normal: medyan +0.00, n=27, Wilcoxon p=0.594
+
+=== alt bütçe: çift başına medyan kayıp / eğilim kayması
+surum                 kayip               d_egilim              
+bolme               minimal morfem normal  minimal morfem normal
+yontem   grup                                                   
+expected hal_eden      0.76   0.79   0.72     0.71   1.23   0.71
+         hal_yakin     0.92   0.88   0.86     0.31   1.42   0.34
+         olumsuzluk    0.64   0.64   0.57    -1.38  -1.38  -1.23
+snapkv   hal_eden      0.72   0.74   0.63     0.23   0.95   0.32
+         hal_yakin     0.84   0.84   0.88    -0.50   0.51   0.68
+         olumsuzluk    0.57   0.57   0.55    -0.54  -0.54  -1.00
+  snapkv   hal_eden   morfem -normal: medyan +0.01, n=28, Wilcoxon p=0.33
+  snapkv   hal_eden   minimal-normal: medyan +0.03, n=28, Wilcoxon p=0.0089
+  snapkv   olumsuzluk morfem -normal: medyan +0.00, n=27, Wilcoxon p=0.0171
+  snapkv   olumsuzluk minimal-normal: medyan +0.00, n=27, Wilcoxon p=0.0171
+  expected hal_eden   morfem -normal: medyan +0.02, n=28, Wilcoxon p=0.11
+  expected hal_eden   minimal-normal: medyan +0.04, n=28, Wilcoxon p=0.037
+  expected olumsuzluk morfem -normal: medyan +0.00, n=27, Wilcoxon p=0.281
+  expected olumsuzluk minimal-normal: medyan +0.00, n=27, Wilcoxon p=0.281
+
+=== Ek / fark token'larının tutulma oranı (SnapKV + Expected, üst bütçe)
+                  igne_tutulan  kelime_tutulan  ek_tutulan  fark_tutulan  fark_tam_tutulan
+yontem   bolme                                                                            
+expected minimal         0.792           0.775       0.789         0.785             0.767
+         morfem          0.794           0.781       0.793         0.790             0.781
+         normal          0.794           0.780       0.815         0.807             0.767
+snapkv   minimal         0.802           0.777       0.786         0.778             0.772
+         morfem          0.806           0.783       0.792         0.784             0.780
+         normal          0.807           0.784       0.793         0.792             0.780
+
+=== Cevap türü, üst bütçe
+cevap                        dogru  karsi    yok
+yontem   grup       bolme                       
+expected hal_eden   minimal  0.928  0.038  0.034
+                    morfem   0.934  0.039  0.027
+                    normal   0.962  0.016  0.022
+         hal_yakin  minimal  0.862  0.046  0.092
+                    morfem   0.917  0.048  0.036
+                    normal   0.967  0.011  0.022
+         olumsuzluk minimal  0.976  0.008  0.016
+                    morfem   0.976  0.008  0.016
+                    normal   0.979  0.006  0.015
+snapkv   hal_eden   minimal  0.915  0.030  0.055
+                    morfem   0.918  0.028  0.054
+                    normal   0.936  0.017  0.047
+         hal_yakin  minimal  0.747  0.103  0.149
+                    morfem   0.810  0.095  0.095
+                    normal   0.878  0.022  0.100
+         olumsuzluk minimal  0.932  0.016  0.052
+                    morfem   0.932  0.016  0.052
+                    normal   0.938  0.013  0.049
