@@ -1,0 +1,70 @@
+########## 1) İngilizce: ana analiz (test_analiz.py)
+=== sonuclar/ingilizce_test.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    42      19              0
+hal_yakin          5           2     4       2              0
+kok               36          13    34      13              1
+olumsuzluk        33          11    31      11              0
+yokluk             6           2     6       2              0
+
+=== Hipotez testleri (birincil, Holm 8 test; H-A3 alt bütçe)
+hipotez   yontem     n   etki  ga_alt  ga_ust       p  yon_dogru  p_holm      karar
+   H-A1   snapkv 42/34  0.084   0.030   0.132  0.0017       True   0.012 doğrulandı
+   H-A2   snapkv 31/34  0.009  -0.013   0.021    0.34       True    0.69      zayıf
+   H-A3   snapkv    31 -0.428  -0.790  -0.174   0.007       True   0.035 doğrulandı
+   H-A4   snapkv    42  0.031  -0.115   0.219    0.17       True    0.67      zayıf
+   H-A1 expected 42/34  0.075  -0.005   0.151  0.0036       True   0.021 doğrulandı
+   H-A2 expected 31/34  0.003  -0.057   0.046    0.46       True    0.69      zayıf
+   H-A3 expected    31 -1.209  -1.691  -1.113 1.5e-08       True 1.2e-07 doğrulandı
+   H-A4 expected    42  0.049  -0.031   0.097    0.21       True    0.67      zayıf
+
+=== Duyarlılık: yalnız tam önbellekte ayrım >= 15 (betimsel, Holm dışı)
+hipotez   yontem     n   etki  ga_alt  ga_ust       p  yon_dogru  p_holm        karar
+   H-A1   snapkv  8/29  0.098   0.011   0.178   0.026       True    0.15        zayıf
+   H-A2   snapkv 19/29  0.011  -0.006   0.103   0.067       True    0.34        zayıf
+   H-A3   snapkv    19 -0.398  -1.294  -0.163  0.0001       True 0.00073   doğrulandı
+   H-A4   snapkv     8 -0.134  -0.357   0.893    0.68      False     0.7 doğrulanmadı
+   H-A1 expected  8/29  0.027  -0.036   0.107    0.35       True     0.7        zayıf
+   H-A2 expected 19/29  0.021  -0.030   0.088    0.15       True    0.45        zayıf
+   H-A3 expected    19 -1.613  -2.533  -1.203 5.7e-06       True 4.6e-05   doğrulandı
+   H-A4 expected     8  0.142  -0.132   0.525   0.098       True    0.39        zayıf
+
+=== Cevap türleri, üst bütçe
+snapkv
+karar       dogru  kararsiz  karsi    yok
+grup                                     
+hal         0.893     0.029  0.002  0.076
+hal_yakin   0.942     0.000  0.029  0.029
+kok         0.941     0.000  0.000  0.059
+olumsuzluk  0.909     0.037  0.006  0.047
+yokluk      0.963     0.012  0.000  0.025
+karşı üreten benzersiz çift / şablon: {'cift': {'hal': 1, 'hal_yakin': 1, 'olumsuzluk': 1}, 'sablon': {'hal': 1, 'hal_yakin': 1, 'olumsuzluk': 1}}
+expected
+karar       dogru  kararsiz  karsi    yok
+grup                                     
+hal         0.815     0.041  0.002  0.143
+hal_yakin   0.899     0.014  0.014  0.072
+kok         0.888     0.002  0.000  0.110
+olumsuzluk  0.901     0.039  0.004  0.055
+yokluk      0.963     0.000  0.000  0.037
+karşı üreten benzersiz çift / şablon: {'cift': {'hal': 1, 'hal_yakin': 1, 'olumsuzluk': 1}, 'sablon': {'hal': 1, 'hal_yakin': 1, 'olumsuzluk': 1}}
+
+=== Grup medyanları (çift başına): ayrım kaybı / eğilim kayması
+                       hal     hal_yakin           kok    olumsuzluk        yokluk
+snapkv üst    0.09 / +0.03  0.16 / -0.22  0.01 / -0.00  0.01 / -0.05  0.04 / -0.16
+snapkv alt    0.54 / +0.09  0.65 / -0.63  0.36 / -0.10  0.37 / -0.43  0.51 / -1.13
+expected üst  0.12 / +0.05  0.21 / -0.69  0.05 / -0.02  0.05 / -0.33  0.01 / -0.15
+expected alt  0.72 / +0.11  0.88 / -0.69  0.63 / -0.32  0.56 / -1.21  0.58 / -1.35
+knorm üst     0.71 / -0.20  0.45 / -0.77  0.45 / +0.11  0.38 / -0.42  0.43 / -0.52
+knorm alt     0.92 / -0.24  0.73 / -1.67  0.88 / +0.05  0.82 / -0.54  0.78 / -0.19
+
+StreamingLLM son konum doğru oranı: 0.998
+Knorm kararsız oranı: 0.133
+
+########## 2) H-E1: kayıp(TR) − kayıp(EN), hal ile kök karşılaştırması (üst bütçe)
+hipotez   yontem     n  hal_tr  hal_en  kok_tr  kok_en   etki  ga_alt  ga_ust    p p_holm    karar
+   H-E1   snapkv 32/34   0.077   0.089   0.046   0.005 -0.029  -0.126   0.055 0.54   0.92 fark yok
+   H-E1 expected 32/34   0.158   0.123   0.055   0.048  0.034  -0.098   0.154 0.46   0.92 fark yok
+(etki > 0: hal ekinin Türkçedeki fazladan kaybı, İngilizcedeki edatın fazladan kaybından büyük; kök iki dilde kontrol)

@@ -422,3 +422,22 @@ Ek ön kayıt `notlar/ana_deney_kayit_llama.md` (Sapma 3: yalnız resmi `meta-ll
 **Keşif (ön kayıtlı değil, `analiz/llama_kesif_esiksiz.py`):** eşik Qwen'e göre seçilmişti; eşik 0 alınınca (yalnız tam önbellekte doğru şartı) hal 49, kök 35, olumsuzluk 32 çift kalıyor. H-A1 Expected 0,09 (p_holm 0,02), SnapKV 0,09 (p_holm 0,075); H-A3 iki yöntemde de güçlü (−0,21 / −0,45); H-A2 ve H-A4 yok. Qwen'deki tablo (Expected'de hal > kök doğrulandı, SnapKV zayıf; H-A3 güçlü) Llama'da aynen tekrar ediyor.
 
 **Yorum:** iki bulgu (hal ekinin kökten fazla kaybolması, olumsuzluğun düşük bütçede olumsuza kayması) iki farklı modelde aynı yönde. Llama Türkçe eki tam önbellekte bile zayıf ayırıyor, bu yüzden ön kayıtlı kural Llama sonucunu "betimsel" sayıyor; raporda böyle yazılmalı, eşiksiz keşif ayrıca verilir. StreamingLLM son konum doğru 0,88; Knorm kararsız oranı 0,17.
+
+## 19. İngilizce set: Qwen3-8B ile test (ek ön kayıt, 4 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_ingilizce.md` (kilit 14ad108). Koşu `sonuclar/ingilizce_test.csv` (16 383 satır, Türkçe testle aynı ızgara, eksiksiz), samanlık 48 Vikipedi makalesi (`veri/en_belgeler.csv`). Ön kontrol geçti: 17/20 doğru, kütle 1,00. Analiz `analiz/ingilizce_analiz.py`, çıktı `sonuclar/ingilizce_analiz_cikti.txt`. Duyarlılık bölümü bu sefer çökmedi.
+
+**Eleme:** hal 49 → 42, kök 36 → 34, olumsuzluk 33 → 31 (hepsi ≥ 30, hipotezler sınanabilir).
+
+**İngilizcede H-A1–H-A4 (Holm 8):**
+
+| | SnapKV | ExpectedAttention |
+| --- | --- | --- |
+| H-A1 hal (to/from) > kök | 0,084, p_holm 0,012, **doğrulandı** | 0,075, p_holm 0,021, **doğrulandı** |
+| H-A2 olumsuzluk > kök | zayıf | zayıf |
+| H-A3 olumsuzluk "olumsuz"a kayar (alt bütçe) | −0,43, p_holm 0,035, **doğrulandı** | −1,21, p_holm 1,2e-07, **doğrulandı** |
+| H-A4 hal yönlü kayma | zayıf | zayıf |
+
+**H-E1 (kayıp TR − EN, hal ile kök, Holm 2):** fark yok. SnapKV −0,03 (GA −0,13 / 0,06), Expected +0,03 (GA −0,10 / 0,15), p_holm 0,92. Üst bütçede hal kaybı medyanı TR 0,08 / 0,16, EN 0,09 / 0,12; kök TR 0,05 / 0,06, EN 0,01 / 0,05.
+
+**Yorum:** Türkçedeki bulgu İngilizcede de var. to / from gibi küçük dil bilgisi kelimeleri, içerik kelimelerinden (kök) daha çok ayırt edilemez hâle geliyor, Türkçedeki hal ekiyle aynı ölçüde. Yani mesele "Türkçede ek kelimenin içinde" olması değil; seçenekleri ayıran parçanın küçük bir dil bilgisi işaretçisi (ek ya da edat) olması. Olumsuzluğun düşük bütçede "olumsuz"a kayması da iki dilde ve iki modelde (Qwen, Llama) tekrar ediyor; en sağlam bulgu bu. Sınırlılık: samanlık türü farklı (TBMM / Vikipedi); H-E1 kökle düzeltilmiş olsa da "dil farkı yok" yerine "bu iki set arasında fark bulunmadı" diye yazılmalı. İngilizcede sıkıştırma altında yanlış yerine daha çok "metinde yok" deniyor (Expected üst bütçe hal %14).
