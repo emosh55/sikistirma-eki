@@ -23,12 +23,13 @@ r = t.getvalue()
 print(r[:r.index("=== Hipotez")].strip())
 cift_ozet, YONTEMLER = g["cift_ozet"], g["YONTEMLER"]
 butceler = sorted(b for b in g["w"].butce.unique() if b)
+KURALLAR = sorted({y.split("~")[1] for y in g["w"].yontem.unique() if "~" in y})
 
 print("\n=== Grup medyanı kayıp / eğilim kayması (çift başına), bütçe bazında")
 for b in butceler:
     tablo = []
     for y in YONTEMLER:
-        for kural in ["", "~kelime", "~ekli"]:
+        for kural in [""] + ["~" + k for k in KURALLAR]:
             m = cift_ozet(y + kural, (b, b)).groupby("grup")[["kayip", "d_egilim"]].median()
             tablo.append(pd.Series({gr: f"{v.kayip:.2f} / {v.d_egilim:+.2f}" for gr, v in m.iterrows()}, name=f"{y}{kural}"))
     print(f"\nbütçe {b}"); print(pd.DataFrame(tablo).to_string())
@@ -37,7 +38,7 @@ print("\n=== Eşli karşılaştırma: kayıp(taban) − kayıp(kural), bütün b
 sat = []
 for y in YONTEMLER:
     taban = cift_ozet(y, (min(butceler), max(butceler))).set_index("cift_id")
-    for kural in ["~kelime", "~ekli"]:
+    for kural in ["~" + k for k in KURALLAR]:
         k = cift_ozet(y + kural, (min(butceler), max(butceler))).set_index("cift_id")
         for grup in ["hal", "kok", "olumsuzluk"]:
             ix = taban[taban.grup == grup].index.intersection(k.index)
