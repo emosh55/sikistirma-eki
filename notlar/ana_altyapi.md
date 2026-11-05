@@ -411,6 +411,8 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 
 **Yorum:** bulgu Qwen'in eki kökle birleştirmesinin bir yan ürünü değil; ek ayrı token olunca durum düzelmiyor, biraz kötüleşiyor. Tokenlaşmayı değiştirmek bir çözüm değil (model alışmadığı bölmede eki zaten daha zayıf okuyor, "Broken Tokens" ile uyumlu). Çözüm sıkıştırma tarafında aranmalı: ayırt edici token'ları koruyan ya da geri koyan bir kural (H5 geri yükleme deneyi, TÜBİTAK önerisindeki "eki koruyan sıkıştırma").
 
+**Kaynakla destek (5 Kasım):** Toraman, Yilmaz, Şahinuç ve Ozcelik (2023), *Impact of Tokenization on Language Models: An Analysis for Turkish*, ACM TALLIP 22(4), doi:10.1145/3578707. Zemberek ek ayrımına dayalı biçimbilimsel tokenizer'la **sıfırdan eğitilen** Türkçe RoBERTa, BPE/WordPiece'a yakın sonuç veriyor (çoğu görevde biraz geride). Bizdeki bozulma bölmenin kendisinden değil, modelin bu bölmeyle eğitilmemiş olmasından: Qwen BPE ile eğitildi, biz sonradan zorla böldük. Konumlama: onlar biçimbilimsel bilgiyi tokenizer'a koyuyor (yeniden eğitim gerekir); biz aynı bilgiyi (zeyrek) sıkıştırma kuralına koyuyoruz (`deney/koruma.py`, "ekli" kuralı), hazır modelde, eğitimsiz.
+
 ## 18. Llama-3.1-8B-Instruct ile test tekrarı (ek ön kayıt, 4 Kasım)
 
 Ek ön kayıt `notlar/ana_deney_kayit_llama.md` (Sapma 3: yalnız resmi `meta-llama/Llama-3.1-8B-Instruct`). Koşu commit 05412d4, `sonuclar/llama_test.csv` (16 383 satır, Qwen testiyle aynı ızgara, eksiksiz). Ön kontrol geçti: 20/20 doğru, kütle 0,9995. Analiz `analiz/llama_analiz_atla.py` (test_analiz.py ile aynı, yalnız boş kalan duyarlılık bölümü atlanır, Sapma 4), çıktı `sonuclar/llama_analiz_cikti.txt`.
