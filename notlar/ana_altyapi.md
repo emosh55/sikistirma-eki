@@ -459,3 +459,22 @@ Ek ön kayıt `notlar/ana_deney_kayit_geri.md` (kilit 7f19696). Koşu `sonuclar/
 **Betimsel (hal, çift başına medyan kayıp, bütün bütçeler):** SnapKV taban 0,35 → +fark 0,16 → +iğne 0,03; rastgele 0,35 (etkisiz). ExpectedAttention 0,41 → 0,26 → 0,03; rastgele 0,42. Kökte de fark geri konunca kayıp düşüyor (SnapKV 0,24 → 0,06). Olumsuzlukta eğilim kayması Expected −0,65 → −0,20, iğne geri konunca ~0.
 
 **Yorum:** kayıp gerçekten iğnenin önbellekten atılmasından geliyor: iğne cümlesinin tamamı geri konunca kayıp neredeyse sıfırlanıyor, aynı sayıda rastgele token koymak hiçbir şey değiştirmiyor. Yalnız ayırt edici token'ları (ek, "değil") korumak hal kaybının yaklaşık yarısını geri getiriyor; geri kalanı aynı cümledeki komşu token'larda. Yani "eki koruyan sıkıştırma" işe yarar ama tek başına yetmez; ekin bulunduğu kelimeyi ya da cümleyi birlikte korumak gerekir. Bu deneyde hangi token'ın ayırt edici olduğunu biz biliyoruz; gerçek bir yöntem bunu soruyu görmeden tahmin etmek zorunda (sonraki adım: biçimbilimsel işaretlere dayalı bir koruma kuralı).
+
+## 21. Keşif: soruyu görmeden koruma kuralları (5 Kasım)
+
+**Ön kayıtlı değil.** `analiz/koruma_kesif.ipynb`, `deney/koruma.py`, `sonuclar/koruma_kesif.csv` (7410 satır, 190 çift; eğitim + geliştirme, test verisine dokunulmadı). Qwen3-8B, SnapKV ve ExpectedAttention, bütçe 6144 / 4096 / 2048, orta konum. Analiz `analiz/koruma_analiz.py`, çıktı `sonuclar/koruma_analiz_cikti.txt`. Kontrol geçti (bütçe aynı, taban kuru koşuyla aynı, iğnedeki hal ekli kelime işaretlendi).
+
+Kurallar (bütçe eşit, puan kelime düzeyine çıkarılır): **kelime** = her kelime bütün tutulur ya da atılır; **ekli** = yalnız hal eki (-e, -den, -de) ya da olumsuzluk taşıyan kelimelerde (zeyrek).
+
+**Sonuç (çift başına kayıp azalması, bütün bütçeler, düzeltmesiz):**
+
+| | SnapKV hal | SnapKV olumsuzluk | Expected hal | Expected olumsuzluk | kök (ikisi) |
+| --- | --- | --- | --- | --- | --- |
+| kelime | +0,02 (p 0,49) | −0,02 | −0,06 | −0,14 | kötüleşiyor |
+| **ekli** | **+0,02 (p 0,003)** | 0,00 | **+0,05 (p < 0,001)** | −0,03, olumsuza kayma artıyor (−0,16) | değişmiyor |
+
+- Bütçe 6144'te ekli kuralıyla hal kaybı SnapKV 0,25 → 0,16, Expected 0,37 → 0,27; anlamca yakın hal çiftlerinde Expected 0,52 → 0,19. Bütçe 2048'de her şey kayıp (kayıp ~1), kural kurtarmıyor.
+- **kelime** kuralı (her kelimeyi bütün tutmak) işe yaramıyor, Expected'de zarar veriyor: bütçe kelimelere yayılınca önemli token'lar çıkıyor.
+- **ekli** kuralı hal ekinde küçük ama tutarlı bir kazanç veriyor, kök çiftlerine zarar vermiyor. H5'teki üst sınırın (fark geri konunca hal kaybı ~0,2 azalıyordu) ancak küçük bir kısmı: soruyu görmeden hangi ekin önemli olduğunu bilmek zor.
+- Olumsuzlukta ekli kuralı yardım etmiyor, Expected'de "olumsuz"a kaymayı artırıyor. Olası neden: kural yalnız olumsuz sürümdeki fiili ("edilmedi") korur, olumlu sürümdeki ("edildi") işaretsiz kalır; korunan bilgi tek yönlü.
+- Sonraki deneme (keşif): olumsuzlukta fiillerin hepsini (olumlu ve olumsuz) işaretlemek; hal ekinde yalnız iğne benzeri kısa cümleler değil, metindeki bütün ekli kelimeler korunduğu için bütçe yayılıyor, kelime başına koruma yerine ek token'ının kendisini (ve bir komşusunu) korumak.

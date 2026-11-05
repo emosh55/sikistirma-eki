@@ -1,0 +1,54 @@
+=== sonuclar/koruma_kesif.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               67          26    52      24              0
+hal_yakin         25          10     7       4              0
+kok               29          11    28      11              0
+olumsuzluk        69          23    63      23              1
+UYARI: kok grubunda 30'dan az çift: bu grubu içeren hipotez yalnız betimsel.
+
+=== Grup medyanı kayıp / eğilim kayması (çift başına), bütçe bazında
+
+bütçe 2048.0
+                          hal     hal_yakin           kok    olumsuzluk
+snapkv           1.00 / +0.09  1.00 / -0.00  1.00 / +0.00  1.00 / -0.00
+snapkv~kelime    1.00 / +0.52  1.00 / -0.00  1.00 / -0.00  1.00 / -0.00
+snapkv~ekli      1.00 / +0.09  1.00 / -0.00  1.00 / -0.00  1.00 / -0.00
+expected         1.00 / +0.29  0.99 / -0.26  1.00 / -0.00  0.98 / -1.06
+expected~kelime  1.00 / +0.00  1.00 / +0.42  1.00 / -0.00  1.00 / -0.00
+expected~ekli    1.00 / +0.41  1.00 / -0.60  1.00 / -0.00  0.99 / -0.89
+
+bütçe 4096.0
+                          hal     hal_yakin           kok    olumsuzluk
+snapkv           0.78 / +0.68  0.89 / +0.64  0.57 / +0.00  0.38 / -0.52
+snapkv~kelime    0.70 / +0.61  0.88 / +0.18  0.72 / +0.54  0.47 / -0.55
+snapkv~ekli      0.69 / +0.59  0.88 / +0.63  0.52 / +0.18  0.40 / -0.92
+expected         0.77 / +0.87  0.93 / +0.00  0.42 / +0.31  0.50 / -0.53
+expected~kelime  0.84 / +0.47  1.03 / -0.79  0.79 / +0.06  0.88 / -1.15
+expected~ekli    0.68 / +0.94  0.90 / -1.05  0.38 / +0.52  0.54 / -1.20
+
+bütçe 6144.0
+                          hal     hal_yakin           kok    olumsuzluk
+snapkv           0.25 / +0.11  0.05 / +0.00  0.00 / +0.00  0.00 / +0.00
+snapkv~kelime    0.21 / +0.26  0.16 / +0.11  0.00 / +0.00  0.00 / +0.00
+snapkv~ekli      0.16 / +0.10  0.08 / -0.02  0.00 / +0.00  0.00 / +0.00
+expected         0.37 / +0.06  0.52 / +0.37  0.00 / +0.00  0.00 / +0.00
+expected~kelime  0.32 / +0.26  0.44 / +0.00  0.09 / -0.00  0.08 / +0.00
+expected~ekli    0.27 / +0.01  0.19 / -0.21  0.00 / +0.00  0.00 / +0.00
+
+=== Eşli karşılaştırma: kayıp(taban) − kayıp(kural), bütün bütçeler (keşif, düzeltmesiz)
+  yontem  kural       grup  n  kayip_azalma     p  egilim_degisim
+  snapkv kelime        hal 52         0.020  0.49           0.046
+  snapkv kelime        kok 28        -0.010 0.048           0.445
+  snapkv kelime olumsuzluk 63        -0.022 0.004          -0.101
+  snapkv   ekli        hal 52         0.019 0.003          -0.036
+  snapkv   ekli        kok 28         0.002  0.21           0.011
+  snapkv   ekli olumsuzluk 63         0.000  0.64          -0.019
+expected kelime        hal 52        -0.058  0.02          -0.129
+expected kelime        kok 28        -0.107     0           0.071
+expected kelime olumsuzluk 63        -0.137     0          -0.063
+expected   ekli        hal 52         0.052     0          -0.078
+expected   ekli        kok 28         0.006 0.074          -0.016
+expected   ekli olumsuzluk 63        -0.025 0.001          -0.160
+kayip_azalma > 0: kural kaybı azaltıyor. egilim_degisim olumsuzlukta > 0: 'olumsuz'a kayma azalıyor.
