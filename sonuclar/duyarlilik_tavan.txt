@@ -1,0 +1,42 @@
+=== sonuclar/test.csv | çift sayısı (K3 sonrası): {'hal': 39, 'kok': 36, 'olumsuzluk': 31, 'yokluk': 6, 'hal_yakin': 5}
+Tam önbellekte tavandaki çift-konum oranı: {'hal': 0.071, 'hal_yakin': 0.0, 'kok': 0.565, 'olumsuzluk': 0.611, 'yokluk': 0.667}
+
+=== Ön kayıtlı ölçü: ayrım kaybı, üst bütçe (test_analiz.py ile aynı olmalı)
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/36    19/13     0.073       0.040  0.034  -0.040   0.110   0.12    0.046
+H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.033       0.040 -0.007  -0.088   0.044   0.81     0.66
+       H-A1 hal>kök expected  39/36    19/13     0.171       0.055  0.116   0.049   0.192      0    0.003
+H-A2 olumsuzluk>kök expected  31/36    11/13     0.036       0.055 -0.019  -0.066   0.015   0.94     0.88
+
+=== Tavan dışı: yalnız tam önbellekte ayrım < 18.3 olan çift-konumlar, ayrım kaybı
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/24    19/13     0.073       0.055  0.019  -0.067   0.117   0.18    0.072
+H-A2 olumsuzluk>kök   snapkv  22/24    11/13     0.008       0.055 -0.046  -0.137   0.075   0.81      0.7
+       H-A1 hal>kök expected  39/24    19/13     0.189       0.092  0.097  -0.007   0.176  0.019    0.028
+H-A2 olumsuzluk>kök expected  22/24    11/13     0.041       0.092 -0.051  -0.129   0.037   0.88     0.86
+
+=== Tavansız ölçü: doğru cevabın olasılığındaki düşüş (p_doğru_tam − p_doğru), üst bütçe
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/36    19/13     0.032       0.026  0.006  -0.024   0.048   0.46     0.61
+H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.018       0.026 -0.008  -0.044   0.044   0.72     0.79
+       H-A1 hal>kök expected  39/36    19/13     0.043       0.028  0.015  -0.015   0.058  0.044    0.049
+H-A2 olumsuzluk>kök expected  31/36    11/13     0.008       0.028 -0.020  -0.053   0.010   0.97      0.9
+
+=== H-A3 olasılıkla (alt bütçe, olumsuzluk): olumsuz seçeneğin olasılığındaki artış
+  yontem  n_cift  n_sablon  medyan  ortalama p_cift p_sablon  dusus_olumlu_surum  dusus_olumsuz_surum
+  snapkv      31        11  -0.194    -0.190      1        1               0.552                0.441
+expected      31        11  -0.150    -0.153      1        1               0.536                0.391
+(dusus_*: doğru cevabın olasılığındaki ortalama düşüş; olumlu sürüm daha çok düşüyorsa 'olumlu cümle daha kırılgan')
+
+=== Token sayısı sabitlenince: düşüş ~ hal + fark_tok (hal ve kök çiftleri, üst bütçe, şablon kümeli SH)
+fark_tok dağılımı: {'hal': {'mean': 1.41, 'min': 1.0, '50%': 1.5, 'max': 2.5}, 'kok': {'mean': 2.85, 'min': 1.5, '50%': 3.0, 'max': 4.5}}
+snapkv    dusus ~ hal              hal katsayısı +0.003 [-0.032, +0.038] p 0.85
+snapkv    dusus ~ hal + fark_tok   hal katsayısı +0.034 [-0.013, +0.081] p 0.16 | fark_tok +0.021 p 0.22
+snapkv    kayip ~ hal              hal katsayısı +0.058 [-0.001, +0.116] p 0.054
+snapkv    kayip ~ hal + fark_tok   hal katsayısı +0.072 [+0.013, +0.132] p 0.018 | fark_tok +0.010 p 0.63
+snapkv    ortak bölge (fark_tok 1,5–2,5): hal 23, kök 17 çift; düşüş medyanı hal 0.023, kök 0.043
+expected  dusus ~ hal              hal katsayısı +0.026 [-0.008, +0.060] p 0.13
+expected  dusus ~ hal + fark_tok   hal katsayısı +0.027 [-0.017, +0.070] p 0.23 | fark_tok +0.000 p 0.97
+expected  kayip ~ hal              hal katsayısı +0.150 [+0.070, +0.231] p 0.00026
+expected  kayip ~ hal + fark_tok   hal katsayısı +0.136 [+0.018, +0.254] p 0.024 | fark_tok -0.010 p 0.69
+expected  ortak bölge (fark_tok 1,5–2,5): hal 23, kök 17 çift; düşüş medyanı hal 0.043, kök 0.029

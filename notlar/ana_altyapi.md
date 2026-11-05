@@ -364,7 +364,7 @@ Emre kilitten önce kapsamlı bir kontrol istedi. Analiz kodu: `analiz/test_anal
 
 Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 
-- **Okuma:** olumsuzlukta sıkıştırma modeli "olumsuz" cevaba itiyor (iki yöntemde, güçlü). Hal ekinin kökten fazla bozulması ExpectedAttention'da doğrulandı, SnapKV'de yön aynı ama anlamlı değil. Olumsuzluk ayrımı kökten fazla bozulmuyor (bilgi kaybı aynı, yönü farklı).
+- **Okuma:** olumsuzlukta olumlu cümle daha kırılgan: eğilim olumsuz tarafa kayıyor (iki yöntemde, güçlü). Ama bunun çoğu olumlu sürümün "metinde yok"a dönmesinden geliyor; olumsuz seçeneğin olasılığı artmıyor, yani model nadiren "olumsuz" diye okuyor (§25). Hal ekinin kökten fazla bozulması ExpectedAttention'da doğrulandı, SnapKV'de yön aynı ama anlamlı değil. Ayrım ölçüsü 18,4'te tavana dayandığı için (kök bağlamlarının %57'si tavanda, hal %7) etki büyüklüğü abartılı; tavansız ölçülerle Expected sonucu zayıflayarak duruyor (§25). Olumsuzluk ayrımı kökten fazla bozulmuyor (bilgi kaybı aynı, yönü farklı).
 - **Duyarlılık (ayrım_tam ≥ 15):** test hal çiftlerinden yalnız 7'si bu eşiği geçiyor (tam önbellek ayrım medyanı hal 8,8, kök 18,2); hal hipotezleri için bilgi vermiyor. H-A3 bu alt kümede de sürüyor.
 - **Soru önce kontrolü (test):** SnapKV / ExpectedAttention 512'de bile %97–99 doğru; tam önbellekle aynı. Kuru koşu 2 tekrarlandı.
 - **Cevap türleri, üst bütçe:** "karşı" hal %1,6 / %1,1, olumsuzluk %0,4 / %0,2, kök 0. StreamingLLM son konumda %98 doğru, Knorm kararsız %10,6.
@@ -389,6 +389,7 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 (şablona / belgeye göre gruplama; bütün ince kazançların GA'sı sıfırın üstünde)
 
 - **Yorum:** modelin yanlış cevap verip vermediğini neredeyse tamamen bütçe ve iğnenin konumu belirliyor (SHAP: bütçe oranı 1,40, konum 0,37, sonra yöntem). Biçimbilim buna az şey katıyor. Ama cevabın **öbür sürüme dönüp dönmediğini** (karşı) ek türü, ses ve sürüm belirgin biçimde daha iyi tahmin ediyor: PR-AUC 0,30'dan 0,38'e; üst bütçede 0,031'den 0,057'ye (neredeyse iki kat). Kısaca: bütçe bilginin gidip gitmediğini, ek ise **hangi yöne** yanlış okunacağını belirliyor.
+- **Düzeltme (5 Kasım):** bu "karşı" kazancının çoğu Knorm satırlarından (karşı satırlarının %83'ü) ve sürümü ele veren `ses` sütunundan geliyor; ayrıca K3'ün ayrım şartı uygulanmamıştı. Tam K3, Knorm hariç, `ses`/`surum` olmadan karşı PR-AUC 0,023 → 0,035 (taban %1,6), yani katkı küçük. Bu bölümün yerine geçen madencilik `analiz/madencilik.ipynb` (§25); bu ilk deneme `analiz/arsiv/madencilik_ilk.ipynb`, tablosu `sonuclar/arsiv/madencilik_ilk.xlsx`.
 - **Apriori (SnapKV + Expected, taban karşı oranı %2,3):** en güçlü kurallar olumlu sürümün olumsuz okunması: "alt bütçe & -di/-medi & olumlu sürüm" → karşı, güven %13,7, lift 6,0; "alt bütçe & değil & olumlu sürüm" → lift 5,9. H-A3 bulgusunun kural madenciliğindeki karşılığı.
 - **Çift düzeyi regresyon:** göreli ayrım kaybı çift özellikleriyle tahmin edilemiyor (R² 0,02–0,08). Kayıp çift içinde bağlama ve konuma bağlı; çiftin kendisi belirleyici değil.
 - Keşif niteliğinde (test verisi H-1 için ön kayıtlı analizde kullanıldıktan sonra); hiperparametre seçimi bütün veride, setler aynı ayarla yarışıyor.
@@ -421,9 +422,9 @@ Ek ön kayıt `notlar/ana_deney_kayit_llama.md` (Sapma 3: yalnız resmi `meta-ll
 
 **Ön kayıtlı sonuç:** K3'ün ayrım eşiği (4,4) çoğu çifti eliyor: hal 49 → 4, kök 36 → 22, olumsuzluk 33 → 29. Üç grup da 30'un altında, bu yüzden **kurala göre bütün hipotezler yalnız betimsel**. Yön yine de Qwen'le aynı: H-A1 etki SnapKV 0,09, Expected 0,14 (hal > kök); H-A3 SnapKV −0,31 (p_holm 0,014), Expected −0,49 (p_holm 5,5e-05), yani düşük bütçede olumsuzluk "olumsuz"a kayıyor. H-A2 yine yok.
 
-**Keşif (ön kayıtlı değil, `analiz/llama_kesif_esiksiz.py`):** eşik Qwen'e göre seçilmişti; eşik 0 alınınca (yalnız tam önbellekte doğru şartı) hal 49, kök 35, olumsuzluk 32 çift kalıyor. H-A1 Expected 0,09 (p_holm 0,02), SnapKV 0,09 (p_holm 0,075); H-A3 iki yöntemde de güçlü (−0,21 / −0,45); H-A2 ve H-A4 yok. Qwen'deki tablo (Expected'de hal > kök doğrulandı, SnapKV zayıf; H-A3 güçlü) Llama'da aynen tekrar ediyor.
+**Keşif (ön kayıtlı değil, `analiz/llama_kesif_esiksiz.py`):** eşik Qwen'e göre seçilmişti; eşik 0 alınınca (yalnız tam önbellekte doğru şartı) hal 49, kök 35, olumsuzluk 32 çift kalıyor. H-A1 Expected 0,09 (p_holm 0,02), SnapKV 0,09 (p_holm 0,075); H-A3 iki yöntemde de güçlü (−0,21 / −0,45); H-A2 ve H-A4 yok. Qwen'deki tablo (Expected'de hal > kök doğrulandı, SnapKV zayıf; H-A3 güçlü) Llama'da aynı yönde görünüyor; ama bu keşif sonucu (eşik sonradan kaldırıldı), ön kayıtlı Llama sonucu betimsel.
 
-**Yorum:** iki bulgu (hal ekinin kökten fazla kaybolması, olumsuzluğun düşük bütçede olumsuza kayması) iki farklı modelde aynı yönde. Llama Türkçe eki tam önbellekte bile zayıf ayırıyor, bu yüzden ön kayıtlı kural Llama sonucunu "betimsel" sayıyor; raporda böyle yazılmalı, eşiksiz keşif ayrıca verilir. StreamingLLM son konum doğru 0,88; Knorm kararsız oranı 0,17.
+**Yorum:** iki bulgu (hal ekinin kökten fazla kaybolması, olumsuzlukta olumlu cümlenin daha kırılgan olması) iki farklı modelde aynı yönde. Llama Türkçe eki tam önbellekte bile zayıf ayırıyor, bu yüzden ön kayıtlı kural Llama sonucunu "betimsel" sayıyor; raporda böyle yazılmalı, eşiksiz keşif ayrıca verilir. StreamingLLM son konum doğru 0,88; Knorm kararsız oranı 0,17.
 
 ## 19. İngilizce set: Qwen3-8B ile test (ek ön kayıt, 4 Kasım)
 
@@ -442,7 +443,7 @@ Ek ön kayıt `notlar/ana_deney_kayit_ingilizce.md` (kilit 14ad108). Koşu `sonu
 
 **H-E1 (kayıp TR − EN, hal ile kök, Holm 2):** fark yok. SnapKV −0,03 (GA −0,13 / 0,06), Expected +0,03 (GA −0,10 / 0,15), p_holm 0,92. Üst bütçede hal kaybı medyanı TR 0,08 / 0,16, EN 0,09 / 0,12; kök TR 0,05 / 0,06, EN 0,01 / 0,05.
 
-**Yorum:** Türkçedeki bulgu İngilizcede de var. to / from gibi küçük dil bilgisi kelimeleri, içerik kelimelerinden (kök) daha çok ayırt edilemez hâle geliyor, Türkçedeki hal ekiyle aynı ölçüde. Yani mesele "Türkçede ek kelimenin içinde" olması değil; seçenekleri ayıran parçanın küçük bir dil bilgisi işaretçisi (ek ya da edat) olması. Olumsuzluğun düşük bütçede "olumsuz"a kayması da iki dilde ve iki modelde (Qwen, Llama) tekrar ediyor; en sağlam bulgu bu. Sınırlılık: samanlık türü farklı (TBMM / Vikipedi); H-E1 kökle düzeltilmiş olsa da "dil farkı yok" yerine "bu iki set arasında fark bulunmadı" diye yazılmalı. İngilizcede sıkıştırma altında yanlış yerine daha çok "metinde yok" deniyor (Expected üst bütçe hal %14).
+**Yorum:** Türkçedeki bulgu İngilizcede de var. to / from gibi küçük dil bilgisi kelimeleri, içerik kelimelerinden (kök) daha çok ayırt edilemez hâle geliyor; Türkçedeki hal ekinden farklı olduğuna dair kanıt yok (H-E1 GA'ları etkinin kendisinden geniş, eşdeğerlik sınanmadı). Yani mesele "Türkçede ek kelimenin içinde" olması değil; seçenekleri ayıran parçanın küçük bir dil bilgisi işaretçisi (ek ya da edat) olması. Olumsuzlukta eğilimin düşük bütçede olumsuz tarafa kayması (olumlu cümlenin daha kırılgan olması) da iki dilde ve iki modelde (Qwen, Llama) aynı yönde; en tutarlı bulgu bu. İngilizce set Türkçenin eşdeğeri değil: İngilizce samanlıkta seçenek kelimeleri geçebiliyor (to/from %96–100), Türkçede bu dışlanmıştı. Sınırlılık: samanlık türü farklı (TBMM / Vikipedi); H-E1 kökle düzeltilmiş olsa da "dil farkı yok" yerine "bu iki set arasında fark bulunmadı" diye yazılmalı. İngilizcede sıkıştırma altında yanlış yerine daha çok "metinde yok" deniyor (Expected üst bütçe hal %14).
 
 ## 20. H5 geri yükleme: ayırt edici token'ları geri koymak (ek ön kayıt, 5 Kasım)
 
@@ -495,7 +496,7 @@ Yeni kurallar: **ekli_fiil** = ekli + zaman eki taşıyan bütün fiiller (oluml
 
 - **ek_token, ekli'den zayıf.** Yalnız ek token'ını korumak kelimenin tamamını korumaktan az kazandırıyor. H5 ile aynı yönde: bilgi yalnız ek token'ında değil, kelimenin geri kalanında (ve cümlede).
 - **ekli_fiil hal ekinde en iyisi** (SnapKV'de ekli'nin iki katı), kökte de küçük kazanç veriyor. Muhtemel neden: iğne cümlesinin fiili de korunuyor, yani etki ekten çok "iğne cümlesinin daha çok parçası kalıyor".
-- **Olumsuzlukta tahmin tutmadı.** Olumlu fiilleri de korumak kaymayı azaltmadı, Expected'de olumsuza kaymayı daha da artırdı. Demek ki §21'deki "tek yönlü işaret" açıklaması yeterli değil; olumsuzluğu korumak metindeki fiili tutmakla çözülmüyor. Olumsuzluk kaybı yalnız bütçe 4096'da var (6144'te 0, 2048'de hepsi kayıp).
+- **Olumsuzlukta tahmin tutmadı.** Olumlu fiilleri de korumak kaymayı azaltmadı, Expected'de olumsuza kaymayı daha da artırdı. **Düzeltme (5 Kasım):** bu, §21'deki "tek yönlü işaret" açıklamasını çürütmüyor: zeyrek olumlu cevapların yalnız 18/33'ünde fiili işaretleyebildi (sıfat-fiilleri ve "hazır" gibi kelimeleri sıfat okuyor), yani olumlu fiiller tam korunmadı. Açıklama ne doğrulandı ne çürütüldü. Olumsuzluk kaybı yalnız bütçe 4096'da var (6144'te 0, 2048'de hepsi kayıp).
 - Bütün kurallar H5 üst sınırının (fark geri konunca hal kaybı ~0,2 azalıyor) küçük bir kısmı. Soruyu görmeden çalışan basit kurallarla kayıp ancak 0,02–0,05 azalıyor.
 - Raporda: "soruyu görmeden ek koruma kuralı küçük ama tutarlı kazanç verir (hal eki), olumsuzlukta vermez; ekin kendisi değil kelime / cümle bağlamı önemli." Keşif sonucu; test verisinde doğrulanmadı.
 
@@ -530,4 +531,39 @@ Ek ön kayıt `notlar/ana_deney_kayit_geri_ingilizce.md`. Koşu `sonuclar/ingili
 
 - **Betimsel (hal, medyan kayıp):** SnapKV 0,31 → +fark 0,12 → +iğne ~0; rastgele 0,31. Expected 0,43 → 0,24 → ~0; rastgele 0,42.
 - Türkçe H5 (§20) ile aynı tablo: kayıp iğne token'larının atılmasından geliyor, ayırt edici kelimeyi geri koymak kaybın yarısından fazlasını kurtarıyor, rastgele token hiçbir şey yapmıyor. Türkçede SnapKV'de H5-3 zayıftı (p_holm 0,051), İngilizcede doğrulandı.
-- Yorum: mekanizma dilden bağımsız. Türkçede ayırt edici bilgi ekte, İngilizcede ayrı kelimede (to/from, not); ikisinde de atılan o küçük parça.
+- Yorum: iki dilde aynı mekanizma görülüyor. Türkçede ayırt edici bilgi ekte, İngilizcede ayrı kelimede (to/from, not); ikisinde de atılan o küçük parça.
+
+## 25. Duyarlılık: ayrım tavanı, şablon düzeyi, token sayısı; ifade düzeltmeleri (5 Kasım)
+
+**Ön kayıtlı değil.** Bağımsız incelemenin (`/mnt/project-files/inceleme/bagimsiz_inceleme.md`) bulduğu ölçüm sorunları. Analiz `analiz/duyarlilik_tavan.py`, çıktı `sonuclar/duyarlilik_tavan.txt`. Eleme ön kayıtla aynı (iğnesiz + K3), çift kümesi aynı. Ön kayıtlı sonuçlar (§15) değişmedi; bu bölüm onların ne kadar sağlam olduğunu gösteriyor.
+
+**Tavan.** `ayrim` en çok 18,42 olabiliyor (olasılıklar 4 basamağa yuvarlanıyor, E = 1e-4). Tam önbellekte tavandaki çift-konum oranı: kök %57, olumsuzluk %61, hal %7. Kökün kaybı tavanda görünmüyor, H-A1 hal lehine kayıyor.
+
+| H-A1 hal > kök, üst bütçe | SnapKV fark (p çift / p şablon) | Expected fark (p çift / p şablon) |
+| --- | --- | --- |
+| Ön kayıtlı ölçü (ayrım kaybı) | 0,034 (0,12 / 0,046) | 0,116 (< 0,001 / 0,003) |
+| Tavandaki bağlamlar dışarıda | 0,019 (0,18 / 0,072) | 0,097 (0,019 / 0,028) |
+| Tavansız ölçü: p_doğru düşüşü | 0,006 (0,46 / 0,61) | 0,015 (0,044 / 0,049) |
+
+- **Okuma:** Expected'de hal > kök üç ölçüde de aynı yönde ve sınırda anlamlı; büyüklüğü ön kayıtlı ölçünün gösterdiğinden küçük. SnapKV'de tavansız ölçüyle fark yok.
+- H-A2 (olumsuzluk > kök) hiçbir ölçüde yok.
+- **Şablon düzeyi** (her şablonun ortalaması, Mann–Whitney): ön kayıtlı sonuçlar duruyor (H-A1 Expected p 0,003), ama çift düzeyi p'ler (10⁻⁵ gibi) gerçeği yansıtmıyor; raporda şablon düzeyi p verilmeli.
+
+**H-A3 olasılıkla (alt bütçe, olumsuzluk).** Olumsuz seçeneğin olasılığı **artmıyor, azalıyor** (medyan SnapKV −0,19, Expected −0,15). Doğru cevabın olasılığı olumlu sürümde daha çok düşüyor (SnapKV 0,55 / 0,44, Expected 0,54 / 0,39). Yani log oranlı eğilim olumsuz tarafa kayıyor çünkü olumlu cümle daha çok kayboluyor ("metinde yok"a dönüyor), model olumsuz diye okumuyor. Doğru ifade: **"olumlu cümle daha kırılgan"**.
+
+**Token sayısı.** Ayırt edici token sayısı (`fark_tok`) kökte ortalama 2,85 (1,5–4,5), halde 1,41 (1–2,5). Hal ve kök çiftlerinde, şablona göre kümelenmiş standart hatalı regresyon:
+
+| Hal katsayısı | SnapKV | Expected |
+| --- | --- | --- |
+| ayrım kaybı ~ hal | +0,058 (p 0,054) | +0,150 (p < 0,001) |
+| ayrım kaybı ~ hal + fark_tok | +0,072 (p 0,018) | +0,136 (p 0,024) |
+| p_doğru düşüşü ~ hal | +0,003 (p 0,85) | +0,026 (p 0,13) |
+| p_doğru düşüşü ~ hal + fark_tok | +0,034 (p 0,16) | +0,027 (p 0,23) |
+
+- fark_tok'un kendi etkisi her modelde sıfıra yakın; hal etkisi onu sabitleyince küçülmüyor. Ama iki grubun ortak bölgesi dar (fark_tok 1,5–2,5'te 23 hal, 17 kök çift), regresyon bu bölgenin dışına taşıyor. Bu veriyle "ek mi, kısa parça mı" ayrılamıyor; token sayısı eşit yeni kök çiftleri gerekir.
+
+**İfade düzeltmeleri (bu bölümle birlikte, aynı commit):** §15 olumsuzluk okuması ("olumsuz cevaba itiyor" → "olumlu cümle daha kırılgan") ve tavan notu; §16 madencilik kazancının Knorm ve `ses` kaynaklı olduğu; §18 "aynen tekrar ediyor" → "aynı yönde, keşif"; §19 "hal ekiyle aynı ölçüde" → "farklı olduğuna dair kanıt yok" ve İngilizce setin eşdeğer olmadığı; §22 "tek yönlü açıklama yeterli değil" yanlıştı (olumlu fiiller zeyrek ile yalnız 18/33 işaretlendi); §24 "dilden bağımsız" → "iki dilde aynı mekanizma".
+
+**Madencilik bölümü (yeniden kuruldu):** `analiz/madencilik.ipynb` + `analiz/madencilik.py`, tablolar `sonuclar/madencilik/`. Token kaydı ana veri (keşif 54 belge / 432 000 token, doğrulama 48 belge / 384 000 token), model keşifte ayarlanıp doğrulamada bir kez ölçülüyor. Atılmayı çoğunlukla konum belirliyor (AUC 0,85); biçimbilim katkısı küçük ama yeni belgelerde de var (SnapKV +0,002, Expected +0,013, GA sıfırı içermiyor). Apriori kuralları doğrulama belgelerinde tekrar ediyor; -den eki token'ı -e'ninkinden sık atılıyor (SnapKV %60 / %54, Expected %68 / %51). Kümeleme: test çiftlerinin bozulma profili dilbilgisi grubunu izlemiyor (ARI 0,02); hal çiftleri tam önbellekte bile karşı seçeneğe %17 olasılık veriyor (kök %1), yani baştan sınıra yakın; tavan sorunuyla aynı yöne işaret ediyor.
+
+**Hâlâ açık (GPU ya da yeni veri gerekir):** olasılıkları yuvarlamadan kaydedip yeniden koşmak; token sayısı eşit kök çiftleri; koruma kuralı için rastgele kelime kontrolü; İngilizce samanlıkta seçenek kelimesi dışlama; yeni, dokunulmamış test seti.
