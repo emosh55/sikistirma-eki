@@ -192,7 +192,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 ### H5 (23 – 29 Kasım): madencilik ve müdahale
 
-- [ ] `analiz/madencilik.ipynb`: ders listesinin 16 adımı (bkz. [Bölüm 7](#7-veri-madenciliği-planı))
+- [x] `analiz/madencilik.ipynb` (kod `analiz/madencilik.py`, tablolar `sonuclar/madencilik/`): token kaydı (keşif 54 + doğrulama 48 belge) üzerinde sınıflandırma, Apriori, aykırı değer; test çiftlerinde kümeleme ve hata sınıflandırması; ders listesinin 16 adımı. İlk deneme `analiz/arsiv/`
 - [ ] Token düzeyi model: konum ve sıklık sabitken ek taşıyan token'lar daha çok mu atılıyor? Lojistik regresyon + gradyan artırma, belge bazında gruplu CV, SHAP, Apriori
 - [ ] Çift düzeyi **kırılma bütçesi** (cevabın ilk bozulduğu bütçe) hedefi ve hata profillerine göre kümeleme
 - [ ] ⚡ **KV takası** (yalnız hal eki, morfem bölmeyle): yalnız ek token'ı / ek + sonrası takas → doğrudan ve toplam etki
@@ -283,12 +283,12 @@ Hızlı yol K2'de ölçüldü: 3,3 kat. Süre artık çoğunlukla soru adımınd
 | 15: doğruluk ölçüleri | Confusion matrix, accuracy, F1 ve **PR-AUC** ("karşı" az görüldüğü için asıl ölçü bu) |
 | 16: hiperparametre optimizasyonu | Şablon bazında GroupKFold içinde grid search; iç içe çapraz doğrulama |
 
-**Dört madencilik görevinin dördü de var:**
+**Dört madencilik görevinin dördü de var** (`analiz/madencilik.ipynb`):
 
-1. **Sınıflandırma:** lojistik regresyon (yorumlanabilir), karar ağacı (kural çıkarır), gradient boosting (güçlü). Temel ve dilsel özellik setleri karşılaştırılır (H-3).
-2. **Kümeleme:** her öğenin "bozulma eğrisi" (bütçe azaldıkça cevabın değişimi) k-means ve hiyerarşik kümeleme ile gruplanır. "Erken kaybolanlar" ve "dayanıklılar" hangi özellikleri paylaşıyor?
-3. **Birliktelik kuralları (Apriori):** ör. `{hal=-den, fark_tutulan<0,5, fiil=gönder} → karşı` (destek, güven, kaldıraç).
-4. **Aykırı değer:** tam önbellekte bile yanlış cevaplanan öğeler; IQR ile süre ve uzunluk aykırıları.
+1. **Sınıflandırma:** "bu token atılır mı?" Token kaydında (816 000 token) konum / +yüzey / +biçimbilim özellik setleri, lojistik regresyon ve gradyan artırmalı ağaç; belgeye göre gruplu ve iç içe doğrulama, doğrulama belgelerinde tek ölçüm. Ayrıca ana deneyin çiftlerinde "yanlış / karşı" sınıflandırması (genel ve dilsel özellik setleri, H-3).
+2. **Kümeleme:** test çiftlerinin bozulma profili (bütçe azaldıkça olasılığın karşı seçeneğe mi "metinde yok"a mı kaydığı) k-means ve Ward ile; kümeler dilbilgisi kategorisiyle ARI ve Fisher testiyle karşılaştırılır.
+3. **Birliktelik kuralları (Apriori):** ör. `{hal=ayrılma, kelime_ici, konum=orta} → ATILDI`; keşif belgelerinde bulunur, doğrulama belgelerinde yeniden ölçülür.
+4. **Aykırı değer:** belge profillerinde Isolation Forest ve IQR; tam önbellekte bile yanlış cevaplanan bağlamlar.
 
 **İstatistik:** ana hipotezler için öğe ve şablon rastgele etkili lojistik regresyon. v1 ile v2 karşılaştırmasında McNemar testi. Bütün oranlar bootstrap güven aralığıyla verilir.
 

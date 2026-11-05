@@ -1,0 +1,8 @@
+,atilma_snapkv,atilma_expected,atilma_knorm,pay_noktalama,pay_sayi,pay_buyuk_harf,ort_ek_sayisi,zeyrek_cozemedi,bolum,iso_skor,iso_aykiri,iqr_aykiri_sutun
+tbmm-28-2-038,0.505,0.485,0.5,0.048,0.142,0.41,0.204,0.115,kesif,0.778,True,"atilma_expected, atilma_knorm, pay_noktalama, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
+tbmm-28-4-032,0.546,0.479,0.487,0.054,0.132,0.393,0.236,0.111,dogrulama,0.751,True,"atilma_expected, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
+tbmm-28-4-008,0.509,0.499,0.465,0.12,0.008,0.25,0.595,0.057,dogrulama,0.659,True,"atilma_knorm, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
+tbmm-28-2-043,0.486,0.486,0.475,0.061,0.069,0.199,0.671,0.055,kesif,0.63,True,"atilma_expected, pay_sayi, pay_buyuk_harf"
+tbmm-28-2-039,0.468,0.495,0.479,0.103,0.021,0.239,0.576,0.043,kesif,0.628,True,"atilma_snapkv, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
+tbmm-28-2-004,0.518,0.507,0.48,0.117,0.005,0.219,0.659,0.039,kesif,0.573,True,"pay_noktalama, pay_buyuk_harf"
+MEDYAN,0.524,0.523,0.482,0.072,0.019,0.112,0.83,0.049,,,,

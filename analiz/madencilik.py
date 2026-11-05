@@ -1,4 +1,4 @@
-# Veri madenciliği, 2. sürüm (5 Kasım). GPU gerekmez. analiz/madencilik2.ipynb bölüm bölüm çalıştırır.
+# Veri madenciliği bölümü. GPU gerekmez. analiz/madencilik.ipynb bölüm bölüm çalıştırır.
 #
 # Ana veri seti token kaydı: TBMM metninde (iğne yok) her token, sıkıştırmanın onu tutup tutmadığı ve
 # zeyrek ile çıkarılan biçimbilim özellikleri. Keşif: 54 belge, 432 000 token. Doğrulama: 48 belge, 384 000 token,
@@ -11,9 +11,10 @@
 #   3 onem                        özellik ailelerinin permütasyon önemi (doğrulama belgelerinde)
 #   4 kurallar                    Apriori: hangi biçimbilim + konum birleşimleri atılmayla birlikte geliyor,
 #                                  keşifte bulunan kurallar doğrulamada tekrar ediyor mu
-#   5 kumeleme                    test çiftlerinin bozulma profillerinin kümelenmesi (k-means + Ward, siluet, ARI)
-#   6 hata_siniflandirma          çift düzeyi "yanlış / karşı" sınıflandırması, düzeltilmiş hâli: tam K3, Knorm
-#                                  hariç, sürümü ele veren sütunlar (ses, surum) çıkarılmış, eğitim kuru koşu, ölçüm test
+#   5 belge_profili / aykiri      aykırı belgeler (Isolation Forest + IQR), tam önbellekte bile yanlış bağlamlar
+#   6 kumeleme                    test çiftlerinin bozulma profillerinin kümelenmesi (k-means + Ward, siluet, ARI)
+#   7 hata_siniflandirma          ana deneyin çiftlerinde "yanlış / karşı" sınıflandırması: tam K3, SnapKV + Expected,
+#                                  sürümü ele veren sütunlar (ses, surum) yok, eğitim kuru koşu, ölçüm test
 import glob
 import os
 import time
@@ -31,7 +32,7 @@ from sklearn.model_selection import GroupKFold, RandomizedSearchCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-CIKTI = "sonuclar/madencilik2"
+CIKTI = "sonuclar/madencilik"
 YONTEMLER = ["snapkv", "expected", "knorm"]
 BUTCE = 4096                  # ~8000 token'ın yarısı: tutulma oranının ortası
 TOHUM = 0
@@ -63,7 +64,7 @@ def veri_yukle(bolum):
 
 
 def on_isleme(d, rapor=True):
-    """Ders kontrol listesi. Her adım bir şey yaptığında ne yaptığı yazılır (A1–A16 etiketleri madencilik.ipynb ile aynı)."""
+    """Ders kontrol listesi. Her adım bir şey yaptığında ne yaptığı yazılır (A1–A16 etiketleri notebook'ta)."""
     say = {}
     say["satir_once"] = len(d)
     # [A10] tekrar: aynı belgede aynı konum iki kez olamaz
@@ -308,13 +309,13 @@ def hal_tablosu(k, dg):
     return t.pivot_table(index=["yontem", "hal"], columns="bolum", values="atilma").round(3)
 
 
-# ---------------------------------------------------------------- 5. kümeleme
+# ---------------------------------------------------------------- 6. kümeleme
 
 def cift_profilleri(dosya="sonuclar/test.csv", yontemler=("snapkv", "expected"), butceler=(2048, 3072, 4096, 5120)):
     """Test çiftlerinin bozulma profili. Tam önbellekte doğru bağlamlar (K3'ün 1. şartı); çiftin iki sürümü ve
     konumları üzerinden ortalama. Her (yöntem × bütçe) için iki sayı: olasılığın ne kadarı karşı seçeneğe kaydı
-    (karıştırma) ve ne kadarı "metinde yok"a kaydı (unutma). Olasılıklar tavana dayanmaz (bağımsız inceleme B1).
-    Knorm ayrı tutulur (tahmine kaçıyor; bağımsız inceleme A1). 6144 ve üstü bütçelerde kayıp ~0, profile girmez."""
+    (karıştırma) ve ne kadarı "metinde yok"a kaydı (unutma). Olasılık farkı kullanılır: log oranlı ayrım ölçüsü 18,4'te tavana dayanıyor, olasılık dayanmaz.
+    Knorm ayrı tutulur (bilgi kaybolunca 'yok' demek yerine tahmin ediyor). 6144 ve üstü bütçelerde kayıp ~0, profile girmez."""
     a = pd.read_csv(dosya, low_memory=False)
     a["butce"] = a.butce.fillna(0)
     a = a[a.yontem != "ignesiz"]
@@ -368,7 +369,7 @@ def kumeleme(p, bilgi, k_aralik=range(2, 9), k_sabit=None):
     return sonuc, bilesim, ozet, profil, km, zen
 
 
-# ---------------------------------------------------------------- 6. hata sınıflandırması (düzeltilmiş)
+# ---------------------------------------------------------------- 7. hata sınıflandırması
 
 def hata_verisi(dosya):
     """SnapKV + Expected satırları, tam K3 (tam önbellekte doğru ve çift-konumda tam ayrım >= 4,4)."""
@@ -418,3 +419,44 @@ def hata_siniflandirma(egitim="sonuclar/kuru_kosu.csv", test="sonuclar/test.csv"
                             test_pozitif=round(te[hedef].mean(), 3), test_pr_auc=round(average_precision_score(te[hedef], p), 3),
                             test_roc_auc=round(roc_auc_score(te[hedef], p), 3)))
     return pd.DataFrame(sat)
+
+
+# ---------------------------------------------------------------- 5. aykırı değer
+
+def belge_profili(k, dg):
+    """Belge başına özet (102 belge): her yöntemin atma oranı, token türü payları, ortalama ek sayısı."""
+    d = pd.concat([k, dg])
+    g = d.groupby("belge_id")
+    p = pd.DataFrame({**{f"atilma_{y}": g[f"atildi_{y}"].mean() for y in YONTEMLER},
+                      "pay_noktalama": g.tur_noktalama.mean(), "pay_sayi": g.tur_sayi.mean(),
+                      "pay_buyuk_harf": g.buyuk_harf.mean(), "ort_ek_sayisi": g.kelime_ek_sayisi.mean(),
+                      "zeyrek_cozemedi": g.apply(lambda x: ((x.tur == "kelime") & (x.n_analiz == 0)).mean()),
+                      "bolum": g.bolum.first()})
+    return p
+
+
+def aykiri(p, oran=0.05):
+    """İki yol: (1) Isolation Forest, belge profilinin bütününe bakar; (2) IQR, her sütuna tek tek.
+    Aykırı belgeler silinmez; profilleri medyanla yan yana verilir (neden aykırı olduklarını görmek için)."""
+    from sklearn.ensemble import IsolationForest
+    sut = [c for c in p.columns if c != "bolum"]
+    X = StandardScaler().fit_transform(p[sut])
+    iso = IsolationForest(contamination=oran, random_state=TOHUM, n_estimators=500).fit(X)
+    p = p.assign(iso_skor=-iso.score_samples(X).round(3), iso_aykiri=iso.predict(X) == -1)
+    q1, q3 = p[sut].quantile(.25), p[sut].quantile(.75)
+    iqr = (p[sut] < q1 - 1.5 * (q3 - q1)) | (p[sut] > q3 + 1.5 * (q3 - q1))
+    p["iqr_aykiri_sutun"] = iqr.apply(lambda r: ", ".join(r.index[r]), axis=1)
+    ozet = pd.concat([p[p.iso_aykiri].sort_values("iso_skor", ascending=False),
+                      p[sut].median().to_frame("MEDYAN").T]).round(3)
+    return p, ozet, iqr.sum().rename("iqr_aykiri_belge")
+
+
+def tam_yanlis(dosya="sonuclar/test.csv"):
+    """Çift düzeyi aykırılar: sıkıştırma olmadan bile yanlış cevaplanan bağlamlar, gruba göre."""
+    a = pd.read_csv(dosya, low_memory=False)
+    t = a[a.yontem == "tam"].copy()
+    t["grup"] = np.select([t.ek_turu == "e/den", t.kategori == "olumsuzluk", t.kategori == "kok",
+                           t.kategori == "yokluk_eki"], ["hal", "olumsuzluk", "kok", "yokluk"], "hal_yakin")
+    return t.groupby("grup").agg(baglam=("cevap", "size"), yanlis=("cevap", lambda c: int((c != "dogru").sum())),
+                                 karsi=("cevap", lambda c: int((c == "karsi").sum())),
+                                 yok=("cevap", lambda c: int((c == "yok").sum())))
