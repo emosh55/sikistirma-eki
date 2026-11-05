@@ -1,0 +1,1276 @@
+tokenizer,kategori,cift_id,surum,ek_sinirda,ek_tek,parcalar,token_kelime
+Qwen3-8B,hal_eki,ana-hal-016,v1,False,False,lim|ana,2.25
+Qwen3-8B,hal_eki,ana-hal-016,v2,False,False,lim|andan,2.25
+Qwen3-8B,hal_eki,ana-hal-017,v1,False,False,mah|k|em|eye,3.0
+Qwen3-8B,hal_eki,ana-hal-017,v2,False,False,mah|k|em|eden,3.0
+Qwen3-8B,hal_eki,ana-hal-018,v1,False,False,k|ış|lay|a,3.25
+Qwen3-8B,hal_eki,ana-hal-018,v2,False,False,k|ış|lad|an,3.25
+Qwen3-8B,hal_eki,ana-hal-034,v1,False,False,hav|u|za,2.5
+Qwen3-8B,hal_eki,ana-hal-034,v2,True,True,hav|uz|dan,2.5
+Qwen3-8B,hal_eki,ana-hal-035,v1,False,False,sil|oya,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-035,v2,False,False,sil|od|an,3.0
+Qwen3-8B,hal_eki,ana-hal-036,v1,True,True,tank|a,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-036,v2,True,True,tank|tan,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-047,v1,False,False,per|ona,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-047,v2,False,False,per|ond|an,4.0
+Qwen3-8B,hal_eki,ana-hal-048,v1,True,True,giriş|e,4.0
+Qwen3-8B,hal_eki,ana-hal-048,v2,True,True,giriş|ten,4.0
+Qwen3-8B,hal_eki,ana-hal-067,v1,False,False,gi|ş|ede,3.0
+Qwen3-8B,hal_eki,ana-hal-067,v2,False,False,gi|ş|eden,3.0
+Qwen3-8B,hal_eki,ana-hal-068,v1,False,False,ma|ğ|az|ada,3.0
+Qwen3-8B,hal_eki,ana-hal-068,v2,False,False,ma|ğ|az|adan,3.0
+Qwen3-8B,hal_eki,ana-hal-069,v1,False,False,b|ors|ada,3.0
+Qwen3-8B,hal_eki,ana-hal-069,v2,False,False,b|ors|adan,3.0
+Qwen3-8B,hal_eki,ana-hal-085,v1,False,False,gar|aja,2.75
+Qwen3-8B,hal_eki,ana-hal-085,v2,True,True,gar|aj|da,3.0
+Qwen3-8B,hal_eki,ana-hal-086,v1,True,True,o|top|ark|a,3.0
+Qwen3-8B,hal_eki,ana-hal-086,v2,True,True,o|top|ark|ta,3.0
+Qwen3-8B,olumsuzluk,ana-olm-001,v1,False,False,kab|ul| ed|ild|i,3.25
+Qwen3-8B,olumsuzluk,ana-olm-001,v2,True,True,kab|ul| ed|il|medi,3.25
+Qwen3-8B,olumsuzluk,ana-olm-002,v1,False,False,kab|ul| ed|ild|i,2.8333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-002,v2,True,True,kab|ul| ed|il|medi,2.8333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-003,v1,False,False,kab|ul| ed|ild|i,2.1666666666666665
+Qwen3-8B,olumsuzluk,ana-olm-003,v2,True,True,kab|ul| ed|il|medi,2.1666666666666665
+Qwen3-8B,olumsuzluk,ana-olm-028,v1,True,True,yen|ilen|miş,3.0
+Qwen3-8B,olumsuzluk,ana-olm-028,v2,True,False,yen|ilen|mem|iş,3.3333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-029,v1,True,True,yen|ilen|miş,2.0
+Qwen3-8B,olumsuzluk,ana-olm-029,v2,True,False,yen|ilen|mem|iş,2.25
+Qwen3-8B,olumsuzluk,ana-olm-030,v1,True,True,yen|ilen|miş,3.0
+Qwen3-8B,olumsuzluk,ana-olm-030,v2,True,False,yen|ilen|mem|iş,3.3333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-040,v1,True,True,k|apat|ıl|acak,2.25
+Qwen3-8B,olumsuzluk,ana-olm-040,v2,False,False,k|apat|ılm|ay|acak,2.5
+Qwen3-8B,olumsuzluk,ana-olm-041,v1,True,True,k|apat|ıl|acak,2.5
+Qwen3-8B,olumsuzluk,ana-olm-041,v2,False,False,k|apat|ılm|ay|acak,2.75
+Qwen3-8B,olumsuzluk,ana-olm-042,v1,True,True,k|apat|ıl|acak,3.0
+Qwen3-8B,olumsuzluk,ana-olm-042,v2,False,False,k|apat|ılm|ay|acak,3.25
+Qwen3-8B,olumsuzluk,ana-olm-049,v1,True,True,u|yg|ulan|ıyor,3.25
+Qwen3-8B,olumsuzluk,ana-olm-049,v2,True,True,u|yg|ulan|mıyor,3.25
+Qwen3-8B,olumsuzluk,ana-olm-050,v1,True,True,u|yg|ulan|ıyor,3.25
+Qwen3-8B,olumsuzluk,ana-olm-050,v2,True,True,u|yg|ulan|mıyor,3.25
+Qwen3-8B,olumsuzluk,ana-olm-051,v1,True,True,u|yg|ulan|ıyor,2.0
+Qwen3-8B,olumsuzluk,ana-olm-051,v2,True,True,u|yg|ulan|mıyor,2.0
+Qwen3-8B,olumsuzluk,ana-olm-073,v1,True,True,ücret|l|endir|il|ir,3.5
+Qwen3-8B,olumsuzluk,ana-olm-073,v2,True,True,ücret|l|endir|il|mez,3.5
+Qwen3-8B,olumsuzluk,ana-olm-074,v1,True,True,ücret|l|endir|il|ir,3.5
+Qwen3-8B,olumsuzluk,ana-olm-074,v2,True,True,ücret|l|endir|il|mez,3.5
+Qwen3-8B,olumsuzluk,ana-olm-075,v1,True,True,ücret|l|endir|il|ir,3.0
+Qwen3-8B,olumsuzluk,ana-olm-075,v2,True,True,ücret|l|endir|il|mez,3.0
+Qwen3-8B,olumsuzluk,ana-olm-076,v2,True,True,hazır| değil,2.0
+Qwen3-8B,olumsuzluk,ana-olm-077,v2,True,True,hazır| değil,2.0
+Qwen3-8B,olumsuzluk,ana-olm-078,v2,True,True,hazır| değil,2.6
+Qwen3-8B,yokluk_eki,ana-yok-007,v1,True,True,ücret|li,2.25
+Qwen3-8B,yokluk_eki,ana-yok-007,v2,False,False,ücretsiz,2.0
+Qwen3-8B,yokluk_eki,ana-yok-008,v1,True,True,ücret|li,2.75
+Qwen3-8B,yokluk_eki,ana-yok-008,v2,False,False,ücretsiz,2.5
+Qwen3-8B,yokluk_eki,ana-yok-009,v1,True,True,ücret|li,2.25
+Qwen3-8B,yokluk_eki,ana-yok-009,v2,False,False,ücretsiz,2.0
+Qwen3-8B,yokluk_eki,ana-yok-016,v1,False,False,garant|ili,3.0
+Qwen3-8B,yokluk_eki,ana-yok-016,v2,False,False,gar|antis|iz,3.3333333333333335
+Qwen3-8B,yokluk_eki,ana-yok-017,v1,False,False,garant|ili,2.3333333333333335
+Qwen3-8B,yokluk_eki,ana-yok-017,v2,False,False,gar|antis|iz,2.6666666666666665
+Qwen3-8B,yokluk_eki,ana-yok-018,v1,False,False,garant|ili,2.6666666666666665
+Qwen3-8B,yokluk_eki,ana-yok-018,v2,False,False,gar|antis|iz,3.0
+Qwen3-8B,hal_eki,ana-hal-091,v1,False,False,mer|ke|ze,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-091,v2,True,True,mer|ke|z|den,4.0
+Qwen3-8B,hal_eki,ana-hal-092,v1,False,False,ok|ula,3.5
+Qwen3-8B,hal_eki,ana-hal-092,v2,True,True,ok|ul|dan,3.75
+Qwen3-8B,hal_eki,ana-hal-093,v1,False,False,il|ç|eye,3.5
+Qwen3-8B,hal_eki,ana-hal-093,v2,False,False,il|ç|eden,3.5
+Qwen3-8B,hal_eki,ana-hal-100,v1,False,False,hast|an|eye,2.5
+Qwen3-8B,hal_eki,ana-hal-100,v2,False,False,hast|an|eden,2.5
+Qwen3-8B,hal_eki,ana-hal-101,v1,False,False,ş|ub|eye,2.5
+Qwen3-8B,hal_eki,ana-hal-101,v2,False,False,ş|ub|eden,2.5
+Qwen3-8B,hal_eki,ana-hal-102,v1,False,False,tak|ı|ma,3.0
+Qwen3-8B,hal_eki,ana-hal-102,v2,False,False,tak|ı|md|an,3.25
+Qwen3-8B,hal_eki,ana-hal-106,v1,False,False,k|üt|ü|phan|eye,3.75
+Qwen3-8B,hal_eki,ana-hal-106,v2,False,False,k|üt|ü|phan|eden,3.75
+Qwen3-8B,hal_eki,ana-hal-108,v1,True,True,galer|i|ye,3.25
+Qwen3-8B,hal_eki,ana-hal-108,v2,False,False,galer|iden,3.0
+Qwen3-8B,hal_eki,ana-hal-112,v1,False,False,st|ü|dy|oya,2.75
+Qwen3-8B,hal_eki,ana-hal-112,v2,False,False,st|ü|dy|od|an,3.0
+Qwen3-8B,hal_eki,ana-hal-113,v1,False,False,mer|ke|ze,2.25
+Qwen3-8B,hal_eki,ana-hal-113,v2,True,True,mer|ke|z|den,2.5
+Qwen3-8B,hal_eki,ana-hal-114,v1,False,False,sal|ona,1.75
+Qwen3-8B,hal_eki,ana-hal-114,v2,False,False,sal|ond|an,2.0
+Qwen3-8B,hal_eki,ana-hal-118,v1,False,False,rev|ire,4.0
+Qwen3-8B,hal_eki,ana-hal-118,v2,False,False,rev|ird|en,4.333333333333333
+Qwen3-8B,hal_eki,ana-hal-119,v1,False,False,bar|aja,2.5
+Qwen3-8B,hal_eki,ana-hal-119,v2,True,True,bar|aj|dan,2.75
+Qwen3-8B,hal_eki,ana-hal-120,v1,False,False,ar|ş|ive,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-120,v2,True,True,ar|ş|iv|den,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-121,v1,False,False,mü|z|eye,3.0
+Qwen3-8B,hal_eki,ana-hal-121,v2,False,False,mü|z|eden,3.0
+Qwen3-8B,hal_eki,ana-hal-133,v1,False,False,sun|uc|uya,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-133,v2,False,False,sun|uc|ud|an,4.0
+Qwen3-8B,hal_eki,ana-hal-134,v1,False,False,bil|gis|ay|ara,4.666666666666667
+Qwen3-8B,hal_eki,ana-hal-134,v2,False,False,bil|gis|ay|ard|an,5.0
+Qwen3-8B,hal_eki,ana-hal-135,v1,False,False,dis|ke,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-135,v2,True,True,disk|ten,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-136,v1,False,False,hav|u|za,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-136,v2,True,True,hav|uz|dan,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-137,v1,True,True,r|af|iner|i|ye,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-137,v2,False,False,r|af|iner|iden,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-142,v1,True,True,bod|rum|a,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-142,v2,True,True,bod|rum|dan,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-143,v1,False,False,bas|ına,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-143,v2,False,False,bas|ından,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-144,v1,False,False,kor|id|ora,3.0
+Qwen3-8B,hal_eki,ana-hal-144,v2,False,False,kor|id|ordan,3.0
+Qwen3-8B,hal_eki,ana-hal-154,v1,False,False,me|yd|ana,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-154,v2,False,False,me|yd|andan,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-155,v1,False,False,k|amp|ü|se,4.0
+Qwen3-8B,hal_eki,ana-hal-155,v2,False,False,k|amp|ü|sten,4.0
+Qwen3-8B,hal_eki,ana-hal-156,v1,False,False,lim|ana,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-156,v2,False,False,lim|andan,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-157,v1,False,False,or|mana,2.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-157,v2,False,False,or|mand|an,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-158,v1,False,False,k|ente,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-158,v2,True,True,k|ent|ten,3.0
+Qwen3-8B,hal_eki,ana-hal-159,v1,False,False,kö|ye,2.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-159,v2,True,True,kö|y|den,2.6666666666666665
+Qwen3-8B,kok,ana-kok-010,v1,False,False,k|amp|ü|se,4.0
+Qwen3-8B,kok,ana-kok-010,v2,False,False,bin|aya,3.5
+Qwen3-8B,kok,ana-kok-011,v1,False,False,bod|rum|a,3.25
+Qwen3-8B,kok,ana-kok-011,v2,False,False,gar|aja,3.0
+Qwen3-8B,kok,ana-kok-012,v1,False,False,kil|ere,3.25
+Qwen3-8B,kok,ana-kok-012,v2,False,False,dep|oya,3.25
+Qwen3-8B,kok,ana-kok-013,v1,False,False,hang|ard|an,3.5
+Qwen3-8B,kok,ana-kok-013,v2,False,False,gar|aj|dan,3.5
+Qwen3-8B,kok,ana-kok-014,v1,False,False,sun|uc|ud|an,3.5
+Qwen3-8B,kok,ana-kok-014,v2,False,False,ar|ş|iv|den,3.5
+Qwen3-8B,kok,ana-kok-015,v1,False,False,tank|tan,3.0
+Qwen3-8B,kok,ana-kok-015,v2,False,False,k|uy|ud|an,3.6666666666666665
+Qwen3-8B,kok,ana-kok-016,v1,False,False,gem|iden,3.0
+Qwen3-8B,kok,ana-kok-016,v2,False,False,trend|en,3.0
+Qwen3-8B,kok,ana-kok-017,v1,False,False,kam|pt|an,3.25
+Qwen3-8B,kok,ana-kok-017,v2,False,False,y|ur|tt|an,3.5
+Qwen3-8B,kok,ana-kok-018,v1,False,False,bah|ç|eden,3.0
+Qwen3-8B,kok,ana-kok-018,v2,False,False,kor|id|ordan,3.0
+Qwen3-8B,kok,ana-kok-019,v1,False,False,sa|had|an,3.3333333333333335
+Qwen3-8B,kok,ana-kok-019,v2,False,False,tat|b|ik|att|an,4.0
+Qwen3-8B,kok,ana-kok-020,v1,False,False,c|eph|eden,3.6666666666666665
+Qwen3-8B,kok,ana-kok-020,v2,False,False,k|ış|lad|an,4.0
+Qwen3-8B,kok,ana-kok-021,v1,False,False,toplantı|dan,3.0
+Qwen3-8B,kok,ana-kok-021,v2,False,False,f|uard|an,3.3333333333333335
+Qwen3-8B,kok,ana-kok-025,v1,False,False,mü|z|eye,3.0
+Qwen3-8B,kok,ana-kok-025,v2,False,False,k|üt|ü|phan|eye,3.5
+Qwen3-8B,kok,ana-kok-026,v1,False,False,ma|ğ|az|aya,3.0
+Qwen3-8B,kok,ana-kok-026,v2,False,False,fab|rik|aya,2.75
+Qwen3-8B,kok,ana-kok-034,v1,False,False,mer|ke|ze,3.6666666666666665
+Qwen3-8B,kok,ana-kok-034,v2,False,False,ş|ub|eye,3.6666666666666665
+Qwen3-8B,kok,ana-kok-035,v1,False,False,ok|ula,3.5
+Qwen3-8B,kok,ana-kok-035,v2,False,False,d|ers|han|eye,4.0
+Qwen3-8B,kok,ana-kok-036,v1,False,False,il|ç|eye,3.5
+Qwen3-8B,kok,ana-kok-036,v2,False,False,mah|alley|e,3.5
+Qwen3-8B,kok,ana-kok-040,v1,False,False,bölge|ye,2.25
+Qwen3-8B,kok,ana-kok-040,v2,False,False,ad|aya,2.25
+Qwen3-8B,kok,ana-kok-041,v1,False,False,kas|ab|aya,2.25
+Qwen3-8B,kok,ana-kok-041,v2,False,False,v|adi|ye,2.25
+Qwen3-8B,kok,ana-kok-042,v1,False,False,sını|ra,3.3333333333333335
+Qwen3-8B,kok,ana-kok-042,v2,False,False,lim|ana,3.3333333333333335
+Qwen3-8B,kok,ana-kok-043,v1,False,False,kab|ul| ed|ild|i,2.6
+Qwen3-8B,kok,ana-kok-043,v2,False,False,redd|ed|ild|i,3.0
+Qwen3-8B,kok,ana-kok-044,v1,False,False,on|ay|landı,3.3333333333333335
+Qwen3-8B,kok,ana-kok-044,v2,False,False,redd|ed|ild|i,3.6666666666666665
+Qwen3-8B,kok,ana-kok-045,v1,False,False,kab|ul| ed|ild|i,2.5
+Qwen3-8B,kok,ana-kok-045,v2,False,False,redd|ed|ild|i,2.8
+Qwen3-8B,kok,ana-kok-050,v1,False,False,öd|endi,1.75
+Qwen3-8B,kok,ana-kok-050,v2,False,False,artır|ıldı,1.75
+Qwen3-8B,kok,ana-kok-052,v1,False,False,aç|ıldı,2.5
+Qwen3-8B,kok,ana-kok-052,v2,False,False,k|apat|ıldı,2.75
+Qwen3-8B,kok,ana-kok-053,v1,False,False,aç|ıldı,2.3333333333333335
+Qwen3-8B,kok,ana-kok-053,v2,False,False,k|apat|ıldı,2.6666666666666665
+Qwen3-8B,kok,ana-kok-054,v1,False,False,aç|ıldı,2.25
+Qwen3-8B,kok,ana-kok-054,v2,False,False,k|apat|ıldı,2.5
+Qwen3-8B,kok,ana-kok-064,v1,False,False,on|ay|landı,2.75
+Qwen3-8B,kok,ana-kok-064,v2,False,False,redd|ed|ild|i,3.0
+Qwen3-8B,kok,ana-kok-065,v1,False,False,kab|ul| ed|ild|i,3.25
+Qwen3-8B,kok,ana-kok-065,v2,False,False,redd|ed|ild|i,4.0
+Qwen3-8B,kok,ana-kok-066,v1,False,False,on|ay|landı,3.0
+Qwen3-8B,kok,ana-kok-066,v2,False,False,ger|i| çev|r|ild|i,3.0
+Qwen3-8B,hal_eki,ana-hal-163,v1,False,False,dev|lete,3.0
+Qwen3-8B,hal_eki,ana-hal-163,v2,True,True,dev|let|ten,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-164,v1,True,True,val|i|ye,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-164,v2,False,False,valid|en,2.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-166,v1,False,False,or|mana,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-166,v2,False,False,or|mand|an,3.0
+Qwen3-8B,hal_eki,ana-hal-167,v1,True,True,park|a,2.5
+Qwen3-8B,hal_eki,ana-hal-167,v2,True,True,park|tan,2.5
+Qwen3-8B,hal_eki,ana-hal-168,v1,False,False,ad|aya,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-168,v2,False,False,ad|adan,2.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-169,v1,False,False,o|tele,3.0
+Qwen3-8B,hal_eki,ana-hal-169,v2,False,False,ot|elden,3.0
+Qwen3-8B,hal_eki,ana-hal-170,v1,False,False,pans|iy|ona,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-170,v2,False,False,pans|iy|ond|an,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-171,v1,False,False,k|ampa,3.0
+Qwen3-8B,hal_eki,ana-hal-171,v2,False,False,kam|pt|an,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-175,v1,True,True,k|ıy|ı|ya,4.0
+Qwen3-8B,hal_eki,ana-hal-175,v2,True,True,k|ıy|ı|dan,4.0
+Qwen3-8B,hal_eki,ana-hal-178,v1,False,False,mer|aya,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-178,v2,False,False,mer|adan,3.3333333333333335
+Qwen3-8B,hal_eki,ana-hal-179,v1,False,False,yay|lay|a,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-179,v2,False,False,yay|lad|an,3.6666666666666665
+Qwen3-8B,hal_eki,ana-hal-180,v1,False,False,ah|ı|ra,3.0
+Qwen3-8B,hal_eki,ana-hal-180,v2,False,False,ah|ı|rd|an,3.3333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-088,v1,False,False,on|ay|landı,3.3333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-088,v2,True,False,on|ay|lan|mad|ı,4.0
+Qwen3-8B,olumsuzluk,ana-olm-089,v1,False,False,on|ay|landı,3.2
+Qwen3-8B,olumsuzluk,ana-olm-089,v2,True,False,on|ay|lan|mad|ı,3.6
+Qwen3-8B,olumsuzluk,ana-olm-090,v1,False,False,on|ay|landı,2.25
+Qwen3-8B,olumsuzluk,ana-olm-090,v2,True,False,on|ay|lan|mad|ı,2.75
+Qwen3-8B,olumsuzluk,ana-olm-091,v1,False,False,tes|lim| ed|ilmiş,2.5
+Qwen3-8B,olumsuzluk,ana-olm-091,v2,False,False,tes|lim| ed|ilm|emi|ş,3.0
+Qwen3-8B,olumsuzluk,ana-olm-092,v1,False,False,tes|lim| ed|ilmiş,2.5
+Qwen3-8B,olumsuzluk,ana-olm-092,v2,False,False,tes|lim| ed|ilm|emi|ş,3.0
+Qwen3-8B,olumsuzluk,ana-olm-093,v1,False,False,tes|lim| ed|ilmiş,2.25
+Qwen3-8B,olumsuzluk,ana-olm-093,v2,False,False,tes|lim| ed|ilm|emi|ş,2.75
+Qwen3-8B,olumsuzluk,ana-olm-094,v1,True,True,u|yg|ulan|acak,2.4
+Qwen3-8B,olumsuzluk,ana-olm-094,v2,True,False,u|yg|ulan|may|acak,2.6
+Qwen3-8B,olumsuzluk,ana-olm-095,v1,True,True,u|yg|ulan|acak,3.25
+Qwen3-8B,olumsuzluk,ana-olm-095,v2,True,False,u|yg|ulan|may|acak,3.5
+Qwen3-8B,olumsuzluk,ana-olm-096,v1,True,True,u|yg|ulan|acak,3.0
+Qwen3-8B,olumsuzluk,ana-olm-096,v2,True,False,u|yg|ulan|may|acak,3.25
+Qwen3-8B,olumsuzluk,ana-olm-097,v1,True,True,den|et|len|iyor,3.0
+Qwen3-8B,olumsuzluk,ana-olm-097,v2,True,False,den|et|len|mi|yor,3.25
+Qwen3-8B,olumsuzluk,ana-olm-098,v1,True,True,den|et|len|iyor,2.8
+Qwen3-8B,olumsuzluk,ana-olm-098,v2,True,False,den|et|len|mi|yor,3.0
+Qwen3-8B,olumsuzluk,ana-olm-099,v1,True,True,den|et|len|iyor,3.3333333333333335
+Qwen3-8B,olumsuzluk,ana-olm-099,v2,True,False,den|et|len|mi|yor,3.6666666666666665
+Qwen3-8B,olumsuzluk,ana-olm-100,v1,True,True,kab|ul| ed|il|ir,3.0
+Qwen3-8B,olumsuzluk,ana-olm-100,v2,True,True,kab|ul| ed|il|mez,3.0
+Qwen3-8B,olumsuzluk,ana-olm-101,v1,True,True,kab|ul| ed|il|ir,3.0
+Qwen3-8B,olumsuzluk,ana-olm-101,v2,True,True,kab|ul| ed|il|mez,3.0
+Qwen3-8B,olumsuzluk,ana-olm-102,v1,True,True,kab|ul| ed|il|ir,2.8
+Qwen3-8B,olumsuzluk,ana-olm-102,v2,True,True,kab|ul| ed|il|mez,2.8
+Qwen3-8B,kok,ana-kok-067,v1,False,False,kö|ye,2.0
+Qwen3-8B,kok,ana-kok-067,v2,False,False,il|ç|eye,2.25
+Qwen3-8B,kok,ana-kok-068,v1,False,False,fab|rik|aya,2.75
+Qwen3-8B,kok,ana-kok-068,v2,False,False,lim|ana,2.5
+Qwen3-8B,kok,ana-kok-069,v1,False,False,be|led|iy|eye,3.5
+Qwen3-8B,kok,ana-kok-069,v2,False,False,ad|li|y|eye,3.5
+Qwen3-8B,kok,ana-kok-070,v1,True,False,ert|el|endi,3.25
+Qwen3-8B,kok,ana-kok-070,v2,False,False,ipt|al| ed|ild|i,2.8
+Qwen3-8B,kok,ana-kok-071,v1,True,False,ert|el|endi,3.0
+Qwen3-8B,kok,ana-kok-071,v2,False,False,ipt|al| ed|ild|i,2.6
+Qwen3-8B,kok,ana-kok-072,v1,False,False,im|z|aland|ı,2.75
+Qwen3-8B,kok,ana-kok-072,v2,False,False,f|esh|ed|ild|i,3.0
+Llama-3.1-8B,hal_eki,ana-hal-016,v1,False,False,lim|ana,1.75
+Llama-3.1-8B,hal_eki,ana-hal-016,v2,False,False,lim|andan,1.75
+Llama-3.1-8B,hal_eki,ana-hal-017,v1,False,False,mah|kem|eye,2.4
+Llama-3.1-8B,hal_eki,ana-hal-017,v2,False,False,mah|kem|eden,2.4
+Llama-3.1-8B,hal_eki,ana-hal-018,v1,False,False,kış|lay|a,2.5
+Llama-3.1-8B,hal_eki,ana-hal-018,v2,False,False,kış|lad|an,2.5
+Llama-3.1-8B,hal_eki,ana-hal-034,v1,False,False,hav|u|za,3.0
+Llama-3.1-8B,hal_eki,ana-hal-034,v2,True,True,hav|uz|dan,3.0
+Llama-3.1-8B,hal_eki,ana-hal-035,v1,False,False,sil|oya,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-035,v2,False,False,sil|od|an,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-036,v1,True,True,tank|a,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-036,v2,True,True,tank|tan,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-047,v1,False,False,per|ona,3.0
+Llama-3.1-8B,hal_eki,ana-hal-047,v2,False,False,per|ond|an,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-048,v1,True,True,g|iri|ş|e,4.333333333333333
+Llama-3.1-8B,hal_eki,ana-hal-048,v2,True,True,g|iri|ş|ten,4.333333333333333
+Llama-3.1-8B,hal_eki,ana-hal-067,v1,False,False,gi|ş|ede,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-067,v2,False,False,gi|ş|eden,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-068,v1,False,False,mağ|az|ada,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-068,v2,False,False,mağ|az|adan,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-069,v1,False,False,b|ors|ada,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-069,v2,False,False,b|ors|adan,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-085,v1,False,False,gar|aja,2.25
+Llama-3.1-8B,hal_eki,ana-hal-085,v2,True,True,gar|aj|da,2.5
+Llama-3.1-8B,hal_eki,ana-hal-086,v1,True,True,o|top|ark|a,2.5
+Llama-3.1-8B,hal_eki,ana-hal-086,v2,True,True,o|top|ark|ta,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-001,v1,False,False,kabul| edildi,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-001,v2,True,True,kabul| edil|medi,2.75
+Llama-3.1-8B,olumsuzluk,ana-olm-002,v1,False,False,kabul| edildi,2.1666666666666665
+Llama-3.1-8B,olumsuzluk,ana-olm-002,v2,True,True,kabul| edil|medi,2.3333333333333335
+Llama-3.1-8B,olumsuzluk,ana-olm-003,v1,False,False,kabul| edildi,1.5
+Llama-3.1-8B,olumsuzluk,ana-olm-003,v2,True,True,kabul| edil|medi,1.6666666666666667
+Llama-3.1-8B,olumsuzluk,ana-olm-028,v1,True,True,yen|ilen|miş,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-028,v2,True,True,yen|ilen|memiş,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-029,v1,True,True,yen|ilen|miş,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-029,v2,True,True,yen|ilen|memiş,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-030,v1,True,True,yen|ilen|miş,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-030,v2,True,True,yen|ilen|memiş,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-040,v1,False,False,kapat|ılacak,1.75
+Llama-3.1-8B,olumsuzluk,ana-olm-040,v2,False,False,kapat|ı|lm|ayacak,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-041,v1,False,False,kapat|ılacak,1.75
+Llama-3.1-8B,olumsuzluk,ana-olm-041,v2,False,False,kapat|ı|lm|ayacak,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-042,v1,False,False,kapat|ılacak,1.5
+Llama-3.1-8B,olumsuzluk,ana-olm-042,v2,False,False,kapat|ı|lm|ayacak,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-049,v1,True,True,uygulan|ıyor,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-049,v2,True,True,uygulan|mıyor,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-050,v1,True,True,uygulan|ıyor,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-050,v2,True,True,uygulan|mıyor,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-051,v1,True,True,uygulan|ıyor,1.5
+Llama-3.1-8B,olumsuzluk,ana-olm-051,v2,True,True,uygulan|mıyor,1.5
+Llama-3.1-8B,olumsuzluk,ana-olm-073,v1,False,False,ücret|lendir|ilir,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-073,v2,True,True,ücret|lendir|il|mez,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-074,v1,False,False,ücret|lendir|ilir,2.75
+Llama-3.1-8B,olumsuzluk,ana-olm-074,v2,True,True,ücret|lendir|il|mez,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-075,v1,False,False,ücret|lendir|ilir,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-075,v2,True,True,ücret|lendir|il|mez,2.75
+Llama-3.1-8B,olumsuzluk,ana-olm-076,v2,True,True,hazır| değil,1.6
+Llama-3.1-8B,olumsuzluk,ana-olm-077,v2,True,True,hazır| değil,1.6
+Llama-3.1-8B,olumsuzluk,ana-olm-078,v2,True,True,hazır| değil,2.6
+Llama-3.1-8B,yokluk_eki,ana-yok-007,v1,True,True,ücret|li,2.0
+Llama-3.1-8B,yokluk_eki,ana-yok-007,v2,False,False,ücretsiz,1.75
+Llama-3.1-8B,yokluk_eki,ana-yok-008,v1,True,True,ücret|li,2.5
+Llama-3.1-8B,yokluk_eki,ana-yok-008,v2,False,False,ücretsiz,2.25
+Llama-3.1-8B,yokluk_eki,ana-yok-009,v1,True,True,ücret|li,2.0
+Llama-3.1-8B,yokluk_eki,ana-yok-009,v2,False,False,ücretsiz,1.75
+Llama-3.1-8B,yokluk_eki,ana-yok-016,v1,False,False,garant|ili,3.6666666666666665
+Llama-3.1-8B,yokluk_eki,ana-yok-016,v2,False,False,gar|antis|iz,4.0
+Llama-3.1-8B,yokluk_eki,ana-yok-017,v1,False,False,garant|ili,3.0
+Llama-3.1-8B,yokluk_eki,ana-yok-017,v2,False,False,gar|antis|iz,3.3333333333333335
+Llama-3.1-8B,yokluk_eki,ana-yok-018,v1,False,False,garant|ili,3.3333333333333335
+Llama-3.1-8B,yokluk_eki,ana-yok-018,v2,False,False,gar|antis|iz,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-091,v1,False,False,mer|ke|ze,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-091,v2,True,True,mer|ke|z|den,4.0
+Llama-3.1-8B,hal_eki,ana-hal-092,v1,False,False,ok|ula,3.0
+Llama-3.1-8B,hal_eki,ana-hal-092,v2,True,True,okul|dan,3.0
+Llama-3.1-8B,hal_eki,ana-hal-093,v1,False,False,ilç|eye,2.75
+Llama-3.1-8B,hal_eki,ana-hal-093,v2,False,False,ilç|eden,2.75
+Llama-3.1-8B,hal_eki,ana-hal-100,v1,False,False,hast|an|eye,2.0
+Llama-3.1-8B,hal_eki,ana-hal-100,v2,False,False,hast|an|eden,2.0
+Llama-3.1-8B,hal_eki,ana-hal-101,v1,False,False,ş|ub|eye,2.0
+Llama-3.1-8B,hal_eki,ana-hal-101,v2,False,False,ş|ub|eden,2.0
+Llama-3.1-8B,hal_eki,ana-hal-102,v1,False,False,tak|ıma,2.0
+Llama-3.1-8B,hal_eki,ana-hal-102,v2,False,False,tak|ı|md|an,2.5
+Llama-3.1-8B,hal_eki,ana-hal-106,v1,False,False,küt|ü|phan|eye,3.5
+Llama-3.1-8B,hal_eki,ana-hal-106,v2,False,False,küt|ü|phan|eden,3.5
+Llama-3.1-8B,hal_eki,ana-hal-108,v1,False,False,galer|iye,3.0
+Llama-3.1-8B,hal_eki,ana-hal-108,v2,False,False,galer|iden,3.0
+Llama-3.1-8B,hal_eki,ana-hal-112,v1,False,False,st|ü|dy|oya,2.75
+Llama-3.1-8B,hal_eki,ana-hal-112,v2,False,False,st|ü|dy|od|an,3.0
+Llama-3.1-8B,hal_eki,ana-hal-113,v1,False,False,mer|ke|ze,2.25
+Llama-3.1-8B,hal_eki,ana-hal-113,v2,True,True,mer|ke|z|den,2.5
+Llama-3.1-8B,hal_eki,ana-hal-114,v1,False,False,sal|ona,1.75
+Llama-3.1-8B,hal_eki,ana-hal-114,v2,False,False,sal|ond|an,2.0
+Llama-3.1-8B,hal_eki,ana-hal-118,v1,False,False,rev|ire,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-118,v2,False,False,rev|ird|en,3.0
+Llama-3.1-8B,hal_eki,ana-hal-119,v1,False,False,bar|aja,2.0
+Llama-3.1-8B,hal_eki,ana-hal-119,v2,True,True,bar|aj|dan,2.25
+Llama-3.1-8B,hal_eki,ana-hal-120,v1,False,False,ar|ş|ive,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-120,v2,True,True,arşiv|den,2.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-121,v1,False,False,müz|eye,2.25
+Llama-3.1-8B,hal_eki,ana-hal-121,v2,False,False,müz|eden,2.25
+Llama-3.1-8B,hal_eki,ana-hal-133,v1,False,False,sun|uc|uya,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-133,v2,False,False,sun|uc|ud|an,4.0
+Llama-3.1-8B,hal_eki,ana-hal-134,v1,False,False,bil|gis|ay|ara,4.666666666666667
+Llama-3.1-8B,hal_eki,ana-hal-134,v2,False,False,bil|gis|ay|ard|an,5.0
+Llama-3.1-8B,hal_eki,ana-hal-135,v1,False,False,dis|ke,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-135,v2,True,True,disk|ten,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-136,v1,False,False,hav|u|za,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-136,v2,True,True,hav|uz|dan,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-137,v1,False,False,r|af|iner|iye,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-137,v2,False,False,r|af|iner|iden,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-142,v1,True,True,bod|rum|a,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-142,v2,True,True,bod|rum|dan,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-143,v1,False,False,bas|ına,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-143,v2,False,False,bas|ından,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-144,v1,False,False,kor|id|ora,3.0
+Llama-3.1-8B,hal_eki,ana-hal-144,v2,False,False,kor|id|ordan,3.0
+Llama-3.1-8B,hal_eki,ana-hal-154,v1,False,False,meydana,3.0
+Llama-3.1-8B,hal_eki,ana-hal-154,v2,False,False,me|yd|andan,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-155,v1,False,False,kamp|ü|se,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-155,v2,False,False,kamp|ü|sten,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-156,v1,False,False,lim|ana,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-156,v2,False,False,lim|andan,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-157,v1,False,False,or|mana,3.0
+Llama-3.1-8B,hal_eki,ana-hal-157,v2,False,False,or|mand|an,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-158,v1,False,False,k|ente,3.0
+Llama-3.1-8B,hal_eki,ana-hal-158,v2,True,True,kent|ten,3.0
+Llama-3.1-8B,hal_eki,ana-hal-159,v1,False,False,kö|ye,3.0
+Llama-3.1-8B,hal_eki,ana-hal-159,v2,True,True,köy|den,3.0
+Llama-3.1-8B,kok,ana-kok-010,v1,False,False,kamp|ü|se,3.0
+Llama-3.1-8B,kok,ana-kok-010,v2,False,False,bin|aya,2.75
+Llama-3.1-8B,kok,ana-kok-011,v1,False,False,bod|rum|a,3.0
+Llama-3.1-8B,kok,ana-kok-011,v2,False,False,gar|aja,2.75
+Llama-3.1-8B,kok,ana-kok-012,v1,False,False,kil|ere,2.75
+Llama-3.1-8B,kok,ana-kok-012,v2,False,False,dep|oya,2.75
+Llama-3.1-8B,kok,ana-kok-013,v1,False,False,hang|ard|an,3.25
+Llama-3.1-8B,kok,ana-kok-013,v2,False,False,gar|aj|dan,3.25
+Llama-3.1-8B,kok,ana-kok-014,v1,False,False,sun|uc|ud|an,3.25
+Llama-3.1-8B,kok,ana-kok-014,v2,False,False,arşiv|den,2.75
+Llama-3.1-8B,kok,ana-kok-015,v1,False,False,tank|tan,3.0
+Llama-3.1-8B,kok,ana-kok-015,v2,False,False,k|uy|ud|an,3.6666666666666665
+Llama-3.1-8B,kok,ana-kok-016,v1,False,False,gem|iden,2.25
+Llama-3.1-8B,kok,ana-kok-016,v2,False,False,trend|en,2.25
+Llama-3.1-8B,kok,ana-kok-017,v1,False,False,kam|pt|an,2.75
+Llama-3.1-8B,kok,ana-kok-017,v2,False,False,y|ur|tt|an,3.0
+Llama-3.1-8B,kok,ana-kok-018,v1,False,False,bah|ç|eden,2.5
+Llama-3.1-8B,kok,ana-kok-018,v2,False,False,kor|id|ordan,2.5
+Llama-3.1-8B,kok,ana-kok-019,v1,False,False,sa|had|an,2.3333333333333335
+Llama-3.1-8B,kok,ana-kok-019,v2,False,False,tat|b|ik|att|an,3.0
+Llama-3.1-8B,kok,ana-kok-020,v1,False,False,c|eph|eden,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-020,v2,False,False,kış|lad|an,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-021,v1,False,False,to|plant|ı|dan,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-021,v2,False,False,f|uard|an,2.3333333333333335
+Llama-3.1-8B,kok,ana-kok-025,v1,False,False,müz|eye,2.25
+Llama-3.1-8B,kok,ana-kok-025,v2,False,False,küt|ü|phan|eye,2.75
+Llama-3.1-8B,kok,ana-kok-026,v1,False,False,mağ|az|aya,2.25
+Llama-3.1-8B,kok,ana-kok-026,v2,False,False,fab|rik|aya,2.25
+Llama-3.1-8B,kok,ana-kok-034,v1,False,False,mer|ke|ze,3.6666666666666665
+Llama-3.1-8B,kok,ana-kok-034,v2,False,False,ş|ub|eye,3.6666666666666665
+Llama-3.1-8B,kok,ana-kok-035,v1,False,False,ok|ula,3.0
+Llama-3.1-8B,kok,ana-kok-035,v2,False,False,ders|han|eye,3.25
+Llama-3.1-8B,kok,ana-kok-036,v1,False,False,ilç|eye,2.75
+Llama-3.1-8B,kok,ana-kok-036,v2,False,False,mah|alley|e,3.0
+Llama-3.1-8B,kok,ana-kok-040,v1,False,False,bölge|ye,2.25
+Llama-3.1-8B,kok,ana-kok-040,v2,False,False,ad|aya,2.25
+Llama-3.1-8B,kok,ana-kok-041,v1,False,False,kas|ab|aya,2.25
+Llama-3.1-8B,kok,ana-kok-041,v2,False,False,v|adi|ye,2.25
+Llama-3.1-8B,kok,ana-kok-042,v1,False,False,s|ını|ra,3.0
+Llama-3.1-8B,kok,ana-kok-042,v2,False,False,lim|ana,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-043,v1,False,False,kabul| edildi,1.8
+Llama-3.1-8B,kok,ana-kok-043,v2,False,False,redd|ed|ildi,2.5
+Llama-3.1-8B,kok,ana-kok-044,v1,False,False,onay|landı,3.0
+Llama-3.1-8B,kok,ana-kok-044,v2,False,False,redd|ed|ildi,3.3333333333333335
+Llama-3.1-8B,kok,ana-kok-045,v1,False,False,kabul| edildi,1.5
+Llama-3.1-8B,kok,ana-kok-045,v2,False,False,redd|ed|ildi,2.0
+Llama-3.1-8B,kok,ana-kok-050,v1,False,False,ö|d|endi,2.0
+Llama-3.1-8B,kok,ana-kok-050,v2,False,False,art|ırı|ld|ı,2.25
+Llama-3.1-8B,kok,ana-kok-052,v1,False,False,açı|ld|ı,2.0
+Llama-3.1-8B,kok,ana-kok-052,v2,False,False,kapat|ı|ld|ı,2.25
+Llama-3.1-8B,kok,ana-kok-053,v1,False,False,açı|ld|ı,2.3333333333333335
+Llama-3.1-8B,kok,ana-kok-053,v2,False,False,kapat|ı|ld|ı,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-054,v1,False,False,açı|ld|ı,2.0
+Llama-3.1-8B,kok,ana-kok-054,v2,False,False,kapat|ı|ld|ı,2.25
+Llama-3.1-8B,kok,ana-kok-064,v1,False,False,onay|landı,2.25
+Llama-3.1-8B,kok,ana-kok-064,v2,False,False,redd|ed|ildi,2.5
+Llama-3.1-8B,kok,ana-kok-065,v1,False,False,kabul| edildi,2.0
+Llama-3.1-8B,kok,ana-kok-065,v2,False,False,redd|ed|ildi,3.0
+Llama-3.1-8B,kok,ana-kok-066,v1,False,False,onay|landı,2.6666666666666665
+Llama-3.1-8B,kok,ana-kok-066,v2,False,False,geri| çevr|ildi,2.25
+Llama-3.1-8B,hal_eki,ana-hal-163,v1,False,False,dev|lete,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-163,v2,True,True,devlet|ten,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-164,v1,False,False,val|iye,2.0
+Llama-3.1-8B,hal_eki,ana-hal-164,v2,False,False,valid|en,2.0
+Llama-3.1-8B,hal_eki,ana-hal-166,v1,False,False,or|mana,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-166,v2,False,False,or|mand|an,3.0
+Llama-3.1-8B,hal_eki,ana-hal-167,v1,True,True,park|a,2.5
+Llama-3.1-8B,hal_eki,ana-hal-167,v2,True,True,park|tan,2.5
+Llama-3.1-8B,hal_eki,ana-hal-168,v1,False,False,ad|aya,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-168,v2,False,False,ad|adan,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-169,v1,False,False,o|tele,2.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-169,v2,False,False,ot|elden,2.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-170,v1,False,False,pans|iy|ona,2.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-170,v2,False,False,pans|iy|ond|an,3.0
+Llama-3.1-8B,hal_eki,ana-hal-171,v1,False,False,k|ampa,3.0
+Llama-3.1-8B,hal_eki,ana-hal-171,v2,False,False,kam|pt|an,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-175,v1,True,True,kıy|ı|ya,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-175,v2,True,True,kıy|ı|dan,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-178,v1,False,False,mer|aya,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-178,v2,False,False,mer|adan,3.6666666666666665
+Llama-3.1-8B,hal_eki,ana-hal-179,v1,False,False,yay|lay|a,4.0
+Llama-3.1-8B,hal_eki,ana-hal-179,v2,False,False,yay|lad|an,4.0
+Llama-3.1-8B,hal_eki,ana-hal-180,v1,False,False,ah|ı|ra,3.3333333333333335
+Llama-3.1-8B,hal_eki,ana-hal-180,v2,False,False,ah|ı|rd|an,3.6666666666666665
+Llama-3.1-8B,olumsuzluk,ana-olm-088,v1,False,False,onay|landı,3.3333333333333335
+Llama-3.1-8B,olumsuzluk,ana-olm-088,v2,True,True,onay|lan|madı,3.6666666666666665
+Llama-3.1-8B,olumsuzluk,ana-olm-089,v1,False,False,onay|landı,2.4
+Llama-3.1-8B,olumsuzluk,ana-olm-089,v2,True,True,onay|lan|madı,2.6
+Llama-3.1-8B,olumsuzluk,ana-olm-090,v1,False,False,onay|landı,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-090,v2,True,True,onay|lan|madı,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-091,v1,False,False,teslim| edilmiş,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-091,v2,False,False,teslim| edilm|emi|ş,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-092,v1,False,False,teslim| edilmiş,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-092,v2,False,False,teslim| edilm|emi|ş,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-093,v1,False,False,teslim| edilmiş,1.75
+Llama-3.1-8B,olumsuzluk,ana-olm-093,v2,False,False,teslim| edilm|emi|ş,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-094,v1,True,True,uygulan|acak,1.6
+Llama-3.1-8B,olumsuzluk,ana-olm-094,v2,True,True,uygulan|mayacak,1.6
+Llama-3.1-8B,olumsuzluk,ana-olm-095,v1,True,True,uygulan|acak,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-095,v2,True,True,uygulan|mayacak,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-096,v1,True,True,uygulan|acak,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-096,v2,True,True,uygulan|mayacak,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-097,v1,False,False,den|et|leniyor,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-097,v2,True,True,den|et|len|miyor,2.75
+Llama-3.1-8B,olumsuzluk,ana-olm-098,v1,False,False,den|et|leniyor,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-098,v2,True,True,den|et|len|miyor,2.2
+Llama-3.1-8B,olumsuzluk,ana-olm-099,v1,False,False,den|et|leniyor,2.6666666666666665
+Llama-3.1-8B,olumsuzluk,ana-olm-099,v2,True,True,den|et|len|miyor,3.0
+Llama-3.1-8B,olumsuzluk,ana-olm-100,v1,False,False,kabul| edilir,2.25
+Llama-3.1-8B,olumsuzluk,ana-olm-100,v2,True,True,kabul| edil|mez,2.5
+Llama-3.1-8B,olumsuzluk,ana-olm-101,v1,False,False,kabul| edilir,2.0
+Llama-3.1-8B,olumsuzluk,ana-olm-101,v2,True,True,kabul| edil|mez,2.2
+Llama-3.1-8B,olumsuzluk,ana-olm-102,v1,False,False,kabul| edilir,1.8
+Llama-3.1-8B,olumsuzluk,ana-olm-102,v2,True,True,kabul| edil|mez,2.0
+Llama-3.1-8B,kok,ana-kok-067,v1,False,False,kö|ye,2.0
+Llama-3.1-8B,kok,ana-kok-067,v2,False,False,ilç|eye,2.0
+Llama-3.1-8B,kok,ana-kok-068,v1,False,False,fab|rik|aya,2.25
+Llama-3.1-8B,kok,ana-kok-068,v2,False,False,lim|ana,2.0
+Llama-3.1-8B,kok,ana-kok-069,v1,False,False,beled|iy|eye,3.0
+Llama-3.1-8B,kok,ana-kok-069,v2,False,False,ad|li|y|eye,3.25
+Llama-3.1-8B,kok,ana-kok-070,v1,True,False,ert|el|endi,2.5
+Llama-3.1-8B,kok,ana-kok-070,v2,False,False,ipt|al| edildi,1.8
+Llama-3.1-8B,kok,ana-kok-071,v1,True,False,ert|el|endi,2.25
+Llama-3.1-8B,kok,ana-kok-071,v2,False,False,ipt|al| edildi,1.6
+Llama-3.1-8B,kok,ana-kok-072,v1,False,False,imz|aland|ı,2.0
+Llama-3.1-8B,kok,ana-kok-072,v2,False,False,f|esh|ed|ildi,2.25
+Gemma-2-9B,hal_eki,ana-hal-016,v1,False,False,li|mana,2.0
+Gemma-2-9B,hal_eki,ana-hal-016,v2,False,False,li|mand|an,2.25
+Gemma-2-9B,hal_eki,ana-hal-017,v1,False,False,mah|ke|meye,2.4
+Gemma-2-9B,hal_eki,ana-hal-017,v2,False,False,mah|ke|meden,2.4
+Gemma-2-9B,hal_eki,ana-hal-018,v1,False,False,kış|laya,2.25
+Gemma-2-9B,hal_eki,ana-hal-018,v2,False,False,kış|lad|an,2.5
+Gemma-2-9B,hal_eki,ana-hal-034,v1,False,False,ha|vu|za,2.5
+Gemma-2-9B,hal_eki,ana-hal-034,v2,True,True,hav|uz|dan,2.5
+Gemma-2-9B,hal_eki,ana-hal-035,v1,False,False,sil|oya,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-035,v2,False,False,sil|odan,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-036,v1,False,False,tan|ka,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-036,v2,True,True,tank|tan,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-047,v1,False,False,per|ona,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-047,v2,False,False,per|ond|an,3.0
+Gemma-2-9B,hal_eki,ana-hal-048,v1,False,False,giri|şe,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-048,v2,True,True,giriş|ten,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-067,v1,False,False,gi|ş|ede,3.0
+Gemma-2-9B,hal_eki,ana-hal-067,v2,False,False,gi|ş|eden,3.0
+Gemma-2-9B,hal_eki,ana-hal-068,v1,False,False,ma|ğaz|ada,3.0
+Gemma-2-9B,hal_eki,ana-hal-068,v2,False,False,ma|ğaz|adan,3.0
+Gemma-2-9B,hal_eki,ana-hal-069,v1,False,False,bors|ada,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-069,v2,False,False,bors|adan,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-085,v1,False,False,gar|aja,2.25
+Gemma-2-9B,hal_eki,ana-hal-085,v2,True,True,gar|aj|da,2.5
+Gemma-2-9B,hal_eki,ana-hal-086,v1,False,False,oto|parka,2.0
+Gemma-2-9B,hal_eki,ana-hal-086,v2,True,True,oto|park|ta,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-001,v1,False,False,kabul| edildi,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-001,v2,True,True,kabul| edil|medi,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-002,v1,False,False,kabul| edildi,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-002,v2,True,True,kabul| edil|medi,2.1666666666666665
+Gemma-2-9B,olumsuzluk,ana-olm-003,v1,False,False,kabul| edildi,1.6666666666666667
+Gemma-2-9B,olumsuzluk,ana-olm-003,v2,True,True,kabul| edil|medi,1.8333333333333333
+Gemma-2-9B,olumsuzluk,ana-olm-028,v1,True,True,yen|ilen|miş,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-028,v2,True,False,yen|ilen|me|miş,3.3333333333333335
+Gemma-2-9B,olumsuzluk,ana-olm-029,v1,True,True,yen|ilen|miş,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-029,v2,True,False,yen|ilen|me|miş,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-030,v1,True,True,yen|ilen|miş,2.6666666666666665
+Gemma-2-9B,olumsuzluk,ana-olm-030,v2,True,False,yen|ilen|me|miş,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-040,v1,False,False,kapat|ılacak,1.75
+Gemma-2-9B,olumsuzluk,ana-olm-040,v2,True,True,kapat|ıl|mayacak,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-041,v1,False,False,kapat|ılacak,1.75
+Gemma-2-9B,olumsuzluk,ana-olm-041,v2,True,True,kapat|ıl|mayacak,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-042,v1,False,False,kapat|ılacak,1.75
+Gemma-2-9B,olumsuzluk,ana-olm-042,v2,True,True,kapat|ıl|mayacak,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-049,v1,True,True,uy|gulan|ıyor,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-049,v2,True,False,uy|gulan|m|ıyor,2.75
+Gemma-2-9B,olumsuzluk,ana-olm-050,v1,True,True,uy|gulan|ıyor,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-050,v2,True,False,uy|gulan|m|ıyor,3.25
+Gemma-2-9B,olumsuzluk,ana-olm-051,v1,True,True,uy|gulan|ıyor,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-051,v2,True,False,uy|gulan|m|ıyor,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-073,v1,False,False,ücret|len|diri|lir,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-073,v2,True,True,ücret|lendi|ril|mez,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-074,v1,False,False,ücret|len|diri|lir,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-074,v2,True,True,ücret|lendi|ril|mez,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-075,v1,False,False,ücret|len|diri|lir,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-075,v2,True,True,ücret|lendi|ril|mez,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-076,v2,True,True,hazır| değil,1.6
+Gemma-2-9B,olumsuzluk,ana-olm-077,v2,True,True,hazır| değil,1.4
+Gemma-2-9B,olumsuzluk,ana-olm-078,v2,True,True,hazır| değil,2.4
+Gemma-2-9B,yokluk_eki,ana-yok-007,v1,True,True,ücret|li,2.0
+Gemma-2-9B,yokluk_eki,ana-yok-007,v2,False,False,ücretsiz,1.75
+Gemma-2-9B,yokluk_eki,ana-yok-008,v1,True,True,ücret|li,2.25
+Gemma-2-9B,yokluk_eki,ana-yok-008,v2,False,False,ücretsiz,2.0
+Gemma-2-9B,yokluk_eki,ana-yok-009,v1,True,True,ücret|li,2.0
+Gemma-2-9B,yokluk_eki,ana-yok-009,v2,False,False,ücretsiz,1.75
+Gemma-2-9B,yokluk_eki,ana-yok-016,v1,True,True,garanti|li,2.6666666666666665
+Gemma-2-9B,yokluk_eki,ana-yok-016,v2,True,True,garanti|siz,2.6666666666666665
+Gemma-2-9B,yokluk_eki,ana-yok-017,v1,True,True,garanti|li,2.3333333333333335
+Gemma-2-9B,yokluk_eki,ana-yok-017,v2,True,True,garanti|siz,2.3333333333333335
+Gemma-2-9B,yokluk_eki,ana-yok-018,v1,True,True,garanti|li,2.6666666666666665
+Gemma-2-9B,yokluk_eki,ana-yok-018,v2,True,True,garanti|siz,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-091,v1,False,False,merke|ze,3.0
+Gemma-2-9B,hal_eki,ana-hal-091,v2,True,True,merkez|den,3.0
+Gemma-2-9B,hal_eki,ana-hal-092,v1,False,False,oku|la,3.25
+Gemma-2-9B,hal_eki,ana-hal-092,v2,True,True,okul|dan,3.25
+Gemma-2-9B,hal_eki,ana-hal-093,v1,False,False,ilç|eye,2.75
+Gemma-2-9B,hal_eki,ana-hal-093,v2,False,False,ilç|eden,2.75
+Gemma-2-9B,hal_eki,ana-hal-100,v1,False,False,ha|stan|eye,1.75
+Gemma-2-9B,hal_eki,ana-hal-100,v2,False,False,ha|stan|eden,1.75
+Gemma-2-9B,hal_eki,ana-hal-101,v1,True,True,ş|ube|ye,2.0
+Gemma-2-9B,hal_eki,ana-hal-101,v2,False,False,ş|ub|eden,2.0
+Gemma-2-9B,hal_eki,ana-hal-102,v1,False,False,takı|ma,1.75
+Gemma-2-9B,hal_eki,ana-hal-102,v2,False,False,takı|mdan,1.75
+Gemma-2-9B,hal_eki,ana-hal-106,v1,False,False,k|ütü|phan|eye,3.5
+Gemma-2-9B,hal_eki,ana-hal-106,v2,False,False,k|ütü|phan|eden,3.5
+Gemma-2-9B,hal_eki,ana-hal-108,v1,True,True,galeri|ye,3.0
+Gemma-2-9B,hal_eki,ana-hal-108,v2,False,False,galer|iden,3.0
+Gemma-2-9B,hal_eki,ana-hal-112,v1,False,False,st|ü|dy|oya,2.75
+Gemma-2-9B,hal_eki,ana-hal-112,v2,False,False,st|ü|dy|odan,2.75
+Gemma-2-9B,hal_eki,ana-hal-113,v1,False,False,merke|ze,2.0
+Gemma-2-9B,hal_eki,ana-hal-113,v2,True,True,merkez|den,2.0
+Gemma-2-9B,hal_eki,ana-hal-114,v1,False,False,sal|ona,1.75
+Gemma-2-9B,hal_eki,ana-hal-114,v2,False,False,sal|ond|an,2.0
+Gemma-2-9B,hal_eki,ana-hal-118,v1,False,False,rev|ire,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-118,v2,True,True,re|vir|den,3.0
+Gemma-2-9B,hal_eki,ana-hal-119,v1,False,False,bar|aja,2.0
+Gemma-2-9B,hal_eki,ana-hal-119,v2,True,True,bar|aj|dan,2.25
+Gemma-2-9B,hal_eki,ana-hal-120,v1,False,False,ar|ş|ive,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-120,v2,True,True,arşiv|den,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-121,v1,True,True,mü|ze|ye,2.5
+Gemma-2-9B,hal_eki,ana-hal-121,v2,False,False,mü|zed|en,2.5
+Gemma-2-9B,hal_eki,ana-hal-133,v1,True,True,sun|ucu|ya,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-133,v2,False,False,sun|uc|udan,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-134,v1,False,False,bil|gis|ay|ara,4.0
+Gemma-2-9B,hal_eki,ana-hal-134,v2,False,False,bil|gis|ay|ardan,4.0
+Gemma-2-9B,hal_eki,ana-hal-135,v1,False,False,dis|ke,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-135,v2,True,True,disk|ten,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-136,v1,False,False,ha|vu|za,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-136,v2,True,True,hav|uz|dan,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-137,v1,True,True,ra|fin|eri|ye,3.0
+Gemma-2-9B,hal_eki,ana-hal-137,v2,False,False,ra|fin|er|iden,3.0
+Gemma-2-9B,hal_eki,ana-hal-142,v1,False,False,bod|ruma,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-142,v2,True,True,bod|rum|dan,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-143,v1,False,False,bas|ına,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-143,v2,False,False,bas|ından,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-144,v1,False,False,kor|idora,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-144,v2,False,False,kor|id|ordan,3.0
+Gemma-2-9B,hal_eki,ana-hal-154,v1,False,False,meyd|ana,3.0
+Gemma-2-9B,hal_eki,ana-hal-154,v2,False,False,meyd|andan,3.0
+Gemma-2-9B,hal_eki,ana-hal-155,v1,False,False,kamp|üse,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-155,v2,False,False,kamp|ü|sten,3.0
+Gemma-2-9B,hal_eki,ana-hal-156,v1,False,False,li|mana,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-156,v2,False,False,li|mand|an,3.0
+Gemma-2-9B,hal_eki,ana-hal-157,v1,False,False,or|mana,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-157,v2,False,False,or|mand|an,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-158,v1,False,False,k|ente,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-158,v2,True,True,kent|ten,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-159,v1,False,False,kö|ye,2.0
+Gemma-2-9B,hal_eki,ana-hal-159,v2,True,True,köy|den,2.0
+Gemma-2-9B,kok,ana-kok-010,v1,False,False,kamp|üse,2.75
+Gemma-2-9B,kok,ana-kok-010,v2,False,False,bin|aya,2.75
+Gemma-2-9B,kok,ana-kok-011,v1,False,False,bod|ruma,2.75
+Gemma-2-9B,kok,ana-kok-011,v2,False,False,gar|aja,2.75
+Gemma-2-9B,kok,ana-kok-012,v1,False,False,kil|ere,2.5
+Gemma-2-9B,kok,ana-kok-012,v2,False,False,depo|ya,2.5
+Gemma-2-9B,kok,ana-kok-013,v1,False,False,hang|ardan,2.5
+Gemma-2-9B,kok,ana-kok-013,v2,False,False,gar|aj|dan,2.75
+Gemma-2-9B,kok,ana-kok-014,v1,False,False,sun|uc|udan,2.75
+Gemma-2-9B,kok,ana-kok-014,v2,False,False,arşiv|den,2.5
+Gemma-2-9B,kok,ana-kok-015,v1,False,False,tank|tan,3.0
+Gemma-2-9B,kok,ana-kok-015,v2,False,False,kuy|udan,3.0
+Gemma-2-9B,kok,ana-kok-016,v1,False,False,gem|iden,2.25
+Gemma-2-9B,kok,ana-kok-016,v2,False,False,trend|en,2.25
+Gemma-2-9B,kok,ana-kok-017,v1,False,False,kam|pt|an,2.75
+Gemma-2-9B,kok,ana-kok-017,v2,False,False,y|ur|tt|an,3.0
+Gemma-2-9B,kok,ana-kok-018,v1,False,False,bahç|eden,2.25
+Gemma-2-9B,kok,ana-kok-018,v2,False,False,kor|id|ordan,2.5
+Gemma-2-9B,kok,ana-kok-019,v1,False,False,saha|dan,2.3333333333333335
+Gemma-2-9B,kok,ana-kok-019,v2,False,False,tat|bik|attan,2.6666666666666665
+Gemma-2-9B,kok,ana-kok-020,v1,False,False,cep|heden,2.6666666666666665
+Gemma-2-9B,kok,ana-kok-020,v2,False,False,kış|lad|an,3.0
+Gemma-2-9B,kok,ana-kok-021,v1,False,False,to|plant|ı|dan,3.0
+Gemma-2-9B,kok,ana-kok-021,v2,False,False,fu|ardan,2.3333333333333335
+Gemma-2-9B,kok,ana-kok-025,v1,False,False,mü|ze|ye,2.5
+Gemma-2-9B,kok,ana-kok-025,v2,False,False,k|ütü|phan|eye,2.75
+Gemma-2-9B,kok,ana-kok-026,v1,False,False,ma|ğaz|aya,2.5
+Gemma-2-9B,kok,ana-kok-026,v2,False,False,fabrik|aya,2.25
+Gemma-2-9B,kok,ana-kok-034,v1,False,False,merke|ze,3.0
+Gemma-2-9B,kok,ana-kok-034,v2,False,False,ş|ube|ye,3.3333333333333335
+Gemma-2-9B,kok,ana-kok-035,v1,False,False,oku|la,3.25
+Gemma-2-9B,kok,ana-kok-035,v2,False,False,ders|han|eye,3.5
+Gemma-2-9B,kok,ana-kok-036,v1,False,False,ilç|eye,2.75
+Gemma-2-9B,kok,ana-kok-036,v2,False,False,mahal|le|ye,3.0
+Gemma-2-9B,kok,ana-kok-040,v1,False,False,böl|ge|ye,2.5
+Gemma-2-9B,kok,ana-kok-040,v2,False,False,ad|aya,2.25
+Gemma-2-9B,kok,ana-kok-041,v1,False,False,kas|ab|aya,2.5
+Gemma-2-9B,kok,ana-kok-041,v2,False,False,va|diye,2.25
+Gemma-2-9B,kok,ana-kok-042,v1,False,False,sını|ra,3.0
+Gemma-2-9B,kok,ana-kok-042,v2,False,False,li|mana,3.0
+Gemma-2-9B,kok,ana-kok-043,v1,False,False,kabul| edildi,1.8
+Gemma-2-9B,kok,ana-kok-043,v2,False,False,red|ded|ildi,2.5
+Gemma-2-9B,kok,ana-kok-044,v1,False,False,on|ay|landı,3.3333333333333335
+Gemma-2-9B,kok,ana-kok-044,v2,False,False,red|ded|ildi,3.3333333333333335
+Gemma-2-9B,kok,ana-kok-045,v1,False,False,kabul| edildi,1.8333333333333333
+Gemma-2-9B,kok,ana-kok-045,v2,False,False,red|ded|ildi,2.4
+Gemma-2-9B,kok,ana-kok-050,v1,False,False,ö|den|di,1.75
+Gemma-2-9B,kok,ana-kok-050,v2,False,False,art|ır|ıldı,1.75
+Gemma-2-9B,kok,ana-kok-052,v1,False,False,aç|ıldı,1.75
+Gemma-2-9B,kok,ana-kok-052,v2,False,False,kapat|ıldı,1.75
+Gemma-2-9B,kok,ana-kok-053,v1,False,False,aç|ıldı,2.0
+Gemma-2-9B,kok,ana-kok-053,v2,False,False,kapat|ıldı,2.0
+Gemma-2-9B,kok,ana-kok-054,v1,False,False,aç|ıldı,1.75
+Gemma-2-9B,kok,ana-kok-054,v2,False,False,kapat|ıldı,1.75
+Gemma-2-9B,kok,ana-kok-064,v1,False,False,on|ay|landı,2.75
+Gemma-2-9B,kok,ana-kok-064,v2,False,False,red|ded|ildi,2.75
+Gemma-2-9B,kok,ana-kok-065,v1,False,False,kabul| edildi,2.25
+Gemma-2-9B,kok,ana-kok-065,v2,False,False,red|ded|ildi,3.3333333333333335
+Gemma-2-9B,kok,ana-kok-066,v1,False,False,on|ay|landı,3.0
+Gemma-2-9B,kok,ana-kok-066,v2,False,False,geri| çev|rildi,2.25
+Gemma-2-9B,hal_eki,ana-hal-163,v1,False,False,dev|lete,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-163,v2,False,False,dev|letten,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-164,v1,True,True,vali|ye,2.0
+Gemma-2-9B,hal_eki,ana-hal-164,v2,False,False,valid|en,2.0
+Gemma-2-9B,hal_eki,ana-hal-166,v1,False,False,or|mana,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-166,v2,False,False,or|mand|an,3.0
+Gemma-2-9B,hal_eki,ana-hal-167,v1,False,False,parka,2.0
+Gemma-2-9B,hal_eki,ana-hal-167,v2,False,False,par|ktan,2.25
+Gemma-2-9B,hal_eki,ana-hal-168,v1,False,False,ad|aya,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-168,v2,False,False,ad|adan,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-169,v1,False,False,o|tele,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-169,v2,False,False,ote|lden,2.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-170,v1,False,False,pan|siy|ona,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-170,v2,False,False,pan|siy|ond|an,3.0
+Gemma-2-9B,hal_eki,ana-hal-171,v1,False,False,kam|pa,2.6666666666666665
+Gemma-2-9B,hal_eki,ana-hal-171,v2,False,False,kam|pt|an,3.0
+Gemma-2-9B,hal_eki,ana-hal-175,v1,True,True,kı|yı|ya,4.0
+Gemma-2-9B,hal_eki,ana-hal-175,v2,True,True,kı|yı|dan,4.0
+Gemma-2-9B,hal_eki,ana-hal-178,v1,False,False,mer|aya,3.0
+Gemma-2-9B,hal_eki,ana-hal-178,v2,False,False,mer|adan,3.0
+Gemma-2-9B,hal_eki,ana-hal-179,v1,False,False,yay|laya,3.0
+Gemma-2-9B,hal_eki,ana-hal-179,v2,False,False,yay|lad|an,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-180,v1,False,False,ah|ı|ra,3.3333333333333335
+Gemma-2-9B,hal_eki,ana-hal-180,v2,False,False,ah|ı|rd|an,3.6666666666666665
+Gemma-2-9B,olumsuzluk,ana-olm-088,v1,False,False,on|ay|landı,4.0
+Gemma-2-9B,olumsuzluk,ana-olm-088,v2,True,True,on|ay|lan|madı,4.333333333333333
+Gemma-2-9B,olumsuzluk,ana-olm-089,v1,False,False,on|ay|landı,2.8
+Gemma-2-9B,olumsuzluk,ana-olm-089,v2,True,True,on|ay|lan|madı,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-090,v1,False,False,on|ay|landı,2.75
+Gemma-2-9B,olumsuzluk,ana-olm-090,v2,True,True,on|ay|lan|madı,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-091,v1,True,True,tes|lim| edil|miş,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-091,v2,True,False,tes|lim| edil|me|miş,2.75
+Gemma-2-9B,olumsuzluk,ana-olm-092,v1,True,True,tes|lim| edil|miş,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-092,v2,True,False,tes|lim| edil|me|miş,2.75
+Gemma-2-9B,olumsuzluk,ana-olm-093,v1,True,True,tes|lim| edil|miş,2.5
+Gemma-2-9B,olumsuzluk,ana-olm-093,v2,True,False,tes|lim| edil|me|miş,2.75
+Gemma-2-9B,olumsuzluk,ana-olm-094,v1,True,True,uy|gulan|acak,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-094,v2,True,True,uy|gulan|mayacak,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-095,v1,True,True,uy|gulan|acak,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-095,v2,True,True,uy|gulan|mayacak,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-096,v1,True,True,uy|gulan|acak,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-096,v2,True,True,uy|gulan|mayacak,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-097,v1,False,False,den|et|leni|yor,3.25
+Gemma-2-9B,olumsuzluk,ana-olm-097,v2,True,True,den|etlen|miyor,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-098,v1,False,False,den|et|leni|yor,2.4
+Gemma-2-9B,olumsuzluk,ana-olm-098,v2,True,True,den|etlen|miyor,2.2
+Gemma-2-9B,olumsuzluk,ana-olm-099,v1,False,False,den|et|leni|yor,3.3333333333333335
+Gemma-2-9B,olumsuzluk,ana-olm-099,v2,True,True,den|etlen|miyor,3.0
+Gemma-2-9B,olumsuzluk,ana-olm-100,v1,False,False,kabul| edilir,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-100,v2,True,True,kabul| edil|mez,2.25
+Gemma-2-9B,olumsuzluk,ana-olm-101,v1,False,False,kabul| edilir,2.0
+Gemma-2-9B,olumsuzluk,ana-olm-101,v2,True,True,kabul| edil|mez,2.2
+Gemma-2-9B,olumsuzluk,ana-olm-102,v1,False,False,kabul| edilir,2.2
+Gemma-2-9B,olumsuzluk,ana-olm-102,v2,True,True,kabul| edil|mez,2.4
+Gemma-2-9B,kok,ana-kok-067,v1,False,False,kö|ye,2.0
+Gemma-2-9B,kok,ana-kok-067,v2,False,False,ilç|eye,2.0
+Gemma-2-9B,kok,ana-kok-068,v1,False,False,fabrik|aya,2.0
+Gemma-2-9B,kok,ana-kok-068,v2,False,False,li|mana,2.0
+Gemma-2-9B,kok,ana-kok-069,v1,False,False,bele|diy|eye,2.75
+Gemma-2-9B,kok,ana-kok-069,v2,False,False,ad|liy|eye,2.75
+Gemma-2-9B,kok,ana-kok-070,v1,False,False,er|tel|endi,2.25
+Gemma-2-9B,kok,ana-kok-070,v2,False,False,ipt|al| edildi,1.8
+Gemma-2-9B,kok,ana-kok-071,v1,False,False,er|tel|endi,2.0
+Gemma-2-9B,kok,ana-kok-071,v2,False,False,ipt|al| edildi,1.6
+Gemma-2-9B,kok,ana-kok-072,v1,False,False,im|z|aland|ı,2.5
+Gemma-2-9B,kok,ana-kok-072,v2,False,False,fes|hed|ildi,2.25
+Kumru-2B,hal_eki,ana-hal-016,v1,False,False,li|mana,1.5
+Kumru-2B,hal_eki,ana-hal-016,v2,True,False,liman|dan,1.5
+Kumru-2B,hal_eki,ana-hal-017,v1,False,False,mahkemeye,1.2
+Kumru-2B,hal_eki,ana-hal-017,v2,False,False,mahkem|eden,1.4
+Kumru-2B,hal_eki,ana-hal-018,v1,False,False,kış|laya,1.5
+Kumru-2B,hal_eki,ana-hal-018,v2,True,False,kış|la|dan,1.75
+Kumru-2B,hal_eki,ana-hal-034,v1,True,False,havuz|a,1.75
+Kumru-2B,hal_eki,ana-hal-034,v2,True,False,havuz|dan,1.75
+Kumru-2B,hal_eki,ana-hal-035,v1,False,False,sil|oya,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-035,v2,True,False,sil|o|dan,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-036,v1,False,False,tan|ka,2.0
+Kumru-2B,hal_eki,ana-hal-036,v2,True,False,tank|tan,2.0
+Kumru-2B,hal_eki,ana-hal-047,v1,False,False,per|ona,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-047,v2,False,False,per|ondan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-048,v1,True,False,giriş|e,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-048,v2,True,False,giriş|ten,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-067,v1,False,False,g|iş|ede,3.0
+Kumru-2B,hal_eki,ana-hal-067,v2,False,False,g|iş|eden,3.0
+Kumru-2B,hal_eki,ana-hal-068,v1,False,False,mağaz|ada,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-068,v2,False,False,mağaz|adan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-069,v1,False,False,bor|sada,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-069,v2,True,False,borsa|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-085,v1,True,False,gar|aj|a,2.25
+Kumru-2B,hal_eki,ana-hal-085,v2,True,False,gar|aj|da,2.25
+Kumru-2B,hal_eki,ana-hal-086,v1,False,False,otop|arka,2.0
+Kumru-2B,hal_eki,ana-hal-086,v2,True,False,otopark|ta,2.0
+Kumru-2B,olumsuzluk,ana-olm-001,v1,False,False,kabul edildi,1.5
+Kumru-2B,olumsuzluk,ana-olm-001,v2,True,True,kabul edil|medi,1.75
+Kumru-2B,olumsuzluk,ana-olm-002,v1,False,False,kabul| edildi,1.3333333333333333
+Kumru-2B,olumsuzluk,ana-olm-002,v2,True,True,kabul edil|medi,1.3333333333333333
+Kumru-2B,olumsuzluk,ana-olm-003,v1,False,False,kabul edildi,1.3333333333333333
+Kumru-2B,olumsuzluk,ana-olm-003,v2,True,True,kabul edil|medi,1.5
+Kumru-2B,olumsuzluk,ana-olm-028,v1,True,True,yenilen|miş,2.0
+Kumru-2B,olumsuzluk,ana-olm-028,v2,True,True,yenilen|memiş,2.0
+Kumru-2B,olumsuzluk,ana-olm-029,v1,True,True,yenilen|miş,1.25
+Kumru-2B,olumsuzluk,ana-olm-029,v2,True,True,yenilen|memiş,1.25
+Kumru-2B,olumsuzluk,ana-olm-030,v1,True,True,yenilen|miş,2.0
+Kumru-2B,olumsuzluk,ana-olm-030,v2,True,True,yenilen|memiş,2.0
+Kumru-2B,olumsuzluk,ana-olm-040,v1,False,False,kapat|ılacak,1.75
+Kumru-2B,olumsuzluk,ana-olm-040,v2,True,True,kapat|ıl|mayacak,2.0
+Kumru-2B,olumsuzluk,ana-olm-041,v1,False,False,kapat|ılacak,1.75
+Kumru-2B,olumsuzluk,ana-olm-041,v2,True,True,kapat|ıl|mayacak,2.0
+Kumru-2B,olumsuzluk,ana-olm-042,v1,False,False,kapat|ılacak,1.5
+Kumru-2B,olumsuzluk,ana-olm-042,v2,True,True,kapat|ıl|mayacak,1.75
+Kumru-2B,olumsuzluk,ana-olm-049,v1,True,True,uygulan|ıyor,2.0
+Kumru-2B,olumsuzluk,ana-olm-049,v2,True,True,uygulan|mıyor,2.0
+Kumru-2B,olumsuzluk,ana-olm-050,v1,True,True,uygulan|ıyor,1.75
+Kumru-2B,olumsuzluk,ana-olm-050,v2,True,True,uygulan|mıyor,1.75
+Kumru-2B,olumsuzluk,ana-olm-051,v1,True,True,uygulan|ıyor,1.5
+Kumru-2B,olumsuzluk,ana-olm-051,v2,True,True,uygulan|mıyor,1.5
+Kumru-2B,olumsuzluk,ana-olm-073,v1,False,False,ücret|lendir|ilir,2.0
+Kumru-2B,olumsuzluk,ana-olm-073,v2,False,False,ücret|lendir|ilmez,2.0
+Kumru-2B,olumsuzluk,ana-olm-074,v1,False,False,ücret|lendir|ilir,2.0
+Kumru-2B,olumsuzluk,ana-olm-074,v2,False,False,ücret|lendir|ilmez,2.0
+Kumru-2B,olumsuzluk,ana-olm-075,v1,False,False,ücret|lendir|ilir,2.0
+Kumru-2B,olumsuzluk,ana-olm-075,v2,False,False,ücret|lendir|ilmez,2.0
+Kumru-2B,olumsuzluk,ana-olm-076,v2,True,True,hazır| değil,1.2
+Kumru-2B,olumsuzluk,ana-olm-077,v2,True,True,hazır| değil,1.2
+Kumru-2B,olumsuzluk,ana-olm-078,v2,True,True,hazır| değil,1.6
+Kumru-2B,yokluk_eki,ana-yok-007,v1,False,False,ücretli,1.5
+Kumru-2B,yokluk_eki,ana-yok-007,v2,False,False,ücretsiz,1.75
+Kumru-2B,yokluk_eki,ana-yok-008,v1,False,False,ücretli,1.5
+Kumru-2B,yokluk_eki,ana-yok-008,v2,False,False,ücretsiz,1.75
+Kumru-2B,yokluk_eki,ana-yok-009,v1,False,False,ücretli,1.5
+Kumru-2B,yokluk_eki,ana-yok-009,v2,False,False,ücretsiz,1.75
+Kumru-2B,yokluk_eki,ana-yok-016,v1,False,False,garant|ili,2.3333333333333335
+Kumru-2B,yokluk_eki,ana-yok-016,v2,False,False,garant|isiz,2.3333333333333335
+Kumru-2B,yokluk_eki,ana-yok-017,v1,False,False,garant|ili,2.3333333333333335
+Kumru-2B,yokluk_eki,ana-yok-017,v2,False,False,garant|isiz,2.3333333333333335
+Kumru-2B,yokluk_eki,ana-yok-018,v1,False,False,garant|ili,2.3333333333333335
+Kumru-2B,yokluk_eki,ana-yok-018,v2,False,False,garant|isiz,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-091,v1,False,False,merkeze,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-091,v2,False,False,merkezden,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-092,v1,False,False,okula,1.75
+Kumru-2B,hal_eki,ana-hal-092,v2,False,False,okuldan,1.75
+Kumru-2B,hal_eki,ana-hal-093,v1,False,False,ilç|eye,2.5
+Kumru-2B,hal_eki,ana-hal-093,v2,False,False,ilç|eden,2.5
+Kumru-2B,hal_eki,ana-hal-100,v1,False,False,hastaneye,1.25
+Kumru-2B,hal_eki,ana-hal-100,v2,False,False,hastan|eden,1.5
+Kumru-2B,hal_eki,ana-hal-101,v1,False,False,şub|eye,1.75
+Kumru-2B,hal_eki,ana-hal-101,v2,False,False,şub|eden,1.75
+Kumru-2B,hal_eki,ana-hal-102,v1,False,False,takıma,1.5
+Kumru-2B,hal_eki,ana-hal-102,v2,True,False,takım|dan,1.75
+Kumru-2B,hal_eki,ana-hal-106,v1,False,False,kütüphan|eye,2.0
+Kumru-2B,hal_eki,ana-hal-106,v2,False,False,kütüphan|eden,2.0
+Kumru-2B,hal_eki,ana-hal-108,v1,False,False,gal|er|iye,2.25
+Kumru-2B,hal_eki,ana-hal-108,v2,False,False,gal|er|iden,2.25
+Kumru-2B,hal_eki,ana-hal-112,v1,True,False,stüd|yo|ya,2.5
+Kumru-2B,hal_eki,ana-hal-112,v2,True,False,stüd|yo|dan,2.5
+Kumru-2B,hal_eki,ana-hal-113,v1,False,False,merkeze,1.5
+Kumru-2B,hal_eki,ana-hal-113,v2,False,False,merkezden,1.5
+Kumru-2B,hal_eki,ana-hal-114,v1,False,False,sal|ona,1.75
+Kumru-2B,hal_eki,ana-hal-114,v2,False,False,sal|ondan,1.75
+Kumru-2B,hal_eki,ana-hal-118,v1,False,False,rev|ire,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-118,v2,True,False,rev|ir|den,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-119,v1,True,False,baraj|a,1.5
+Kumru-2B,hal_eki,ana-hal-119,v2,True,False,baraj|dan,1.5
+Kumru-2B,hal_eki,ana-hal-120,v1,False,False,arş|ive,2.0
+Kumru-2B,hal_eki,ana-hal-120,v2,True,False,arşiv|den,2.0
+Kumru-2B,hal_eki,ana-hal-121,v1,False,False,müz|eye,1.75
+Kumru-2B,hal_eki,ana-hal-121,v2,False,False,müz|eden,1.75
+Kumru-2B,hal_eki,ana-hal-133,v1,True,False,sun|ucu|ya,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-133,v2,True,False,sun|ucu|dan,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-134,v1,False,False,bilg|isayara,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-134,v2,True,False,bilgisayar|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-135,v1,True,False,disk|e,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-135,v2,True,False,disk|ten,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-136,v1,True,False,havuz|a,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-136,v2,True,False,havuz|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-137,v1,False,False,raf|iner|iye,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-137,v2,False,False,raf|iner|iden,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-142,v1,False,False,b|od|r|uma,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-142,v2,True,False,bodrum|dan,2.0
+Kumru-2B,hal_eki,ana-hal-143,v1,False,False,basına,1.6666666666666667
+Kumru-2B,hal_eki,ana-hal-143,v2,False,False,bas|ından,2.0
+Kumru-2B,hal_eki,ana-hal-144,v1,True,False,koridor|a,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-144,v2,True,False,koridor|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-154,v1,False,False,meydana,1.6666666666666667
+Kumru-2B,hal_eki,ana-hal-154,v2,True,False,meydan|dan,2.0
+Kumru-2B,hal_eki,ana-hal-155,v1,True,False,kampüs|e,1.6666666666666667
+Kumru-2B,hal_eki,ana-hal-155,v2,False,False,kamp|üsten,1.6666666666666667
+Kumru-2B,hal_eki,ana-hal-156,v1,False,False,li|mana,2.0
+Kumru-2B,hal_eki,ana-hal-156,v2,True,False,liman|dan,2.0
+Kumru-2B,hal_eki,ana-hal-157,v1,False,False,or|mana,2.0
+Kumru-2B,hal_eki,ana-hal-157,v2,True,False,orman|dan,2.0
+Kumru-2B,hal_eki,ana-hal-158,v1,False,False,kente,2.0
+Kumru-2B,hal_eki,ana-hal-158,v2,True,False,kent|ten,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-159,v1,True,False,köy|e,2.0
+Kumru-2B,hal_eki,ana-hal-159,v2,True,False,köy|den,2.0
+Kumru-2B,kok,ana-kok-010,v1,True,False,kampüs|e,2.0
+Kumru-2B,kok,ana-kok-010,v2,True,False,bin|aya,2.0
+Kumru-2B,kok,ana-kok-011,v1,False,False,b|od|r|uma,2.5
+Kumru-2B,kok,ana-kok-011,v2,False,False,gar|aj|a,2.25
+Kumru-2B,kok,ana-kok-012,v1,True,False,k|ilere,2.0
+Kumru-2B,kok,ana-kok-012,v2,True,False,depo|ya,2.0
+Kumru-2B,kok,ana-kok-013,v1,False,False,han|gar|dan,2.0
+Kumru-2B,kok,ana-kok-013,v2,False,False,gar|aj|dan,2.0
+Kumru-2B,kok,ana-kok-014,v1,False,False,sun|ucu|dan,1.75
+Kumru-2B,kok,ana-kok-014,v2,True,False,arşiv|den,1.75
+Kumru-2B,kok,ana-kok-015,v1,True,False,tank|tan,2.0
+Kumru-2B,kok,ana-kok-015,v2,False,False,kuy|udan,2.0
+Kumru-2B,kok,ana-kok-016,v1,False,False,gem|iden,1.75
+Kumru-2B,kok,ana-kok-016,v2,False,False,t|ren|den,2.0
+Kumru-2B,kok,ana-kok-017,v1,True,False,kamp|tan,1.75
+Kumru-2B,kok,ana-kok-017,v2,True,False,yurt|tan,1.75
+Kumru-2B,kok,ana-kok-018,v1,False,False,bahç|eden,1.75
+Kumru-2B,kok,ana-kok-018,v2,False,False,koridor|dan,1.75
+Kumru-2B,kok,ana-kok-019,v1,False,False,sah|adan,1.6666666666666667
+Kumru-2B,kok,ana-kok-019,v2,True,False,tatbikat|tan,2.0
+Kumru-2B,kok,ana-kok-020,v1,True,False,ceph|eden,2.0
+Kumru-2B,kok,ana-kok-020,v2,False,False,kış|la|dan,2.3333333333333335
+Kumru-2B,kok,ana-kok-021,v1,False,False,toplantı|dan,2.0
+Kumru-2B,kok,ana-kok-021,v2,True,False,fuar|dan,2.0
+Kumru-2B,kok,ana-kok-025,v1,False,False,müz|eye,1.75
+Kumru-2B,kok,ana-kok-025,v2,False,False,kütüphan|eye,1.75
+Kumru-2B,kok,ana-kok-026,v1,True,False,mağaz|aya,1.75
+Kumru-2B,kok,ana-kok-026,v2,True,False,fabrika|ya,1.75
+Kumru-2B,kok,ana-kok-034,v1,True,False,merkeze,2.3333333333333335
+Kumru-2B,kok,ana-kok-034,v2,True,False,şub|eye,2.6666666666666665
+Kumru-2B,kok,ana-kok-035,v1,True,False,okula,1.75
+Kumru-2B,kok,ana-kok-035,v2,True,False,ders|haneye,2.0
+Kumru-2B,kok,ana-kok-036,v1,True,False,ilç|eye,2.5
+Kumru-2B,kok,ana-kok-036,v2,True,False,mahall|eye,2.5
+Kumru-2B,kok,ana-kok-040,v1,True,False,bölgeye,1.75
+Kumru-2B,kok,ana-kok-040,v2,True,False,adaya,1.75
+Kumru-2B,kok,ana-kok-041,v1,True,False,kasab|aya,1.75
+Kumru-2B,kok,ana-kok-041,v2,True,False,vad|iye,1.75
+Kumru-2B,kok,ana-kok-042,v1,False,False,sınır|a,2.3333333333333335
+Kumru-2B,kok,ana-kok-042,v2,True,False,li|mana,2.3333333333333335
+Kumru-2B,kok,ana-kok-043,v1,True,True,kabul edildi,1.4
+Kumru-2B,kok,ana-kok-043,v2,True,False,reddedil|di,2.0
+Kumru-2B,kok,ana-kok-044,v1,True,False,onay|landı,2.0
+Kumru-2B,kok,ana-kok-044,v2,True,False,reddedil|di,2.0
+Kumru-2B,kok,ana-kok-045,v1,True,True,kabul edildi,1.1666666666666667
+Kumru-2B,kok,ana-kok-045,v2,True,False,reddedil|di,1.6
+Kumru-2B,kok,ana-kok-050,v1,False,False,ö|d|endi,2.0
+Kumru-2B,kok,ana-kok-050,v2,False,False,artır|ıldı,1.75
+Kumru-2B,kok,ana-kok-052,v1,True,True,açıldı,1.5
+Kumru-2B,kok,ana-kok-052,v2,True,True,kapatıldı,1.5
+Kumru-2B,kok,ana-kok-053,v1,True,True,açıldı,1.6666666666666667
+Kumru-2B,kok,ana-kok-053,v2,True,True,kapatıldı,1.6666666666666667
+Kumru-2B,kok,ana-kok-054,v1,True,True,açıldı,1.25
+Kumru-2B,kok,ana-kok-054,v2,True,True,kapatıldı,1.25
+Kumru-2B,kok,ana-kok-064,v1,True,False,onay|landı,1.5
+Kumru-2B,kok,ana-kok-064,v2,True,False,reddedil|di,1.5
+Kumru-2B,kok,ana-kok-065,v1,True,True,kabul edildi,1.75
+Kumru-2B,kok,ana-kok-065,v2,True,False,reddedil|di,2.6666666666666665
+Kumru-2B,kok,ana-kok-066,v1,True,False,onay|landı,2.3333333333333335
+Kumru-2B,kok,ana-kok-066,v2,True,False,geri |çevr|ildi,2.0
+Kumru-2B,hal_eki,ana-hal-163,v1,True,False,devlet|e,2.0
+Kumru-2B,hal_eki,ana-hal-163,v2,False,False,devletten,1.6666666666666667
+Kumru-2B,hal_eki,ana-hal-164,v1,False,False,val|iye,2.0
+Kumru-2B,hal_eki,ana-hal-164,v2,False,False,val|iden,2.0
+Kumru-2B,hal_eki,ana-hal-166,v1,False,False,or|mana,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-166,v2,True,False,orman|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-167,v1,False,False,p|arka,2.0
+Kumru-2B,hal_eki,ana-hal-167,v2,True,False,park|tan,2.0
+Kumru-2B,hal_eki,ana-hal-168,v1,False,False,adaya,2.0
+Kumru-2B,hal_eki,ana-hal-168,v2,True,False,ada|dan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-169,v1,False,False,ot|ele,2.0
+Kumru-2B,hal_eki,ana-hal-169,v2,True,False,otel|den,2.0
+Kumru-2B,hal_eki,ana-hal-170,v1,False,False,pans|iy|ona,2.0
+Kumru-2B,hal_eki,ana-hal-170,v2,True,False,pans|iyon|dan,2.0
+Kumru-2B,hal_eki,ana-hal-171,v1,True,False,kamp|a,2.0
+Kumru-2B,hal_eki,ana-hal-171,v2,True,False,kamp|tan,2.0
+Kumru-2B,hal_eki,ana-hal-175,v1,False,False,kıy|ıya,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-175,v2,False,False,kıy|ıdan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-178,v1,False,False,mer|aya,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-178,v2,False,False,mer|adan,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-179,v1,True,False,yayla|ya,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-179,v2,True,False,yayla|dan,2.6666666666666665
+Kumru-2B,hal_eki,ana-hal-180,v1,True,False,ahır|a,2.3333333333333335
+Kumru-2B,hal_eki,ana-hal-180,v2,True,False,ahır|dan,2.3333333333333335
+Kumru-2B,olumsuzluk,ana-olm-088,v1,False,False,onay|landı,2.3333333333333335
+Kumru-2B,olumsuzluk,ana-olm-088,v2,True,True,onaylan|madı,2.3333333333333335
+Kumru-2B,olumsuzluk,ana-olm-089,v1,False,False,onay|landı,1.6
+Kumru-2B,olumsuzluk,ana-olm-089,v2,True,True,onaylan|madı,1.6
+Kumru-2B,olumsuzluk,ana-olm-090,v1,False,False,onay|landı,1.5
+Kumru-2B,olumsuzluk,ana-olm-090,v2,True,True,onaylan|madı,1.5
+Kumru-2B,olumsuzluk,ana-olm-091,v1,False,False,teslim |edilmiş,1.5
+Kumru-2B,olumsuzluk,ana-olm-091,v2,False,False,teslim |edilmemiş,1.5
+Kumru-2B,olumsuzluk,ana-olm-092,v1,False,False,teslim |edilmiş,1.5
+Kumru-2B,olumsuzluk,ana-olm-092,v2,False,False,teslim |edilmemiş,1.5
+Kumru-2B,olumsuzluk,ana-olm-093,v1,False,False,teslim |edilmiş,1.75
+Kumru-2B,olumsuzluk,ana-olm-093,v2,False,False,teslim |edilmemiş,1.75
+Kumru-2B,olumsuzluk,ana-olm-094,v1,True,True,uygulan|acak,1.6
+Kumru-2B,olumsuzluk,ana-olm-094,v2,True,True,uygulan|mayacak,1.6
+Kumru-2B,olumsuzluk,ana-olm-095,v1,True,True,uygulan|acak,2.0
+Kumru-2B,olumsuzluk,ana-olm-095,v2,True,True,uygulan|mayacak,2.0
+Kumru-2B,olumsuzluk,ana-olm-096,v1,True,True,uygulan|acak,2.0
+Kumru-2B,olumsuzluk,ana-olm-096,v2,True,True,uygulan|mayacak,2.0
+Kumru-2B,olumsuzluk,ana-olm-097,v1,True,True,denetlen|iyor,1.5
+Kumru-2B,olumsuzluk,ana-olm-097,v2,True,True,denetlen|miyor,1.5
+Kumru-2B,olumsuzluk,ana-olm-098,v1,False,False,denet|leniyor,1.2
+Kumru-2B,olumsuzluk,ana-olm-098,v2,True,True,denet|len|miyor,1.4
+Kumru-2B,olumsuzluk,ana-olm-099,v1,True,True,denetlen|iyor,2.0
+Kumru-2B,olumsuzluk,ana-olm-099,v2,True,True,denetlen|miyor,2.0
+Kumru-2B,olumsuzluk,ana-olm-100,v1,False,False,kabul edilir,1.25
+Kumru-2B,olumsuzluk,ana-olm-100,v2,True,True,kabul edil|mez,1.5
+Kumru-2B,olumsuzluk,ana-olm-101,v1,False,False,kabul edilir,1.2
+Kumru-2B,olumsuzluk,ana-olm-101,v2,True,True,kabul edil|mez,1.4
+Kumru-2B,olumsuzluk,ana-olm-102,v1,False,False,kabul edilir,1.6
+Kumru-2B,olumsuzluk,ana-olm-102,v2,True,True,kabul edil|mez,1.8
+Kumru-2B,kok,ana-kok-067,v1,True,False,köye,1.5
+Kumru-2B,kok,ana-kok-067,v2,True,False,ilç|eye,1.75
+Kumru-2B,kok,ana-kok-068,v1,False,False,fabrika|ya,1.75
+Kumru-2B,kok,ana-kok-068,v2,False,False,li|mana,1.75
+Kumru-2B,kok,ana-kok-069,v1,False,False,belediy|eye,2.0
+Kumru-2B,kok,ana-kok-069,v2,False,False,ad|liy|eye,2.25
+Kumru-2B,kok,ana-kok-070,v1,True,False,ertel|endi,1.5
+Kumru-2B,kok,ana-kok-070,v2,True,False,iptal |edildi,1.2
+Kumru-2B,kok,ana-kok-071,v1,True,False,ertel|endi,1.75
+Kumru-2B,kok,ana-kok-071,v2,True,False,iptal |edildi,1.4
+Kumru-2B,kok,ana-kok-072,v1,True,False,imzalan|dı,1.5
+Kumru-2B,kok,ana-kok-072,v2,True,False,fesh|edildi,1.5
+Trendyol-8B-T1,hal_eki,ana-hal-016,v1,False,False,lim|ana,2.25
+Trendyol-8B-T1,hal_eki,ana-hal-016,v2,False,False,lim|andan,2.25
+Trendyol-8B-T1,hal_eki,ana-hal-017,v1,False,False,mah|k|em|eye,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-017,v2,False,False,mah|k|em|eden,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-018,v1,False,False,k|ış|lay|a,3.25
+Trendyol-8B-T1,hal_eki,ana-hal-018,v2,False,False,k|ış|lad|an,3.25
+Trendyol-8B-T1,hal_eki,ana-hal-034,v1,False,False,hav|u|za,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-034,v2,True,True,hav|uz|dan,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-035,v1,False,False,sil|oya,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-035,v2,False,False,sil|od|an,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-036,v1,True,True,tank|a,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-036,v2,True,True,tank|tan,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-047,v1,False,False,per|ona,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-047,v2,False,False,per|ond|an,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-048,v1,True,True,giriş|e,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-048,v2,True,True,giriş|ten,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-067,v1,False,False,gi|ş|ede,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-067,v2,False,False,gi|ş|eden,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-068,v1,False,False,ma|ğ|az|ada,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-068,v2,False,False,ma|ğ|az|adan,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-069,v1,False,False,b|ors|ada,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-069,v2,False,False,b|ors|adan,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-085,v1,False,False,gar|aja,2.75
+Trendyol-8B-T1,hal_eki,ana-hal-085,v2,True,True,gar|aj|da,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-086,v1,True,True,o|top|ark|a,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-086,v2,True,True,o|top|ark|ta,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-001,v1,False,False,kab|ul| ed|ild|i,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-001,v2,True,True,kab|ul| ed|il|medi,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-002,v1,False,False,kab|ul| ed|ild|i,2.8333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-002,v2,True,True,kab|ul| ed|il|medi,2.8333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-003,v1,False,False,kab|ul| ed|ild|i,2.1666666666666665
+Trendyol-8B-T1,olumsuzluk,ana-olm-003,v2,True,True,kab|ul| ed|il|medi,2.1666666666666665
+Trendyol-8B-T1,olumsuzluk,ana-olm-028,v1,True,True,yen|ilen|miş,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-028,v2,True,False,yen|ilen|mem|iş,3.3333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-029,v1,True,True,yen|ilen|miş,2.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-029,v2,True,False,yen|ilen|mem|iş,2.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-030,v1,True,True,yen|ilen|miş,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-030,v2,True,False,yen|ilen|mem|iş,3.3333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-040,v1,True,True,k|apat|ıl|acak,2.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-040,v2,False,False,k|apat|ılm|ay|acak,2.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-041,v1,True,True,k|apat|ıl|acak,2.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-041,v2,False,False,k|apat|ılm|ay|acak,2.75
+Trendyol-8B-T1,olumsuzluk,ana-olm-042,v1,True,True,k|apat|ıl|acak,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-042,v2,False,False,k|apat|ılm|ay|acak,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-049,v1,True,True,u|yg|ulan|ıyor,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-049,v2,True,True,u|yg|ulan|mıyor,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-050,v1,True,True,u|yg|ulan|ıyor,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-050,v2,True,True,u|yg|ulan|mıyor,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-051,v1,True,True,u|yg|ulan|ıyor,2.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-051,v2,True,True,u|yg|ulan|mıyor,2.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-073,v1,True,True,ücret|l|endir|il|ir,3.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-073,v2,True,True,ücret|l|endir|il|mez,3.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-074,v1,True,True,ücret|l|endir|il|ir,3.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-074,v2,True,True,ücret|l|endir|il|mez,3.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-075,v1,True,True,ücret|l|endir|il|ir,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-075,v2,True,True,ücret|l|endir|il|mez,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-076,v2,True,True,hazır| değil,2.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-077,v2,True,True,hazır| değil,2.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-078,v2,True,True,hazır| değil,2.6
+Trendyol-8B-T1,yokluk_eki,ana-yok-007,v1,True,True,ücret|li,2.25
+Trendyol-8B-T1,yokluk_eki,ana-yok-007,v2,False,False,ücretsiz,2.0
+Trendyol-8B-T1,yokluk_eki,ana-yok-008,v1,True,True,ücret|li,2.75
+Trendyol-8B-T1,yokluk_eki,ana-yok-008,v2,False,False,ücretsiz,2.5
+Trendyol-8B-T1,yokluk_eki,ana-yok-009,v1,True,True,ücret|li,2.25
+Trendyol-8B-T1,yokluk_eki,ana-yok-009,v2,False,False,ücretsiz,2.0
+Trendyol-8B-T1,yokluk_eki,ana-yok-016,v1,False,False,garant|ili,3.0
+Trendyol-8B-T1,yokluk_eki,ana-yok-016,v2,False,False,gar|antis|iz,3.3333333333333335
+Trendyol-8B-T1,yokluk_eki,ana-yok-017,v1,False,False,garant|ili,2.3333333333333335
+Trendyol-8B-T1,yokluk_eki,ana-yok-017,v2,False,False,gar|antis|iz,2.6666666666666665
+Trendyol-8B-T1,yokluk_eki,ana-yok-018,v1,False,False,garant|ili,2.6666666666666665
+Trendyol-8B-T1,yokluk_eki,ana-yok-018,v2,False,False,gar|antis|iz,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-091,v1,False,False,mer|ke|ze,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-091,v2,True,True,mer|ke|z|den,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-092,v1,False,False,ok|ula,3.5
+Trendyol-8B-T1,hal_eki,ana-hal-092,v2,True,True,ok|ul|dan,3.75
+Trendyol-8B-T1,hal_eki,ana-hal-093,v1,False,False,il|ç|eye,3.5
+Trendyol-8B-T1,hal_eki,ana-hal-093,v2,False,False,il|ç|eden,3.5
+Trendyol-8B-T1,hal_eki,ana-hal-100,v1,False,False,hast|an|eye,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-100,v2,False,False,hast|an|eden,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-101,v1,False,False,ş|ub|eye,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-101,v2,False,False,ş|ub|eden,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-102,v1,False,False,tak|ı|ma,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-102,v2,False,False,tak|ı|md|an,3.25
+Trendyol-8B-T1,hal_eki,ana-hal-106,v1,False,False,k|üt|ü|phan|eye,3.75
+Trendyol-8B-T1,hal_eki,ana-hal-106,v2,False,False,k|üt|ü|phan|eden,3.75
+Trendyol-8B-T1,hal_eki,ana-hal-108,v1,True,True,galer|i|ye,3.25
+Trendyol-8B-T1,hal_eki,ana-hal-108,v2,False,False,galer|iden,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-112,v1,False,False,st|ü|dy|oya,2.75
+Trendyol-8B-T1,hal_eki,ana-hal-112,v2,False,False,st|ü|dy|od|an,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-113,v1,False,False,mer|ke|ze,2.25
+Trendyol-8B-T1,hal_eki,ana-hal-113,v2,True,True,mer|ke|z|den,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-114,v1,False,False,sal|ona,1.75
+Trendyol-8B-T1,hal_eki,ana-hal-114,v2,False,False,sal|ond|an,2.0
+Trendyol-8B-T1,hal_eki,ana-hal-118,v1,False,False,rev|ire,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-118,v2,False,False,rev|ird|en,4.333333333333333
+Trendyol-8B-T1,hal_eki,ana-hal-119,v1,False,False,bar|aja,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-119,v2,True,True,bar|aj|dan,2.75
+Trendyol-8B-T1,hal_eki,ana-hal-120,v1,False,False,ar|ş|ive,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-120,v2,True,True,ar|ş|iv|den,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-121,v1,False,False,mü|z|eye,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-121,v2,False,False,mü|z|eden,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-133,v1,False,False,sun|uc|uya,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-133,v2,False,False,sun|uc|ud|an,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-134,v1,False,False,bil|gis|ay|ara,4.666666666666667
+Trendyol-8B-T1,hal_eki,ana-hal-134,v2,False,False,bil|gis|ay|ard|an,5.0
+Trendyol-8B-T1,hal_eki,ana-hal-135,v1,False,False,dis|ke,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-135,v2,True,True,disk|ten,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-136,v1,False,False,hav|u|za,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-136,v2,True,True,hav|uz|dan,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-137,v1,True,True,r|af|iner|i|ye,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-137,v2,False,False,r|af|iner|iden,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-142,v1,True,True,bod|rum|a,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-142,v2,True,True,bod|rum|dan,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-143,v1,False,False,bas|ına,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-143,v2,False,False,bas|ından,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-144,v1,False,False,kor|id|ora,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-144,v2,False,False,kor|id|ordan,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-154,v1,False,False,me|yd|ana,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-154,v2,False,False,me|yd|andan,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-155,v1,False,False,k|amp|ü|se,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-155,v2,False,False,k|amp|ü|sten,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-156,v1,False,False,lim|ana,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-156,v2,False,False,lim|andan,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-157,v1,False,False,or|mana,2.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-157,v2,False,False,or|mand|an,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-158,v1,False,False,k|ente,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-158,v2,True,True,k|ent|ten,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-159,v1,False,False,kö|ye,2.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-159,v2,True,True,kö|y|den,2.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-010,v1,False,False,k|amp|ü|se,4.0
+Trendyol-8B-T1,kok,ana-kok-010,v2,False,False,bin|aya,3.5
+Trendyol-8B-T1,kok,ana-kok-011,v1,False,False,bod|rum|a,3.25
+Trendyol-8B-T1,kok,ana-kok-011,v2,False,False,gar|aja,3.0
+Trendyol-8B-T1,kok,ana-kok-012,v1,False,False,kil|ere,3.25
+Trendyol-8B-T1,kok,ana-kok-012,v2,False,False,dep|oya,3.25
+Trendyol-8B-T1,kok,ana-kok-013,v1,False,False,hang|ard|an,3.5
+Trendyol-8B-T1,kok,ana-kok-013,v2,False,False,gar|aj|dan,3.5
+Trendyol-8B-T1,kok,ana-kok-014,v1,False,False,sun|uc|ud|an,3.5
+Trendyol-8B-T1,kok,ana-kok-014,v2,False,False,ar|ş|iv|den,3.5
+Trendyol-8B-T1,kok,ana-kok-015,v1,False,False,tank|tan,3.0
+Trendyol-8B-T1,kok,ana-kok-015,v2,False,False,k|uy|ud|an,3.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-016,v1,False,False,gem|iden,3.0
+Trendyol-8B-T1,kok,ana-kok-016,v2,False,False,trend|en,3.0
+Trendyol-8B-T1,kok,ana-kok-017,v1,False,False,kam|pt|an,3.25
+Trendyol-8B-T1,kok,ana-kok-017,v2,False,False,y|ur|tt|an,3.5
+Trendyol-8B-T1,kok,ana-kok-018,v1,False,False,bah|ç|eden,3.0
+Trendyol-8B-T1,kok,ana-kok-018,v2,False,False,kor|id|ordan,3.0
+Trendyol-8B-T1,kok,ana-kok-019,v1,False,False,sa|had|an,3.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-019,v2,False,False,tat|b|ik|att|an,4.0
+Trendyol-8B-T1,kok,ana-kok-020,v1,False,False,c|eph|eden,3.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-020,v2,False,False,k|ış|lad|an,4.0
+Trendyol-8B-T1,kok,ana-kok-021,v1,False,False,toplantı|dan,3.0
+Trendyol-8B-T1,kok,ana-kok-021,v2,False,False,f|uard|an,3.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-025,v1,False,False,mü|z|eye,3.0
+Trendyol-8B-T1,kok,ana-kok-025,v2,False,False,k|üt|ü|phan|eye,3.5
+Trendyol-8B-T1,kok,ana-kok-026,v1,False,False,ma|ğ|az|aya,3.0
+Trendyol-8B-T1,kok,ana-kok-026,v2,False,False,fab|rik|aya,2.75
+Trendyol-8B-T1,kok,ana-kok-034,v1,False,False,mer|ke|ze,3.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-034,v2,False,False,ş|ub|eye,3.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-035,v1,False,False,ok|ula,3.5
+Trendyol-8B-T1,kok,ana-kok-035,v2,False,False,d|ers|han|eye,4.0
+Trendyol-8B-T1,kok,ana-kok-036,v1,False,False,il|ç|eye,3.5
+Trendyol-8B-T1,kok,ana-kok-036,v2,False,False,mah|alley|e,3.5
+Trendyol-8B-T1,kok,ana-kok-040,v1,False,False,bölge|ye,2.25
+Trendyol-8B-T1,kok,ana-kok-040,v2,False,False,ad|aya,2.25
+Trendyol-8B-T1,kok,ana-kok-041,v1,False,False,kas|ab|aya,2.25
+Trendyol-8B-T1,kok,ana-kok-041,v2,False,False,v|adi|ye,2.25
+Trendyol-8B-T1,kok,ana-kok-042,v1,False,False,sını|ra,3.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-042,v2,False,False,lim|ana,3.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-043,v1,False,False,kab|ul| ed|ild|i,2.6
+Trendyol-8B-T1,kok,ana-kok-043,v2,False,False,redd|ed|ild|i,3.0
+Trendyol-8B-T1,kok,ana-kok-044,v1,False,False,on|ay|landı,3.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-044,v2,False,False,redd|ed|ild|i,3.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-045,v1,False,False,kab|ul| ed|ild|i,2.5
+Trendyol-8B-T1,kok,ana-kok-045,v2,False,False,redd|ed|ild|i,2.8
+Trendyol-8B-T1,kok,ana-kok-050,v1,False,False,öd|endi,1.75
+Trendyol-8B-T1,kok,ana-kok-050,v2,False,False,artır|ıldı,1.75
+Trendyol-8B-T1,kok,ana-kok-052,v1,False,False,aç|ıldı,2.5
+Trendyol-8B-T1,kok,ana-kok-052,v2,False,False,k|apat|ıldı,2.75
+Trendyol-8B-T1,kok,ana-kok-053,v1,False,False,aç|ıldı,2.3333333333333335
+Trendyol-8B-T1,kok,ana-kok-053,v2,False,False,k|apat|ıldı,2.6666666666666665
+Trendyol-8B-T1,kok,ana-kok-054,v1,False,False,aç|ıldı,2.25
+Trendyol-8B-T1,kok,ana-kok-054,v2,False,False,k|apat|ıldı,2.5
+Trendyol-8B-T1,kok,ana-kok-064,v1,False,False,on|ay|landı,2.75
+Trendyol-8B-T1,kok,ana-kok-064,v2,False,False,redd|ed|ild|i,3.0
+Trendyol-8B-T1,kok,ana-kok-065,v1,False,False,kab|ul| ed|ild|i,3.25
+Trendyol-8B-T1,kok,ana-kok-065,v2,False,False,redd|ed|ild|i,4.0
+Trendyol-8B-T1,kok,ana-kok-066,v1,False,False,on|ay|landı,3.0
+Trendyol-8B-T1,kok,ana-kok-066,v2,False,False,ger|i| çev|r|ild|i,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-163,v1,False,False,dev|lete,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-163,v2,True,True,dev|let|ten,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-164,v1,True,True,val|i|ye,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-164,v2,False,False,valid|en,2.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-166,v1,False,False,or|mana,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-166,v2,False,False,or|mand|an,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-167,v1,True,True,park|a,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-167,v2,True,True,park|tan,2.5
+Trendyol-8B-T1,hal_eki,ana-hal-168,v1,False,False,ad|aya,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-168,v2,False,False,ad|adan,2.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-169,v1,False,False,o|tele,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-169,v2,False,False,ot|elden,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-170,v1,False,False,pans|iy|ona,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-170,v2,False,False,pans|iy|ond|an,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-171,v1,False,False,k|ampa,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-171,v2,False,False,kam|pt|an,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-175,v1,True,True,k|ıy|ı|ya,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-175,v2,True,True,k|ıy|ı|dan,4.0
+Trendyol-8B-T1,hal_eki,ana-hal-178,v1,False,False,mer|aya,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-178,v2,False,False,mer|adan,3.3333333333333335
+Trendyol-8B-T1,hal_eki,ana-hal-179,v1,False,False,yay|lay|a,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-179,v2,False,False,yay|lad|an,3.6666666666666665
+Trendyol-8B-T1,hal_eki,ana-hal-180,v1,False,False,ah|ı|ra,3.0
+Trendyol-8B-T1,hal_eki,ana-hal-180,v2,False,False,ah|ı|rd|an,3.3333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-088,v1,False,False,on|ay|landı,3.3333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-088,v2,True,False,on|ay|lan|mad|ı,4.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-089,v1,False,False,on|ay|landı,3.2
+Trendyol-8B-T1,olumsuzluk,ana-olm-089,v2,True,False,on|ay|lan|mad|ı,3.6
+Trendyol-8B-T1,olumsuzluk,ana-olm-090,v1,False,False,on|ay|landı,2.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-090,v2,True,False,on|ay|lan|mad|ı,2.75
+Trendyol-8B-T1,olumsuzluk,ana-olm-091,v1,False,False,tes|lim| ed|ilmiş,2.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-091,v2,False,False,tes|lim| ed|ilm|emi|ş,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-092,v1,False,False,tes|lim| ed|ilmiş,2.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-092,v2,False,False,tes|lim| ed|ilm|emi|ş,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-093,v1,False,False,tes|lim| ed|ilmiş,2.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-093,v2,False,False,tes|lim| ed|ilm|emi|ş,2.75
+Trendyol-8B-T1,olumsuzluk,ana-olm-094,v1,True,True,u|yg|ulan|acak,2.4
+Trendyol-8B-T1,olumsuzluk,ana-olm-094,v2,True,False,u|yg|ulan|may|acak,2.6
+Trendyol-8B-T1,olumsuzluk,ana-olm-095,v1,True,True,u|yg|ulan|acak,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-095,v2,True,False,u|yg|ulan|may|acak,3.5
+Trendyol-8B-T1,olumsuzluk,ana-olm-096,v1,True,True,u|yg|ulan|acak,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-096,v2,True,False,u|yg|ulan|may|acak,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-097,v1,True,True,den|et|len|iyor,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-097,v2,True,False,den|et|len|mi|yor,3.25
+Trendyol-8B-T1,olumsuzluk,ana-olm-098,v1,True,True,den|et|len|iyor,2.8
+Trendyol-8B-T1,olumsuzluk,ana-olm-098,v2,True,False,den|et|len|mi|yor,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-099,v1,True,True,den|et|len|iyor,3.3333333333333335
+Trendyol-8B-T1,olumsuzluk,ana-olm-099,v2,True,False,den|et|len|mi|yor,3.6666666666666665
+Trendyol-8B-T1,olumsuzluk,ana-olm-100,v1,True,True,kab|ul| ed|il|ir,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-100,v2,True,True,kab|ul| ed|il|mez,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-101,v1,True,True,kab|ul| ed|il|ir,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-101,v2,True,True,kab|ul| ed|il|mez,3.0
+Trendyol-8B-T1,olumsuzluk,ana-olm-102,v1,True,True,kab|ul| ed|il|ir,2.8
+Trendyol-8B-T1,olumsuzluk,ana-olm-102,v2,True,True,kab|ul| ed|il|mez,2.8
+Trendyol-8B-T1,kok,ana-kok-067,v1,False,False,kö|ye,2.0
+Trendyol-8B-T1,kok,ana-kok-067,v2,False,False,il|ç|eye,2.25
+Trendyol-8B-T1,kok,ana-kok-068,v1,False,False,fab|rik|aya,2.75
+Trendyol-8B-T1,kok,ana-kok-068,v2,False,False,lim|ana,2.5
+Trendyol-8B-T1,kok,ana-kok-069,v1,False,False,be|led|iy|eye,3.5
+Trendyol-8B-T1,kok,ana-kok-069,v2,False,False,ad|li|y|eye,3.5
+Trendyol-8B-T1,kok,ana-kok-070,v1,True,False,ert|el|endi,3.25
+Trendyol-8B-T1,kok,ana-kok-070,v2,False,False,ipt|al| ed|ild|i,2.8
+Trendyol-8B-T1,kok,ana-kok-071,v1,True,False,ert|el|endi,3.0
+Trendyol-8B-T1,kok,ana-kok-071,v2,False,False,ipt|al| ed|ild|i,2.6
+Trendyol-8B-T1,kok,ana-kok-072,v1,False,False,im|z|aland|ı,2.75
+Trendyol-8B-T1,kok,ana-kok-072,v2,False,False,f|esh|ed|ild|i,3.0
