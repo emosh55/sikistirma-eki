@@ -52,3 +52,11 @@ Doğrudan bir çalışma bulunamadı (KV sıkıştırmanın Türkçe ya da eklem
    - Qwen3-8B ↔ **Trendyol-LLM-8B-T1**: aynı tokenizer, Türkçe yetkinliği farklı → tokenizer sabitken Türkçe eğitimin etkisi.
    - **Kumru-2B**: Türkçe BPE, sıfırdan → tokenizer'ın etkisi (boyut farkı karışık; ön kontrol kuralı önemli).
    - Biçimbilimsel tokenizer'lı üretici model yok: TurkishTokenizer ya da Morpheus ile küçük bir model eğitmek ayrı bir proje (TÜBİTAK sonrası).
+
+## 6. Sorular ve cevaplar (5 Kasım, Emre)
+
+**Neden ana model Qwen3, Gemma değil?** Ekim'de seçim tokenizer kalitesine göre yapılmadı (bu ölçüt o zaman bilinmiyordu); ölçüt kvpress desteği, 8K bağlamla 4090'a sığması ve Türkçeyi okuması (smoke testi). Gemma-2/3 katmanlarının çoğunda kayan pencereli (yerel) dikkat kullanıyor: o katmanlar zaten eski token'ları atıyor, "sıkıştırma neyi attı" sorusu bulanıklaşır. Tokenizer farkı büyük değil (Bayram ve ark. 2025, Qwen2.5 %TR 40,33; Llama-3.1 45,80; Gemma-2 48,63; Qwen3'ün tokenizer'ı muhtemelen Qwen2.5 ile aynı, doğrulanmadı) ve Llama-3.1'de (§18) aynı yönde sonuç çıktı. Raporda: "tokenizer seçimi bir sınırlılık; başka tokenizer'lı modelde (Llama) yön aynı."
+
+**Biçimbilimsel tokenizer'lı üretici model boşluğu TÜBİTAK'ta nasıl kullanılır?** Sıfırdan model eğitmek 12 000 TL / 12 ay ile gerçekçi değil, söz verilmemeli. (1) Özgün değer: KV sıkıştırma × Türkçe biçimbilim çalışması yok (önceki literatür kontrolü de bunu buldu); biçimbilimsel tokenizer'lı Türkçe üretici model de yok. (2) Proje içinde yapılabilir: tokenizer'ı farklı modelleri karşılaştırmak (Qwen3-8B ↔ Trendyol-LLM-8B-T1 aynı tokenizer; Kumru-2B Türkçe tokenizer), bütçedeki A100 saatleriyle. (3) Yaygın etki / sonraki adım: biçimbilimsel tokenizer'lı (ör. TurkishTokenizer, Morpheus) bir model eğitip aynı testi tekrarlamak. Dikkat: Mekala ve ark. (2025, arXiv:2505.20276) ağırlık nicemlemenin İngilizce dışı uzun bağlamda daha çok zarar verdiğini göstermiş; "dile bağlı sıkıştırma zararını ilk biz gösterdik" denmemeli.
+
+**Tokenizer karşılaştırması (GPU gerekmez):** `analiz/tokenizer_karsilastirma.ipynb` → `sonuclar/tokenizer_karsilastirma.csv`. Test iğnelerinde ekin başında token sınırı var mı (ek_sinirda), ek tek token mı (ek_tek), kelime başına token.
