@@ -60,3 +60,21 @@ Doğrudan bir çalışma bulunamadı (KV sıkıştırmanın Türkçe ya da eklem
 **Biçimbilimsel tokenizer'lı üretici model boşluğu TÜBİTAK'ta nasıl kullanılır?** Sıfırdan model eğitmek 12 000 TL / 12 ay ile gerçekçi değil, söz verilmemeli. (1) Özgün değer: KV sıkıştırma × Türkçe biçimbilim çalışması yok (önceki literatür kontrolü de bunu buldu); biçimbilimsel tokenizer'lı Türkçe üretici model de yok. (2) Proje içinde yapılabilir: tokenizer'ı farklı modelleri karşılaştırmak (Qwen3-8B ↔ Trendyol-LLM-8B-T1 aynı tokenizer; Kumru-2B Türkçe tokenizer), bütçedeki A100 saatleriyle. (3) Yaygın etki / sonraki adım: biçimbilimsel tokenizer'lı (ör. TurkishTokenizer, Morpheus) bir model eğitip aynı testi tekrarlamak. Dikkat: Mekala ve ark. (2025, arXiv:2505.20276) ağırlık nicemlemenin İngilizce dışı uzun bağlamda daha çok zarar verdiğini göstermiş; "dile bağlı sıkıştırma zararını ilk biz gösterdik" denmemeli.
 
 **Tokenizer karşılaştırması (GPU gerekmez):** `analiz/tokenizer_karsilastirma.ipynb` → `sonuclar/tokenizer_karsilastirma.csv`. Test iğnelerinde ekin başında token sınırı var mı (ek_sinirda), ek tek token mı (ek_tek), kelime başına token.
+
+## 7. Tokenizer karşılaştırması sonucu (5 Kasım)
+
+`sonuclar/tokenizer_karsilastirma.csv` (test iğneleri, hal 108 satır, olumsuzluk 63 satır). TurkishTokenizer atlandı (uzak kod çalıştırma istiyor, incelenmedi).
+
+| | hal: ekin başında sınır | olumsuzluk: ekin başında sınır | iğnede token / kelime |
+| --- | --- | --- | --- |
+| Qwen3-8B | 0,25 | 0,76 | 3,04 |
+| Trendyol-8B-T1 | 0,25 (Qwen ile birebir aynı) | 0,76 | 3,04 |
+| Llama-3.1-8B | 0,22 | 0,57 | 2,72 |
+| Gemma-2-9B | 0,22 | 0,71 | 2,62 |
+| Kumru-2B | **0,44** | 0,60 | **1,94** |
+
+- Trendyol'un tokenizer'ı bu cümlelerde Qwen3 ile bire bir aynı (doğrulandı): Qwen3 ↔ Trendyol karşılaştırmasında tokenizer sabit.
+- Kumru hal ekinde ekin başına sınırı Qwen'in neredeyse iki katı sık koyuyor (liman|dan, havuz|a) ve kelimeyi daha az parçaya bölüyor. Olumsuzlukta fark yok (Qwen daha sık).
+- Llama ve Gemma Qwen'e yakın: Qwen'in tokenizer'ı bu ölçütte belirgin kötü değil.
+- `ek_tek` sütunu Kumru'da hep 0 çıktı, bölmelerde ek ayrı görünse de (giriş|e). Muhtemelen Kumru'nun ofset (konum) bilgisi kelime sonunu farklı veriyor; Kumru için ek_tek güvenilmez, ek_sinirda kullanılmalı (kontrol edilmedi).
+- Sonuç: tokenizer'ı farklı model denemek için en anlamlı aday Kumru-2B (hal ekinde ek sınırı daha sık).
