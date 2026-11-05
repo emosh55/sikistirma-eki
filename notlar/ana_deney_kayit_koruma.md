@@ -1,6 +1,6 @@
-# Ek ön kayıt: H6 soruyu görmeden ek koruma kuralı (TASLAK, 5 Kasım 2026)
+# Ek ön kayıt: H6 soruyu görmeden ek koruma kuralı (KİLİTLİ, 5 Kasım 2026)
 
-Tarih: 5 Kasım 2026. **Durum: taslak.** Emre onaylayınca kilitlenir; kilitten sonra koşu bir kez yapılır, kod kilit commit'indeki hâliyle geçerli.
+Tarih: 5 Kasım 2026. **Durum: kilitli.** Emre'nin onayıyla (5 Kasım, 11:08 UTC). Kilitten sonra koşu bir kez yapılır, kod kilit commit'indeki hâliyle geçerli.
 
 Soru: keşifte (eğitim + geliştirme, karar notu §21–22) en iyi çıkan kural **ekli_fiil**, test çiftlerinde de hal eki kaybını azaltıyor mu? Kural soruyu görmez: metindeki hal eki (-e, -den, -de) ya da olumsuzluk taşıyan kelimeler ve zaman eki taşıyan bütün fiiller (zeyrek ile) bütün olarak korunur (her token kelimesindeki en yüksek puanı alır), bütçe aynı kalır.
 
