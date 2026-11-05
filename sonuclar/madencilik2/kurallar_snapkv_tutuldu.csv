@@ -1,0 +1,4 @@
+kosul,support,confidence,lift,dogrulama_destek,dogrulama_guven,dogrulama_kaldirac,bicim
+konum=son_%10,0.1,0.997,2.141,0.101,0.997,2.14,False
+pos=Noun & token_kokte,0.201,0.505,1.084,0.188,0.481,1.032,True
+hal=ilgi & kelime_basi,0.009,0.489,1.051,0.009,0.49,1.051,True
