@@ -441,3 +441,19 @@ Ek ön kayıt `notlar/ana_deney_kayit_ingilizce.md` (kilit 14ad108). Koşu `sonu
 **H-E1 (kayıp TR − EN, hal ile kök, Holm 2):** fark yok. SnapKV −0,03 (GA −0,13 / 0,06), Expected +0,03 (GA −0,10 / 0,15), p_holm 0,92. Üst bütçede hal kaybı medyanı TR 0,08 / 0,16, EN 0,09 / 0,12; kök TR 0,05 / 0,06, EN 0,01 / 0,05.
 
 **Yorum:** Türkçedeki bulgu İngilizcede de var. to / from gibi küçük dil bilgisi kelimeleri, içerik kelimelerinden (kök) daha çok ayırt edilemez hâle geliyor, Türkçedeki hal ekiyle aynı ölçüde. Yani mesele "Türkçede ek kelimenin içinde" olması değil; seçenekleri ayıran parçanın küçük bir dil bilgisi işaretçisi (ek ya da edat) olması. Olumsuzluğun düşük bütçede "olumsuz"a kayması da iki dilde ve iki modelde (Qwen, Llama) tekrar ediyor; en sağlam bulgu bu. Sınırlılık: samanlık türü farklı (TBMM / Vikipedi); H-E1 kökle düzeltilmiş olsa da "dil farkı yok" yerine "bu iki set arasında fark bulunmadı" diye yazılmalı. İngilizcede sıkıştırma altında yanlış yerine daha çok "metinde yok" deniyor (Expected üst bütçe hal %14).
+
+## 20. H5 geri yükleme: ayırt edici token'ları geri koymak (ek ön kayıt, 5 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_geri.md` (kilit 7f19696). Koşu `sonuclar/geri.csv` (36 285 satır, 123 çift: hal, kök, olumsuzluk; SnapKV ve ExpectedAttention, 6 bütçe, 3 konum). Kontrol koşusu geçti (geri konan token'lar tutuluyor, bütçe aynı, taban ana testle aynı). Analiz `analiz/geri_analiz.py`, çıktı `sonuclar/geri_analiz_cikti.txt`. Tutulma kontrolü: +fark'ta fark_tutulan 1,00, +iğne'de iğne_tutulan 1,00, +rastgele'de tabanla aynı.
+
+**Hipotezler (Holm 6):**
+
+| | SnapKV | ExpectedAttention |
+| --- | --- | --- |
+| H5-1 fark geri konunca hal kaybı azalır | 0,23 [0,15; 0,28], **doğrulandı** | 0,17 [0,13; 0,23], **doğrulandı** |
+| H5-2 rastgele koymaktan daha çok | 0,22 [0,15; 0,27], **doğrulandı** | 0,17 [0,13; 0,24], **doğrulandı** |
+| H5-3 olumsuzlukta "olumsuz"a kayma azalır (alt bütçe) | 0,29 [−0,08; 0,65], p_holm 0,051, zayıf | 0,85 [0,28; 1,13], **doğrulandı** |
+
+**Betimsel (hal, çift başına medyan kayıp, bütün bütçeler):** SnapKV taban 0,35 → +fark 0,16 → +iğne 0,03; rastgele 0,35 (etkisiz). ExpectedAttention 0,41 → 0,26 → 0,03; rastgele 0,42. Kökte de fark geri konunca kayıp düşüyor (SnapKV 0,24 → 0,06). Olumsuzlukta eğilim kayması Expected −0,65 → −0,20, iğne geri konunca ~0.
+
+**Yorum:** kayıp gerçekten iğnenin önbellekten atılmasından geliyor: iğne cümlesinin tamamı geri konunca kayıp neredeyse sıfırlanıyor, aynı sayıda rastgele token koymak hiçbir şey değiştirmiyor. Yalnız ayırt edici token'ları (ek, "değil") korumak hal kaybının yaklaşık yarısını geri getiriyor; geri kalanı aynı cümledeki komşu token'larda. Yani "eki koruyan sıkıştırma" işe yarar ama tek başına yetmez; ekin bulunduğu kelimeyi ya da cümleyi birlikte korumak gerekir. Bu deneyde hangi token'ın ayırt edici olduğunu biz biliyoruz; gerçek bir yöntem bunu soruyu görmeden tahmin etmek zorunda (sonraki adım: biçimbilimsel işaretlere dayalı bir koruma kuralı).

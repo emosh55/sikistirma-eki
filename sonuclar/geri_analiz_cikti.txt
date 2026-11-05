@@ -1,0 +1,49 @@
+=== sonuclar/geri.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    39      19              0
+hal_yakin          5           2     5       2              0
+kok               36          13    36      13              0
+olumsuzluk        33          11    31      11              2
+
+=== H5 hipotezleri (Holm 6 test)
+hipotez   yontem  n  etki  ga_alt  ga_ust     p p_holm      karar
+   H5-1   snapkv 39 0.226   0.149   0.282     0      0 doğrulandı
+   H5-2   snapkv 39 0.222   0.153   0.268     0      0 doğrulandı
+   H5-3   snapkv 31 0.286  -0.079   0.653 0.051  0.051      zayıf
+   H5-1 expected 39 0.168   0.130   0.232     0      0 doğrulandı
+   H5-2 expected 39 0.169   0.126   0.241     0      0 doğrulandı
+   H5-3 expected 31 0.852   0.280   1.131     0      0 doğrulandı
+H5-1: taban kaybı − fark geri konunca kayıp; H5-2: rastgele − fark; H5-3: eğilim(fark) − eğilim(taban), alt bütçe
+
+=== Betimsel: grup medyanı kayıp / eğilim kayması (çift başına, bütün bütçeler; alt = 2048–4096)
+                                hal      hal_yakin            kok     olumsuzluk
+snapkv tüm             0.35 / +0.36   0.63 / +0.65   0.24 / +0.03   0.27 / -0.72
+snapkv alt             0.63 / +0.32   0.88 / +0.68   0.45 / +0.08   0.54 / -1.17
+snapkv+fark tüm        0.16 / +0.26   0.23 / +0.77   0.06 / -0.02   0.13 / -0.39
+snapkv+fark alt        0.28 / +0.47   0.28 / +1.26   0.13 / +0.01   0.24 / -0.76
+snapkv+rastgele tüm    0.35 / +0.32   0.63 / +0.65   0.24 / +0.06   0.28 / -0.73
+snapkv+rastgele alt    0.64 / +0.31   0.87 / +0.75   0.46 / +0.08   0.55 / -1.34
+snapkv+igne tüm        0.03 / +0.06  -0.03 / -0.23  -0.00 / +0.00  -0.01 / +0.08
+snapkv+igne alt        0.04 / +0.09  -0.08 / -0.26  -0.00 / +0.00  -0.01 / +0.11
+expected tüm           0.41 / +0.54   0.52 / +0.17   0.27 / -0.07   0.30 / -0.65
+expected alt           0.72 / +0.71   0.86 / +0.34   0.49 / -0.10   0.53 / -1.27
+expected+fark tüm      0.26 / +0.24   0.23 / +0.21   0.09 / -0.09   0.10 / -0.20
+expected+fark alt      0.33 / +0.47   0.31 / +0.35   0.18 / -0.24   0.19 / -0.45
+expected+rastgele tüm  0.42 / +0.53   0.52 / +0.16   0.27 / -0.08   0.29 / -0.67
+expected+rastgele alt  0.70 / +0.76   0.87 / +0.27   0.49 / -0.11   0.52 / -1.27
+expected+igne tüm      0.03 / -0.04   0.12 / +0.10  -0.00 / +0.00  -0.00 / +0.02
+expected+igne alt      0.08 / -0.01   0.18 / -0.22  -0.00 / +0.00  -0.00 / +0.03
+
+=== Kontrol: tutulma oranları (fark geri konunca fark_tutulan 1 olmalı, kalan token tabanla aynı)
+                   fark_tutulan  kelime_tutulan  igne_tutulan
+yontem                                                       
+expected                  0.593           0.573         0.590
+expected+fark             1.000           0.810         0.660
+expected+igne             1.000           1.000         1.000
+expected+rastgele         0.592           0.573         0.590
+snapkv                    0.582           0.578         0.605
+snapkv+fark               1.000           0.821         0.675
+snapkv+igne               1.000           1.000         1.000
+snapkv+rastgele           0.582           0.577         0.605
