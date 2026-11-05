@@ -45,6 +45,9 @@ seçilen konumlar zorla eklenir; yer açmak için tutulanlardan en düşük puan
     fark      iki sürümü ayıran token'lar (fark boşsa, ör. olumlu sürümde "değil" yok: cevap kelimesinin token'ları)
     rastgele  aynı sayıda, o kafada tutulmamış rastgele konum (iğne dışından); kontrol
     igne      iğne cümlesinin bütün token'ları (üst sınır)
+
+--koruma kelime,ekli (keşif, varsayılan kapalı): soruyu görmeden koruma kuralları, koşul adı "yontem~kural";
+puan kelime düzeyine çıkarılır, bütçe aynı (deney/koruma.py).
 """
 
 import argparse
@@ -98,7 +101,7 @@ ALANLAR = [
 
 def press_yap(yontem, butce, k_len):
     """kvpress press'i; oran pilottaki gibi (dongu.press_kur), böylece compute_n_kept tam olarak `butce` verir."""
-    yontem = yontem.split("+")[0]
+    yontem = re.split(r"[+~]", yontem)[0]
     if butce >= k_len:
         raise ValueError(f"bütçe {butce} bağlamdan ({k_len}) küçük olmalı")
     oran = 1 - (butce + 0.5) / k_len
@@ -110,9 +113,10 @@ class CokluKayit(BasePress):
     """Ön doldurmada önbelleğe dokunmaz. Her katmanda, her (yöntem, bütçe) için kvpress'in tutacağı
     indeksleri ScorerPress.compress ile aynı şekilde hesaplayıp saklar."""
 
-    def __init__(self, presler):
+    def __init__(self, presler, koruma=None):
         self.presler = presler                       # {(yontem, butce): press}
         self.indeksler = {k: [] for k in presler}    # her katman için (1, kafa, n_kept), topk sırasıyla
+        self.koruma = koruma                         # (kelime_id, ekli): "yontem~kural" koşulları için
 
     def post_init_from_model(self, model):
         for p in self.presler.values():
@@ -122,6 +126,9 @@ class CokluKayit(BasePress):
         k_len = keys.shape[2]
         for k, p in self.presler.items():
             s = p.score(module, hidden_states, keys, values, attentions, kwargs)
+            if "~" in k[0]:
+                from koruma import donustur
+                s = donustur(s, k[0].split("~")[1], *self.koruma)
             self.indeksler[k].append(s.topk(compute_n_kept(k_len, p.compression_ratio), dim=-1).indices)
         return keys, values
 
@@ -207,7 +214,7 @@ def geri_uygula(indeksler, tur, araliklar, k_len, tohum):
 
 
 @torch.no_grad()
-def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_aralik=None, geri=None):
+def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_aralik=None, geri=None, koruma=None):
     """Bir bağlamın bütün koşulları.
 
     birimler: [(önek_ids, [soru_ids, ...])]. Soru sonra: tek birim (bağlam, bütün sorular). Soru önce: sıra başına bir birim
@@ -223,7 +230,7 @@ def baglam_isle(model, birimler, kosullar, harfler, eos=None, serbest=0, logp_ar
     for b, (onek, sorular) in enumerate(birimler):
         k_len = onek.shape[1]
         taban = {(k[0].split("+")[0], k[1]) for k in kosullar if k[0] != "tam"}
-        kayit = CokluKayit({k: press_yap(*k, k_len) for k in sorted(taban)})
+        kayit = CokluKayit({k: press_yap(*k, k_len) for k in sorted(taban)}, koruma)
         cache = DynamicCache()
         with kayit(model):
             h = model.model(input_ids=onek, past_key_values=cache).last_hidden_state
@@ -383,7 +390,7 @@ def baglam_kur(tok, samanlik, satir, karsi_satir, bolme, konum):
     ids = once_ids + igne_ids + sonra_ids
     return {
         "ids": ids, "araliklar": araliklar, "parcalar": parcalar, "soru_eki": soru_eki,
-        "birlesik_ayni": int(ids == enc(baglam_str)) if bolme == "normal" else "",
+        "birlesik_ayni": int(ids == enc(baglam_str)) if bolme == "normal" else "", "baglam_str": baglam_str,
     }
 
 
@@ -426,7 +433,8 @@ def main(argv=None, model=None):
     ap.add_argument("--ignesiz", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--sinir", type=int, default=0, help="yalnız ilk N satır (kuru çalışma)")
     ap.add_argument("--geri", default="", help="H5 geri yükleme: fark,rastgele,igne (boşsa kapalı)")
-    ap.add_argument("--geri-yontemler", default="snapkv,expected")
+    ap.add_argument("--geri-yontemler", default="snapkv,expected", help="--geri ve --koruma hangi yöntemlere")
+    ap.add_argument("--koruma", default="", help="keşif: kelime,ekli (boşsa kapalı)")
     args = ap.parse_args(argv)
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -453,7 +461,14 @@ def main(argv=None, model=None):
     butceler = [int(b) for b in args.butceler.split(",") if b]
     siralar = SIRALAR[args.siralar]
     geri_turler = [g for g in args.geri.split(",") if g]
-    geri_yontem = set(args.geri_yontemler.split(",")) if geri_turler else set()
+    koruma_turler = [g for g in args.koruma.split(",") if g]
+    assert set(koruma_turler) <= {"kelime", "ekli"}, args.koruma
+    geri_yontem = set(args.geri_yontemler.split(",")) if geri_turler or koruma_turler else set()
+    if koruma_turler:
+        if args.soru_once or args.bolmeler != "normal":
+            raise ValueError("--koruma yalnız soru sonra ve normal bölmeyle")
+        from koruma import Isaretleyici
+        isaretleyici = Isaretleyici()
     assert set(geri_turler) <= {"fark", "rastgele", "igne"}, args.geri
     if geri_turler and args.soru_once:
         raise ValueError("--geri soru önce kipinde yok")
@@ -529,6 +544,7 @@ def main(argv=None, model=None):
             for bolme in args.bolmeler.split(","):
                 kosullar = [("tam", None)] + [(y, b) for y in ys for b in butceler]
                 kosullar += [(f"{y}+{g}", b) for y in ys if y in geri_yontem for g in geri_turler for b in butceler]
+                kosullar += [(f"{y}~{g}", b) for y in ys if y in geri_yontem for g in koruma_turler for b in butceler]
                 anahtarlar = {k: (satir["cift_id"], satir["surum"], konum, bolme, soru_yeri, args.soru_bicimi, k[0],
                                   str(k[1] or ""))
                               for k in kosullar}
@@ -547,7 +563,8 @@ def main(argv=None, model=None):
                 kosullar = [k for k in kosullar if k[1] is None or k[1] < k_len]
                 logp_aralik = {"igne": ar["igne"], "kelime": ar["kelime"]}
                 geri = {"araliklar": ar, "tohum": zlib.crc32(f"{satir['cift_id']}|{satir['surum']}|{konum}".encode())}
-                sonuc, log_p = baglam_isle(model, birimler, kosullar, harfler, eos, args.serbest, logp_aralik, geri)
+                kor = isaretleyici(tok, b["baglam_str"], ids, model.device) if koruma_turler else None
+                sonuc, log_p = baglam_isle(model, birimler, kosullar, harfler, eos, args.serbest, logp_aralik, geri, kor)
                 sure = round(time.time() - t, 2)
                 ozet = []
                 for k in kosullar:
