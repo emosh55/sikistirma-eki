@@ -1,0 +1,48 @@
+=== sonuclar/koruma_test.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    39      19              0
+hal_yakin          5           2     5       2              0
+kok               36          13    36      13              0
+olumsuzluk        33          11    31      11              2
+
+=== H6 (Holm 2 test): kayıp(taban) − kayıp(ekli_fiil), hal eki, bütün bütçeler
+hipotez   yontem  n  etki  ga_alt  ga_ust p p_holm      karar
+     H6   snapkv 39 0.045   0.032   0.063 0      0 doğrulandı
+     H6 expected 39 0.136   0.081   0.207 0      0 doğrulandı
+
+=== Betimsel eşli farklar (Holm dışı, iki yönlü p)
+  yontem     kural       grup                               olcu  n  medyan     p
+  snapkv ekli_fiil        hal                kayıp azalması, tüm 39   0.045     0
+  snapkv ekli_fiil        kok                kayıp azalması, tüm 36   0.008 0.006
+  snapkv ekli_fiil olumsuzluk                kayıp azalması, tüm 31  -0.000     1
+  snapkv ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.054  0.19
+  snapkv      ekli        hal                kayıp azalması, tüm 39   0.048     0
+  snapkv      ekli        kok                kayıp azalması, tüm 36  -0.003  0.55
+  snapkv      ekli olumsuzluk                kayıp azalması, tüm 31  -0.001  0.85
+  snapkv      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.157 0.009
+expected ekli_fiil        hal                kayıp azalması, tüm 39   0.136     0
+expected ekli_fiil        kok                kayıp azalması, tüm 36   0.015 0.019
+expected ekli_fiil olumsuzluk                kayıp azalması, tüm 31  -0.018 0.053
+expected ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.001   0.9
+expected      ekli        hal                kayıp azalması, tüm 39   0.063     0
+expected      ekli        kok                kayıp azalması, tüm 36   0.010  0.19
+expected      ekli olumsuzluk                kayıp azalması, tüm 31  -0.020 0.007
+expected      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.175 0.007
+kayıp azalması > 0: kural kaybı azaltıyor. Olumsuzlukta eğilim farkı > 0: 'olumsuz'a kayma azalıyor.
+
+=== Betimsel: grup medyanı kayıp / eğilim kayması (çift başına; tüm = 2048–7168, alt = 2048–4096)
+                                 hal     hal_yakin           kok    olumsuzluk
+snapkv tüm              0.35 / +0.36  0.63 / +0.65  0.24 / +0.03  0.27 / -0.72
+snapkv alt              0.63 / +0.32  0.88 / +0.68  0.45 / +0.08  0.54 / -1.17
+snapkv~ekli_fiil tüm    0.30 / +0.19  0.58 / +0.93  0.23 / +0.09  0.27 / -0.67
+snapkv~ekli_fiil alt    0.56 / +0.23  0.85 / +0.87  0.45 / +0.23  0.53 / -1.11
+snapkv~ekli tüm         0.31 / +0.34  0.59 / +0.89  0.24 / +0.04  0.27 / -0.76
+snapkv~ekli alt         0.59 / +0.27  0.83 / +0.82  0.45 / +0.09  0.51 / -1.08
+expected tüm            0.41 / +0.54  0.52 / +0.17  0.27 / -0.07  0.30 / -0.65
+expected alt            0.72 / +0.71  0.86 / +0.34  0.49 / -0.10  0.53 / -1.27
+expected~ekli_fiil tüm  0.28 / +0.33  0.38 / +0.42  0.24 / -0.10  0.32 / -0.75
+expected~ekli_fiil alt  0.48 / +0.51  0.64 / +1.23  0.44 / -0.20  0.56 / -1.40
+expected~ekli tüm       0.35 / +0.34  0.37 / +0.44  0.25 / -0.05  0.31 / -1.02
+expected~ekli alt       0.52 / +0.47  0.62 / +1.07  0.47 / +0.02  0.56 / -1.74

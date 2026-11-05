@@ -498,3 +498,20 @@ Yeni kurallar: **ekli_fiil** = ekli + zaman eki taşıyan bütün fiiller (oluml
 - **Olumsuzlukta tahmin tutmadı.** Olumlu fiilleri de korumak kaymayı azaltmadı, Expected'de olumsuza kaymayı daha da artırdı. Demek ki §21'deki "tek yönlü işaret" açıklaması yeterli değil; olumsuzluğu korumak metindeki fiili tutmakla çözülmüyor. Olumsuzluk kaybı yalnız bütçe 4096'da var (6144'te 0, 2048'de hepsi kayıp).
 - Bütün kurallar H5 üst sınırının (fark geri konunca hal kaybı ~0,2 azalıyor) küçük bir kısmı. Soruyu görmeden çalışan basit kurallarla kayıp ancak 0,02–0,05 azalıyor.
 - Raporda: "soruyu görmeden ek koruma kuralı küçük ama tutarlı kazanç verir (hal eki), olumsuzlukta vermez; ekin kendisi değil kelime / cümle bağlamı önemli." Keşif sonucu; test verisinde doğrulanmadı.
+
+## 23. H6: koruma kuralı test verisinde (ek ön kayıt, 5 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_koruma.md` (kilit d09b5b2). Koşu `sonuclar/koruma_test.csv` (test çiftleri, hal / kök / olumsuzluk, SnapKV ve ExpectedAttention, 6 bütçe, 3 konum). Kontrol koşusu geçti (bütçe aynı, taban ana testle aynı). Analiz `analiz/koruma_test_analiz.py`, çıktı `sonuclar/koruma_test_analiz_cikti.txt`.
+
+**H6 (Holm 2): ekli_fiil kuralı hal eki kaybını azaltır, bütün bütçeler**
+
+| | etki (medyan) | %95 GA | karar |
+| --- | --- | --- | --- |
+| SnapKV | 0,045 | [0,032; 0,063] | **doğrulandı** |
+| ExpectedAttention | 0,136 | [0,081; 0,207] | **doğrulandı** |
+
+- **Betimsel (hal, çift başına medyan kayıp):** SnapKV 0,35 → 0,30; ExpectedAttention 0,41 → 0,28. Karşılaştırma için H5'te ayırt edici token'lar (soruyu bilerek) geri konunca 0,16 / 0,26 idi. Yani ExpectedAttention'da soruyu görmeyen kural bu üst sınıra yaklaşıyor (0,28'e karşı 0,26); SnapKV'de kazancın küçük bir kısmı.
+- Keşifteki etki (§22: 0,04 / 0,05) testte tekrarlandı, Expected'de daha büyük çıktı.
+- **Kök:** küçük kazanç (0,01–0,015), zarar yok.
+- **Olumsuzluk:** kural yardım etmiyor (kayıp değişmiyor). Keşifteki gibi ~ekli kuralı alt bütçede "olumsuz"a kaymayı artırıyor (SnapKV −0,16, Expected −0,18, p < 0,01). ekli_fiil'de bu artış yok (−0,05 / 0,00, anlamsız).
+- **Rapor / TÜBİTAK için:** "Soruyu görmeden, yalnız biçimbilim işaretlerine bakan basit bir koruma kuralı (hal ekli ve çekimli kelimeleri bütün tutmak) hal eki kaybını ön kayıtlı testte azalttı (iki yöntemde de); olumsuzlukta etkisiz." Tek model (Qwen3-8B), tek dil.
