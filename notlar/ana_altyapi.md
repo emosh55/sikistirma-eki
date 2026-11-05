@@ -515,3 +515,19 @@ Ek ön kayıt `notlar/ana_deney_kayit_koruma.md` (kilit d09b5b2). Koşu `sonucla
 - **Kök:** küçük kazanç (0,01–0,015), zarar yok.
 - **Olumsuzluk:** kural yardım etmiyor (kayıp değişmiyor). Keşifteki gibi ~ekli kuralı alt bütçede "olumsuz"a kaymayı artırıyor (SnapKV −0,16, Expected −0,18, p < 0,01). ekli_fiil'de bu artış yok (−0,05 / 0,00, anlamsız).
 - **Rapor / TÜBİTAK için:** "Soruyu görmeden, yalnız biçimbilim işaretlerine bakan basit bir koruma kuralı (hal ekli ve çekimli kelimeleri bütün tutmak) hal eki kaybını ön kayıtlı testte azalttı (iki yöntemde de); olumsuzlukta etkisiz." Tek model (Qwen3-8B), tek dil.
+
+## 24. H5 İngilizcede (ek ön kayıt, 5 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_geri_ingilizce.md`. Koşu `sonuclar/ingilizce_geri.csv`, analiz `analiz/geri_analiz.py`, çıktı `sonuclar/ingilizce_geri_analiz_cikti.txt`. Tutulma kontrolü geçti (+fark'ta fark 1,00, +iğne'de iğne 1,00, +rastgele tabanla aynı).
+
+**Hipotezler (Holm 6): altısı da doğrulandı.**
+
+| | SnapKV | ExpectedAttention |
+| --- | --- | --- |
+| H5-1 fark geri konunca hal (to/from) kaybı azalır | 0,16 [0,12; 0,21] | 0,15 [0,11; 0,18] |
+| H5-2 rastgele koymaktan daha çok | 0,16 [0,13; 0,21] | 0,15 [0,11; 0,18] |
+| H5-3 olumsuzlukta "olumsuz"a kayma azalır (alt bütçe) | 0,28 [0,05; 0,73] | 0,87 [0,41; 1,05] |
+
+- **Betimsel (hal, medyan kayıp):** SnapKV 0,31 → +fark 0,12 → +iğne ~0; rastgele 0,31. Expected 0,43 → 0,24 → ~0; rastgele 0,42.
+- Türkçe H5 (§20) ile aynı tablo: kayıp iğne token'larının atılmasından geliyor, ayırt edici kelimeyi geri koymak kaybın yarısından fazlasını kurtarıyor, rastgele token hiçbir şey yapmıyor. Türkçede SnapKV'de H5-3 zayıftı (p_holm 0,051), İngilizcede doğrulandı.
+- Yorum: mekanizma dilden bağımsız. Türkçede ayırt edici bilgi ekte, İngilizcede ayrı kelimede (to/from, not); ikisinde de atılan o küçük parça.
