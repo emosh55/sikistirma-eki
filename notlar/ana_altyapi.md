@@ -478,3 +478,23 @@ Kurallar (bütçe eşit, puan kelime düzeyine çıkarılır): **kelime** = her 
 - **ekli** kuralı hal ekinde küçük ama tutarlı bir kazanç veriyor, kök çiftlerine zarar vermiyor. H5'teki üst sınırın (fark geri konunca hal kaybı ~0,2 azalıyordu) ancak küçük bir kısmı: soruyu görmeden hangi ekin önemli olduğunu bilmek zor.
 - Olumsuzlukta ekli kuralı yardım etmiyor, Expected'de "olumsuz"a kaymayı artırıyor. Olası neden: kural yalnız olumsuz sürümdeki fiili ("edilmedi") korur, olumlu sürümdeki ("edildi") işaretsiz kalır; korunan bilgi tek yönlü.
 - Sonraki deneme (keşif): olumsuzlukta fiillerin hepsini (olumlu ve olumsuz) işaretlemek; hal ekinde yalnız iğne benzeri kısa cümleler değil, metindeki bütün ekli kelimeler korunduğu için bütçe yayılıyor, kelime başına koruma yerine ek token'ının kendisini (ve bir komşusunu) korumak.
+
+## 22. Keşif: koruma kuralları, 2. deneme (5 Kasım)
+
+**Ön kayıtlı değil.** `analiz/koruma_kesif2.ipynb`, `sonuclar/koruma_kesif2.csv` (9690 satır; §21 ile aynı çiftler, bütçeler, konum). Çıktı `sonuclar/koruma_analiz2_cikti.txt`. Kontrol geçti: §21 ile ortak 5130 satırda (taban, ~ekli, tam, iğnesiz) p_dogru farkı 0.
+
+Yeni kurallar: **ekli_fiil** = ekli + zaman eki taşıyan bütün fiiller (olumlu "edildi" de korunur); **ek_token** = ekli kelimelerde yalnız ekin başladığı token ve sonrası.
+
+**Sonuç (çift başına kayıp azalması, bütün bütçeler, düzeltmesiz):**
+
+| | SnapKV hal | SnapKV olumsuzluk | Expected hal | Expected olumsuzluk | kök SnapKV / Expected |
+| --- | --- | --- | --- | --- | --- |
+| ek_token | +0,015 (p 0,001) | 0,00 | +0,03 (p < 0,001) | 0,00 | 0,00 / 0,00 |
+| ekli (§21) | +0,02 (p 0,003) | 0,00 | +0,05 (p < 0,001) | −0,03 | 0,00 / +0,01 |
+| ekli_fiil | **+0,04 (p 0,001)** | 0,00 | **+0,05 (p < 0,001)** | **−0,045**, olumsuza kayma artıyor (−0,21) | +0,01 / +0,02 |
+
+- **ek_token, ekli'den zayıf.** Yalnız ek token'ını korumak kelimenin tamamını korumaktan az kazandırıyor. H5 ile aynı yönde: bilgi yalnız ek token'ında değil, kelimenin geri kalanında (ve cümlede).
+- **ekli_fiil hal ekinde en iyisi** (SnapKV'de ekli'nin iki katı), kökte de küçük kazanç veriyor. Muhtemel neden: iğne cümlesinin fiili de korunuyor, yani etki ekten çok "iğne cümlesinin daha çok parçası kalıyor".
+- **Olumsuzlukta tahmin tutmadı.** Olumlu fiilleri de korumak kaymayı azaltmadı, Expected'de olumsuza kaymayı daha da artırdı. Demek ki §21'deki "tek yönlü işaret" açıklaması yeterli değil; olumsuzluğu korumak metindeki fiili tutmakla çözülmüyor. Olumsuzluk kaybı yalnız bütçe 4096'da var (6144'te 0, 2048'de hepsi kayıp).
+- Bütün kurallar H5 üst sınırının (fark geri konunca hal kaybı ~0,2 azalıyor) küçük bir kısmı. Soruyu görmeden çalışan basit kurallarla kayıp ancak 0,02–0,05 azalıyor.
+- Raporda: "soruyu görmeden ek koruma kuralı küçük ama tutarlı kazanç verir (hal eki), olumsuzlukta vermez; ekin kendisi değil kelime / cümle bağlamı önemli." Keşif sonucu; test verisinde doğrulanmadı.
