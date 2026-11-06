@@ -567,3 +567,24 @@ Ek ön kayıt `notlar/ana_deney_kayit_geri_ingilizce.md`. Koşu `sonuclar/ingili
 **Madencilik bölümü (yeniden kuruldu):** `analiz/madencilik.ipynb` + `analiz/madencilik.py`, tablolar `sonuclar/madencilik/`. Token kaydı ana veri (keşif 54 belge / 432 000 token, doğrulama 48 belge / 384 000 token), model keşifte ayarlanıp doğrulamada bir kez ölçülüyor. Atılmayı çoğunlukla konum belirliyor (AUC 0,85); biçimbilim katkısı küçük ama yeni belgelerde de var (SnapKV +0,002, Expected +0,013, GA sıfırı içermiyor). Apriori kuralları doğrulama belgelerinde tekrar ediyor; -den eki token'ı -e'ninkinden sık atılıyor (SnapKV %60 / %54, Expected %68 / %51). Kümeleme: test çiftlerinin bozulma profili dilbilgisi grubunu izlemiyor (ARI 0,02); hal çiftleri tam önbellekte bile karşı seçeneğe %17 olasılık veriyor (kök %1), yani baştan sınıra yakın; tavan sorunuyla aynı yöne işaret ediyor.
 
 **Hâlâ açık (GPU ya da yeni veri gerekir):** olasılıkları yuvarlamadan kaydedip yeniden koşmak; token sayısı eşit kök çiftleri; koruma kuralı için rastgele kelime kontrolü; İngilizce samanlıkta seçenek kelimesi dışlama; yeni, dokunulmamış test seti.
+
+## 26. Qwen3-4B ile tekrar ve H6 kuralı (ek ön kayıt, 6 Kasım)
+
+Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yalnız süre ölçümü hücresi). Koşu `sonuclar/qwen4b_test.csv` (34 959 satır, ızgara eksiksiz, 129 çift). Ön kontrol geçti, sınırda: 20 satırda doğru 0,65 (eşik 0,60), kütle 1,00. Çıktılar `sonuclar/qwen4b_analiz_cikti.txt`, `sonuclar/qwen4b_koruma_cikti.txt`; tavan duyarlılığı (`analiz/duyarlilik_tavan.py`, keşif) `sonuclar/qwen4b_duyarlilik.txt`.
+
+**Eleme:** hal 49 → 28 (15 şablon), kök 36 → 35, olumsuzluk 33 → 32. Hal 30'un altında: **kurala göre hal içeren hipotezler (H-A1, H-A4, H6) betimsel.**
+
+| | SnapKV | ExpectedAttention |
+| --- | --- | --- |
+| H-A1 hal > kök (ayrım kaybı, üst bütçe) | 0,107 [0,04; 0,24], p_holm 0,16, betimsel | 0,146 [0,06; 0,34], p_holm 0,004, betimsel |
+| H-A2 olumsuzluk > kök | doğrulanmadı | zayıf |
+| H-A3 olumsuzluk eğilimi < 0 (alt bütçe) | −1,33, p_holm 0,003, **doğrulandı** | −0,96, p_holm 0,003, **doğrulandı** |
+| H-A4 hal eğilimi > 0 | +0,45, p_holm 0,002, betimsel | +0,54, p_holm 0,003, betimsel |
+| H6 ekli_fiil hal kaybını azaltır | 0,027 [0,002; 0,11], betimsel | 0,131 [0,10; 0,21], betimsel |
+
+- **8B ile aynı yön**, ön kayıttaki okumaya göre "boyuttan bağımsız (4B–8B)", ama hal tarafı betimsel. H6 Expected etkisi 8B ile neredeyse aynı (0,13 / 0,14).
+- **Tavan 4B'de yok** (tam önbellekte tavanda: kök %8, hal %0, olumsuzluk %28). Buna rağmen ayrım kaybında hal > kök duruyor (Expected şablon düzeyi p 0,006, SnapKV 0,064). Yani 8B'deki H-A1 farkı yalnız tavandan gelmiyor. Ama tavansız ölçüde (p_doğru düşüşü) fark yine küçük ve anlamsız (0,008 / 0,012): hal çiftlerinde kaybolan, iki seçeneği ayırma gücü; doğru cevabın olasılığı kökle aynı ölçüde düşüyor.
+- **H-A4 4B'de güçlü:** hal ekinde eğilim "-e" tarafına kayıyor (8B'de zayıftı).
+- **H6 özgüllüğü:** ekli_fiil kuralı kök çiftlerinde de kaybı azaltıyor (SnapKV 0,031, Expected 0,031). Kazancın bir kısmı ekten değil iğne cümlesinin fiilinin korunmasından; rastgele kelime kontrolü eksikliği (§25) burada da geçerli.
+- **H-A3 olasılıkla (keşif):** 8B ile aynı. Olumsuz seçeneğin olasılığı azalıyor (−0,11 / −0,10); olumlu sürüm daha çok kaybediyor (0,48 / 0,40, 0,43 / 0,33). "Olumlu cümle daha kırılgan".
+- Knorm kararsız oranı 0,32 (8B 0,11); StreamingLLM son konum doğru 0,91.
