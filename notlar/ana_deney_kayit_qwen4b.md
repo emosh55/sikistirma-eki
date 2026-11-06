@@ -14,4 +14,4 @@ Neden: (1) model boyu: aynı aile, daha küçük model, 4090'a sığan boyut mer
 
 ## Sapmalar
 
-Yok.
+1. **6 Kasım, veri üretilmeden önce:** süre ölçümü hücresinde (T5) samanlık yolu yanlıştı (`veri/ham/{belge_id}.txt`; test çiftlerinin samanlığı `veri/dogrulama/ham/`, satırın `samanlik` alanında). Hücre ilk bağlamda durdu, hiçbir sonuç dosyası yazılmadı. Yol `ana.py` ile aynı kurala getirildi (`samanlik` alanı, yoksa eski kalıp). Hipotezler, koşullar ve analiz değişmedi.
