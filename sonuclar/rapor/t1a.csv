@@ -1,0 +1,7 @@
+veri,belge,satir,satir_ne,aciklama
+"token kaydı, keşif",54,432000,token,iğnesiz TBMM metni; %89 kelime token'ı
+"token kaydı, doğrulama",48,384000,token,iğnesiz TBMM metni; %87 kelime token'ı
+"iğne deneyi, Qwen3-8B, Türkçe",48,16383,koşu,"129 çift, 6 koşul; samanlık = doğrulama belgeleri"
+"iğne deneyi, Llama-3.1-8B, Türkçe",48,16383,koşu,"129 çift, 6 koşul; samanlık = doğrulama belgeleri"
+"iğne deneyi, Qwen3-4B, Türkçe",48,34959,koşu,"129 çift, 10 koşul; samanlık = doğrulama belgeleri"
+"iğne deneyi, Qwen3-8B, İngilizce",48,16383,koşu,"129 çift, 6 koşul; samanlık = doğrulama belgeleri"

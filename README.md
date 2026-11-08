@@ -212,6 +212,7 @@ Tek samanlık, iğne ortada, kategori başına 10 çift. **Bunlar sinyal, kanıt
 
 - [ ] Sağlamlık: farklı tohum (seed), farklı samanlık örneklemi, bootstrap güven aralıkları
 - [ ] Etkileşimli demo: bir cümle seç, bütçeyi kaydır, hangi token'ların tutulduğunu renkli gör
+- [x] `analiz/rapor.ipynb` (kod `analiz/rapor.py`): rapordaki 10 şeklin sayıları ve T1–T7 tabloları `sonuclar/rapor/`'a (grafik çizmez; çizimler Emre ve Mert'te, sütunlar `sonuclar/rapor/BENIOKU.md`'de). Ayrıca bütün analiz betiklerini yeniden çalıştırıp kayıtlı çıktılarla karşılaştırır (8 Kasım: hepsi aynı)
 - [ ] Rapor (yöntem, bulgular, sınırlılıklar, sonradan yapılan değişiklikler) ve sunum
 
 ---
@@ -367,9 +368,9 @@ Hızlı yol K2'de ölçüldü: 3,3 kat. Süre artık çoğunlukla soru adımınd
 | Klasör | İçerik |
 | --- | --- |
 | `deney/` | Deney kodu: **`ana.py` (ana deney: tek ön doldurma, çok yöntem × bütçe, 6 soru sırası)**, `cift_uret.py` (şablondan çift üretimi, zeyrek denetimi, belge ataması), `dongu.py` (A/B pilot döngüsü), `uc_secenek.py` (üç seçenekli soru), `bolme.py` (zorla morfem bölme), `token_kayit.py` / `ozellik.py` / `token_dogrulama.py` (token düzeyi tutulma, biçimbilim, ön kayıtlı testler), `hedefli_sil.py` (token'ları elle silme), `tbmm_indir.py` (tutanak temizleme), `token_ek.py`, `model_ayir.py`, `smoke.py` |
-| `analiz/` | Notebook'lar: TBMM ön işleme, pilot, hedefli silme, üç seçenek denemeleri |
+| `analiz/` | Notebook'lar: TBMM ön işleme, pilot, hedefli silme, üç seçenek denemeleri, deney koşuları, `madencilik.ipynb`, `rapor.ipynb` (rapor sayıları, yeniden üretim kontrolü). Analiz betikleri (`*_analiz.py`) |
 | `veri/` | Çift dosyaları (`*.jsonl`), TBMM künyesi ve adres listesi. `veri/ham/` ve `veri/html/` GitHub'da yok, notebook ile yeniden üretilir |
-| `sonuclar/` | Deney çıktıları (CSV) |
+| `sonuclar/` | Deney çıktıları (CSV) ve analiz çıktıları (`*_cikti.txt`). `sonuclar/madencilik/`: madencilik tabloları. `sonuclar/rapor/`: rapordaki şekillerin sayıları ve tablolar |
 | `notlar/` | Ön kayıtlar (`kararlar.md`, `kararlar_ek.md`, `token_onkayit.md`), `pilot_karari.md`, `arastirma_iyilestirme.md`, `ana_altyapi.md` (ana deney kararları ve kaynakları) |
 
 **Kurulum**

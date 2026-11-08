@@ -1,0 +1,17 @@
+adim,ne,bolum,hucre
+1,sütun isimleri,1. Veriyi okuma ve tanıma,4
+2,read_csv,1. Veriyi okuma ve tanıma,4
+3,head / tail,1. Veriyi okuma ve tanıma,4
+4,shape / size,1. Veriyi okuma ve tanıma,4
+5,info,1. Veriyi okuma ve tanıma,5
+6,unique,1. Veriyi okuma ve tanıma,5
+7,fillna,2. Ön işleme,8
+8,describe,1. Veriyi okuma ve tanıma,6
+9,dropna,2. Ön işleme,8
+10,duplicated,2. Ön işleme,8
+11,isnull().sum(),2. Ön işleme,8
+12,aykırı değer,2. Ön işleme,8
+13,kategorik → sayısal (get_dummies),2. Ön işleme,8
+14,normalizasyon,"3. Sınıflandırma: ""bu token atılır mı?""",10
+15,"doğruluk ölçüleri (karışıklık matrisi, doğruluk)","3. Sınıflandırma: ""bu token atılır mı?""",10
+16,hiperparametre optimizasyonu,"3. Sınıflandırma: ""bu token atılır mı?""",10

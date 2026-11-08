@@ -1,0 +1,19 @@
+yontem,aile,sutun,auc_dusus,sd
+snapkv,konum,4,0.3402,0.0022
+snapkv,yüzey,13,0.0287,0.0009
+snapkv,sözcük türü,9,0.0034,0.0002
+snapkv,öbür ekler,7,0.0027,0.0002
+snapkv,hal eki,7,0.0003,0.0001
+snapkv,olumsuzluk,2,0.0001,0.0
+expected,konum,4,0.3163,0.0023
+expected,yüzey,13,0.097,0.0014
+expected,sözcük türü,9,0.0172,0.0006
+expected,öbür ekler,7,0.0144,0.0003
+expected,hal eki,7,0.0042,0.0002
+expected,olumsuzluk,2,0.0004,0.0
+knorm,yüzey,13,0.1821,0.0005
+knorm,konum,4,0.1004,0.0007
+knorm,öbür ekler,7,0.0789,0.001
+knorm,sözcük türü,9,0.0059,0.0002
+knorm,hal eki,7,0.0056,0.0002
+knorm,olumsuzluk,2,0.0007,0.0001

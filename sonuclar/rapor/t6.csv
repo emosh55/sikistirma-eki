@@ -1,0 +1,7 @@
+hedef,özellik seti,eğitim / test satırı,testte pozitif oranı,PR-AUC,ROC-AUC
+doğru değil,temel,12264 / 7608,0.294,0.757,0.891
+doğru değil,+kategori,12264 / 7608,0.294,0.762,0.893
+doğru değil,+ek türü,12264 / 7608,0.294,0.769,0.896
+karşı (ters okuma),temel,12264 / 7608,0.016,0.023,0.651
+karşı (ters okuma),+kategori,12264 / 7608,0.016,0.033,0.741
+karşı (ters okuma),+ek türü,12264 / 7608,0.016,0.035,0.745
