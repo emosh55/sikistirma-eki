@@ -53,6 +53,7 @@ puan kelime düzeyine çıkarılır, bütçe aynı (deney/koruma.py).
 import argparse
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -90,7 +91,7 @@ ALANLAR = [
     "yontem", "butce", "butce_orani", "baglam_token", "kalan_token", "igne_bas", "igne_konum",
     "igne_tok", "kelime_tok", "ek_tok", "fark_tok", "parcalar", "log_p_igne", "log_p_kelime",
     *[f"{a}_tutulan" for a in ARALIKLAR], "fark_tam_tutulan", "fark_katman",
-    "p_dogru", "p_karsi", "p_yok", "kutle", "cevap", "p_siralar", "p_soru_sira", "serbest",
+    "p_dogru", "p_karsi", "p_yok", "lp_dogru", "lp_karsi", "lp_yok", "kutle", "cevap", "p_siralar", "p_soru_sira", "serbest",
     "s0_samanlikta", "s1_samanlikta", "govde_samanlikta", "birlesik_ayni", "baglam_sure_sn",
     "kvpress", "transformers", "torch", "dikkat", "commit",
 ]
@@ -154,7 +155,8 @@ def sor(model, cache, k_len, sorular, harfler, eos=None, serbest=0):
         pos = torch.arange(k_len, k_len + q.shape[1], device=model.device).unsqueeze(0)
         cikis = model(input_ids=q, past_key_values=cache, position_ids=pos, logits_to_keep=1)
         lp = cikis.logits[0, -1].float().log_softmax(-1)
-        sonuclar.append([lp[h].exp().item() for h in harfler])
+        # exp çift hassasiyette: float32'de 1e-38'in altı 0'a iniyordu (tavan incelemesi, 24 Kasım)
+        sonuclar.append([math.exp(lp[h].item()) for h in harfler])
         if serbest and j == 0:
             t, p = lp.argmax().view(1, 1), k_len + q.shape[1]
             for _ in range(serbest):
@@ -309,7 +311,9 @@ def puanla(olas, siralar, dogru_i):
     p = [x / n for x in toplam]
     p_dogru, p_karsi, p_yok = p[dogru_i], p[1 - dogru_i], p[2]
     cevap = max([("dogru", p_dogru), ("karsi", p_karsi), ("yok", p_yok)], key=lambda x: x[1])[0]
-    return {"p_dogru": round(p_dogru, 4), "p_karsi": round(p_karsi, 4), "p_yok": round(p_yok, 4),
+    # lp_*: yuvarlanmamış log olasılık (tavan incelemesi, 24 Kasım). p_* sütunları eskisi gibi 4 basamak.
+    lp = {f"lp_{a}": (repr(math.log(v)) if v > 0 else "") for a, v in [("dogru", p_dogru), ("karsi", p_karsi), ("yok", p_yok)]}
+    return {**lp, "p_dogru": round(p_dogru, 4), "p_karsi": round(p_karsi, 4), "p_yok": round(p_yok, 4),
             "kutle": round(kutle / n, 4), "cevap": cevap, "p_siralar": json.dumps(detay)}
 
 

@@ -589,3 +589,7 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **H-A3 olasılıkla (keşif):** 8B ile aynı. Olumsuz seçeneğin olasılığı azalıyor (−0,11 / −0,10); olumlu sürüm daha çok kaybediyor (0,48 / 0,40, 0,43 / 0,33). "Olumlu cümle daha kırılgan".
 - Knorm kararsız oranı 0,32 (8B 0,11); StreamingLLM son konum doğru 0,91.
 - **Süre (T5, betimsel, Qwen3-8B, 10 test bağlamı, ~8000 token / ~2800 kelime, `sonuclar/kural_sure.csv`):** kural işaretleme (zeyrek, CPU) soğuk önbellekle medyan 1,92 sn, ön doldurma (GPU) 1,65 sn. Aynı kelimeler önbellekteyken işaretleme 0,015 sn. Yani ilk kez görülen metinde kural ön doldurmadan biraz uzun sürüyor; kelime önbelleği dolunca maliyet ihmal edilebilir. İşaretleme yalnız metne bakıyor, ön doldurmayla paralel çalıştırılabilir (denenmedi).
+
+## 27. Tavan incelemesi: yuvarlamadan yeniden koşu (keşif, 24 Kasım; koşu bekliyor)
+
+**Ön kayıtlı değil.** §25'te "hâlâ açık" kalan ilk madde. `deney/ana.py` artık her satıra yuvarlanmamış log olasılık da yazıyor (`lp_dogru`, `lp_karsi`, `lp_yok`; harf olasılığı çift hassasiyette, eskiden float32'de 1e-38'in altı 0 oluyordu). Eski sütunlar aynı (4 basamak), yani eski koşular ve analizler değişmez. Koşu `analiz/tavan_ham.ipynb` (Qwen3-8B, test, SnapKV + Expected, 3 konum, 6 bütçe), analiz `analiz/tavan_ham_analiz.py` → `sonuclar/tavan_ham_cikti.txt`. Eleme eski ölçüyle (çift kümesi aynı); ayrım E eklenmeden, L_ham = log p0 − log p1. Aynı test seti tekrar kullanıldığı için sonuç keşif.
