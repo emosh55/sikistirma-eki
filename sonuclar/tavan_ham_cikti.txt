@@ -1,0 +1,39 @@
+=== sonuclar/tavan_ham.csv
+Yeniden üretim: 10191 / 10191 satır eski koşuyla eşleşti; en büyük olasılık farkı 0.0000; cevabı değişen satır 0
+(0,0001 civarı fark yuvarlamadan gelir; daha büyükse koşu eskisiyle aynı değil, Claude'a yaz)
+Boş log olasılık: 0 (en küçük değerle, -24.3, dolduruldu)
+
+=== Tam önbellek, çift-konum başına ayrım (medyan [çeyrekler])
+hal         n= 84  eski ölçü medyan   9.7 (tavanda %7)  |  yuvarlanmamış medyan 10.3 [7.5; 14.0]
+kok         n=108  eski ölçü medyan  18.4 (tavanda %56)  |  yuvarlanmamış medyan 27.6 [22.0; 32.7]
+olumsuzluk  n= 90  eski ölçü medyan  18.4 (tavanda %61)  |  yuvarlanmamış medyan 27.1 [21.6; 32.1]
+
+=== Eski ölçü: ayrım kaybı (test_analiz.py ile aynı yön ve büyüklükte olmalı)
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/36    19/13     0.073       0.040  0.034  -0.040   0.110   0.12    0.046
+H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.033       0.040 -0.007  -0.088   0.044   0.81     0.66
+       H-A1 hal>kök expected  39/36    19/13     0.171       0.055  0.116   0.049   0.192      0    0.003
+H-A2 olumsuzluk>kök expected  31/36    11/13     0.036       0.055 -0.019  -0.066   0.015   0.94     0.88
+
+=== Yuvarlanmamış: göreli ayrım kaybı, 1 − ayrım / ayrım_tam
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/36    19/13     0.081       0.085 -0.004  -0.091   0.069   0.54     0.38
+H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.038       0.085 -0.047  -0.130   0.018   0.93     0.88
+       H-A1 hal>kök expected  39/36    19/13     0.197       0.117  0.080  -0.033   0.166  0.023    0.039
+H-A2 olumsuzluk>kök expected  31/36    11/13     0.056       0.117 -0.061  -0.096   0.008   0.99     0.99
+
+=== Yuvarlanmamış: mutlak ayrım kaybı, ayrım_tam − ayrım (log birimi)
+            hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
+       H-A1 hal>kök   snapkv  39/36    19/13     0.770       3.000 -2.230  -3.052  -0.745   0.99        1
+H-A2 olumsuzluk>kök   snapkv  31/36    11/13     1.065       3.000 -1.935  -3.240   0.276   0.94      0.9
+       H-A1 hal>kök expected  39/36    19/13     1.661       2.903 -1.242  -2.563   0.672   0.93     0.85
+H-A2 olumsuzluk>kök expected  31/36    11/13     1.405       2.903 -1.498  -2.585   0.369   0.99     0.98
+
+=== Eski ölçüde tavanda kalan bağlamlar (üst bütçe, sıkıştırmadan sonra da ayrım >= 18,3)
+snapkv    hal         satır   12  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan 0.002 (sıfırdan büyük olan %50)
+snapkv    kok         satır  155  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan 0.012 (sıfırdan büyük olan %62)
+snapkv    olumsuzluk  satır  133  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan -0.001 (sıfırdan büyük olan %47)
+expected  hal         satır    8  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan 0.069 (sıfırdan büyük olan %88)
+expected  kok         satır  151  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan 0.020 (sıfırdan büyük olan %74)
+expected  olumsuzluk  satır  149  eski kayıp medyan 0.000  |  yuvarlanmamış kayıp medyan 0.010 (sıfırdan büyük olan %60)
+(Eski ölçüde bu satırların kaybı tam 0 görünüyordu; yuvarlanmamış kayıp > 0 ise kökün gizli kaybı bu.)
