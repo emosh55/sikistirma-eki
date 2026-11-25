@@ -610,3 +610,7 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - H-A2 (olumsuzluk > kök) hiçbir ölçüde yok.
 - **Rapora:** tavan sınırlılığı "giderildi, Expected sonucu küçülerek duruyor, SnapKV'de fark yok" diye yazılabilir.
 
+
+## 28. H6 rastgele kelime kontrolü (keşif, 25 Kasım; koşu bekliyor)
+
+**Ön kayıtlı değil.** §25'te açık kalan ikinci madde (inceleme B8). `deney/koruma.py`'ye `rastgele` kuralı eklendi: `ekli_fiil` ile aynı sayıda token'ı kapsayan rastgele kelimeler (tohum bağlam yazısından, tekrarlanabilir), aynı mekanizmayla (kelimenin en yüksek puanı) korunuyor. `kelime` (bütün kelimeler) ikinci kontrol. Kuralların işaretlediği token oranı `sonuclar/koruma_rastgele_oran.csv`. Koşu `analiz/koruma_rastgele.ipynb` (Qwen3-8B, test, hal + kök + olumsuzluk, SnapKV + Expected, ~3,5 saat), analiz `analiz/koruma_rastgele_analiz.py` → `sonuclar/koruma_rastgele_cikti.txt`. Taban ve `ekli_fiil` satırları `koruma_test.csv` ile karşılaştırılarak doğrulanır.

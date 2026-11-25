@@ -438,7 +438,7 @@ def main(argv=None, model=None):
     ap.add_argument("--sinir", type=int, default=0, help="yalnız ilk N satır (kuru çalışma)")
     ap.add_argument("--geri", default="", help="H5 geri yükleme: fark,rastgele,igne (boşsa kapalı)")
     ap.add_argument("--geri-yontemler", default="snapkv,expected", help="--geri ve --koruma hangi yöntemlere")
-    ap.add_argument("--koruma", default="", help="keşif: kelime,ekli,ekli_fiil,ek_token (boşsa kapalı)")
+    ap.add_argument("--koruma", default="", help="keşif: kelime,ekli,ekli_fiil,ek_token,rastgele (boşsa kapalı)")
     args = ap.parse_args(argv)
 
     tok = AutoTokenizer.from_pretrained(args.model)
@@ -466,7 +466,7 @@ def main(argv=None, model=None):
     siralar = SIRALAR[args.siralar]
     geri_turler = [g for g in args.geri.split(",") if g]
     koruma_turler = [g for g in args.koruma.split(",") if g]
-    assert set(koruma_turler) <= {"kelime", "ekli", "ekli_fiil", "ek_token"}, args.koruma
+    assert set(koruma_turler) <= {"kelime", "ekli", "ekli_fiil", "ek_token", "rastgele"}, args.koruma
     geri_yontem = set(args.geri_yontemler.split(",")) if geri_turler or koruma_turler else set()
     if koruma_turler:
         if args.soru_once or args.bolmeler != "normal":

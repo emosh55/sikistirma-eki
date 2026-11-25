@@ -7,10 +7,15 @@ kurtardı. Burada yöntem hangi token'ın önemli olduğunu bilmiyor; yalnız me
     ekli       aynısı, yalnız hal eki (yönelme, ayrılma, bulunma) ya da olumsuzluk taşıyan kelimelerde (zeyrek)
     ekli_fiil  ekli + zaman eki taşıyan bütün fiiller (olumlu "edildi" de işaretlenir; olumsuzlukta iki yön)
     ek_token   ekli kelimelerde yalnız ekin başladığı token ve sonrası (kelimenin kuyruğu) en yüksek puanı alır
+    rastgele   kontrol (24 Kasım, inceleme B8): ekli_fiil ile aynı sayıda token'ı kapsayan rastgele kelimeler; seçim
+               bağlam yazısından türeyen tohumla, yani tekrarlanabilir. ekli_fiil'in işe yaraması "hangi kelime"den mi,
+               yoksa herhangi bir kelime kümesini bütün tutmaktan mı geliyor?
 
 Hepsi bütçe eşit: puan değişir, tutulan token sayısı aynı kalır (topk). 5 Kasım ilk deneme: karar notu §21.
 """
+import random
 import re
+import zlib
 
 import torch
 
@@ -18,7 +23,8 @@ from ozellik import ZAMAN, Cozumleyici, kucuk
 
 KELIME = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 ISARET = {"Dat", "Abl", "Loc", "Neg"}
-KURALLAR = ("kelime", "ekli", "ekli_fiil", "ek_token")
+KURALLAR = ("kelime", "ekli", "ekli_fiil", "ek_token", "rastgele")
+ORANLAR = []      # her bağlam için kuralın işaretlediği token oranı (betimsel; notebook okur)
 
 
 class Isaretleyici:
@@ -61,9 +67,25 @@ class Isaretleyici:
             fiil.append(e_ or z_)
             # ekin başladığı karakteri (ya da sonrasını) kapsayan token'lar
             kuyruk.append(e_ and ek_bas is not None and s > kb + ek_bas)
+        # rastgele: ekli_fiil'in işaretlediği token sayısına ulaşana kadar rastgele sırayla bütün kelimeler
+        hedef, uzunluk = sum(fiil), {}
+        for no in kid:
+            if no >= 0:
+                uzunluk[no] = uzunluk.get(no, 0) + 1
+        sira = sorted(uzunluk)
+        random.Random(zlib.crc32(metin.encode("utf-8"))).shuffle(sira)
+        secilen, n = set(), 0
+        for no in sira:
+            if n >= hedef:
+                break
+            secilen.add(no)
+            n += uzunluk[no]
+        rast = [no in secilen for no in kid]
         t = lambda x: torch.tensor(x, device=cihaz)
-        kid = t(kid)
-        return kid, {"kelime": kid >= 0, "ekli": t(ekli), "ekli_fiil": t(fiil), "ek_token": t(kuyruk)}
+        kid_t = t(kid)
+        m = {"kelime": kid_t >= 0, "ekli": t(ekli), "ekli_fiil": t(fiil), "ek_token": t(kuyruk), "rastgele": t(rast)}
+        ORANLAR.append({k: round(v.float().mean().item(), 4) for k, v in m.items()})
+        return kid_t, m
 
 
 def donustur(s, kural, kelime_id, maskeler):
