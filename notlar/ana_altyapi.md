@@ -590,6 +590,23 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - Knorm kararsız oranı 0,32 (8B 0,11); StreamingLLM son konum doğru 0,91.
 - **Süre (T5, betimsel, Qwen3-8B, 10 test bağlamı, ~8000 token / ~2800 kelime, `sonuclar/kural_sure.csv`):** kural işaretleme (zeyrek, CPU) soğuk önbellekle medyan 1,92 sn, ön doldurma (GPU) 1,65 sn. Aynı kelimeler önbellekteyken işaretleme 0,015 sn. Yani ilk kez görülen metinde kural ön doldurmadan biraz uzun sürüyor; kelime önbelleği dolunca maliyet ihmal edilebilir. İşaretleme yalnız metne bakıyor, ön doldurmayla paralel çalıştırılabilir (denenmedi).
 
-## 27. Tavan incelemesi: yuvarlamadan yeniden koşu (keşif, 24 Kasım; koşu bekliyor)
+## 27. Tavan incelemesi: yuvarlamadan yeniden koşu (keşif, 24–25 Kasım)
 
 **Ön kayıtlı değil.** §25'te "hâlâ açık" kalan ilk madde. `deney/ana.py` artık her satıra yuvarlanmamış log olasılık da yazıyor (`lp_dogru`, `lp_karsi`, `lp_yok`; harf olasılığı çift hassasiyette, eskiden float32'de 1e-38'in altı 0 oluyordu). Eski sütunlar aynı (4 basamak), yani eski koşular ve analizler değişmez. Koşu `analiz/tavan_ham.ipynb` (Qwen3-8B, test, SnapKV + Expected, 3 konum, 6 bütçe), analiz `analiz/tavan_ham_analiz.py` → `sonuclar/tavan_ham_cikti.txt`. Eleme eski ölçüyle (çift kümesi aynı); ayrım E eklenmeden, L_ham = log p0 − log p1. Aynı test seti tekrar kullanıldığı için sonuç keşif.
+
+**Sonuç (koşu 4539289, `sonuclar/tavan_ham_cikti.txt`).** Yeniden üretim tam: 10 191 satırın hepsi `test.csv` ile aynı (4 basamakta fark 0, cevabı değişen satır 0).
+
+- **Kökün gerçek güveni tavanın çok üstünde.** Tam önbellekte ayrım medyanı: kök 27,6 [22,0; 32,7], olumsuzluk 27,1, hal 10,3 [7,5; 14,0]. Eski ölçü üçünü 18,4'te kesiyordu.
+- **Gizli kayıp var ama küçük.** Eski ölçüde kaybı tam 0 görünen kök bağlamları yuvarlanmamış ölçüde medyan %1–2 kaybediyor.
+
+| H-A1 hal > kök, üst bütçe | SnapKV fark (p çift / p şablon) | Expected fark (p çift / p şablon) |
+| --- | --- | --- |
+| Eski ölçü (ön kayıtlı) | 0,034 (0,12 / 0,046) | 0,116 (< 0,001 / 0,003) |
+| Yuvarlanmamış, göreli kayıp | −0,004 (0,54 / 0,38) | 0,080 (0,023 / 0,039) |
+| Yuvarlanmamış, mutlak kayıp (log) | −2,23 (0,99 / 1) | −1,24 (0,93 / 0,85) |
+
+- **Okuma:** Göreli kayıpta Expected'de hal > kök duruyor ama küçülüyor (0,12 → 0,08, şablon p 0,039). SnapKV'de fark yok. §25'teki tavansız ölçülerle aynı tablo.
+- Mutlak kayıpta kök daha çok kaybediyor (log birimi 3 / 0,8–1,7), ama 27'den başladığı için cevap değişmiyor. Hal 10'dan başlıyor. Yani halin kırılganlığının bir kısmı "baştan sınıra yakın olmak" (madencilik kümelemesindeki bulguyla aynı yön). Ek mi, başlangıç güveni mi ayrımı token sayısı eşit kök çiftleriyle (açık madde 3) birlikte bakılmalı.
+- H-A2 (olumsuzluk > kök) hiçbir ölçüde yok.
+- **Rapora:** tavan sınırlılığı "giderildi, Expected sonucu küçülerek duruyor, SnapKV'de fark yok" diye yazılabilir.
+
