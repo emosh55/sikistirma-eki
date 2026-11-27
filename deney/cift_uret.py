@@ -96,7 +96,8 @@ def cift_kur(s, d):
     if k == "hal_eki":
         e1, e2 = et.split("/")
         govde = d["yer"]
-        w1, w2 = hal_eki(govde, e1), hal_eki(govde, e2)
+        # w1/w2 verilirse ek elle yazılmıştır (iyelikli doğal cümleler: binasına/binasından; B8, §34); zeyrek yine denetler
+        w1, w2 = d.get("w1") or hal_eki(govde, e1), d.get("w2") or hal_eki(govde, e2)
         alanlar = ({**d, "yer": w1}, {**d, "yer": w2})
         yer = "{yer}"
         kontrol = [(w1, [HAL_ID[e1]]), (w2, [HAL_ID[e2]])]
