@@ -654,7 +654,7 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 
 **Tarama sonucu (27 Kasım, `sonuclar/kokmin_tarama_cikti.txt`, `kokmin_tarama_ozet.csv`, koşu bfd1eda).** Önceden yazılan ölçütten **yalnız 5 çift geçti** (010, 015, 028, 033, 035), test için az. Nedenleri: 36 çiftin yalnız 14'ü iki sürümde de tek token farklı; 5 çift tam önbellekte bile K3'ten geçmiyor (kale/kule ×3, sınır/sınıf, kuyu/kutu; ayrım 0,3–9); tam önbellek ayrımı medyanı 19,6 (hal 10,3, eski kök 27,6). İğnesiz elemede çıkan yok. Çift-konum düzeyinde (K3'ten geçen) örtüşme daha iyi: ayrım ≤ 16 olan 24 çift-konum, 16 çift, 12 şablon; fark_tok 1,46 (hal 1,41). Eski kökte aynı aralıkta 7 çift, fark_tok 2,86.
 
-## 31. Güveni eşleşen kök çiftleriyle sıkıştırma koşusu (keşif, 27 Kasım; plan koşudan önce yazıldı)
+## 31. Güveni eşleşen kök çiftleriyle sıkıştırma koşusu (keşif, 27 Kasım; plan koşudan önce yazıldı, sonuç aşağıda)
 
 **Ön kayıtlı değil; §30 ölçütünden sapma.** Emre'nin kararı (27 Kasım): 5 çift yerine 36 çiftin hepsi sıkıştırılır (koşu ~20 dk, aynı zahmet); 5 seçilen çift betimsel kalır. Notebook `analiz/kokmin_sikistirma.ipynb` (tam + iğnesiz + SnapKV + ExpectedAttention, 6 bütçe, 3 konum, yuvarlanmamış lp) → `sonuclar/kokmin_sikistirma.csv`. Analiz `analiz/kokmin_sikistirma_analiz.py` (koşudan önce yazıldı, sahte veriyle denendi); hal, eski kök ve olumsuzluk için `tavan_ham.csv` kullanılır (aynı model, aynı kod, aynı ölçü). Emre'nin doğallık kontrolünde H işaretlenen çiftler (`veri/kokmin_kontrol.csv`, dogal_mi) çıkarılır.
 
@@ -663,4 +663,21 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **Yan analizler:** bütün aralıkta aynı karşılaştırma (ve yeni kök > eski kök); yeni kök içinde güven ile kayıp (Spearman, ayrım ≤ 16 ve > 16 medyanları); regresyon kayıp ~ grup (temel yeni kök) + log ayrım_tam + fark_tok, çift-konum düzeyi, şablon kümeli SH; fark_tutulan (mekanizma); 5 seçilen çift (betimsel).
 - **Okuma kuralı (önceden):** (a) Eşleşen aralıkta hal kaybı yeni kökten büyük (GA 0'ı dışlar, şablon p < 0,05) → hal kırılganlığı yalnız düşük başlangıç güveninden gelmiyor. (b) Fark yok (GA 0'ı içerir) ve yeni kök eski kökten belirgin çok kaybediyor → hal sonucu büyük ölçüde güven ve yüzey benzerliğiyle açıklanıyor, hal ekine özgü olduğu söylenemez. (c) Arada kalırsa kararsız olarak raporlanır. Güç sınırlı: eşleşen aralıkta ~16 yeni kök çifti, ~12 şablon. Test seti tekrar kullanıldığı için (§27–§30) her sonuç keşif.
 - **Bilinen fark:** yeni kök çiftleri iki farklı anlamlı kelime (kale/kule), hal çiftleri aynı kökün iki eki. Eşleşen şey yüzey benzerliği, token farkı ve başlangıç güveni; anlam farkının türü eşleşmiyor.
+
+**Sonuç (27 Kasım, `sonuclar/kokmin_sikistirma.csv`, `kokmin_sikistirma_cikti.txt`, koşu 22c33da; doğallık elemesiyle).** Yeniden üretim tam (216 tam önbellek satırı taramayla bire bir aynı). Üst bütçe, göreli yuvarlanmamış kayıp, çift medyanı:
+
+| | hal | yeni kök | eski kök |
+| --- | --- | --- | --- |
+| Tam önbellek ayrımı (medyan) | 9,2 | 20,5 | 27,7 |
+| SnapKV kaybı, bütün aralık | 0,081 | 0,055 | 0,085 |
+| Expected kaybı, bütün aralık | 0,197 | 0,094 | 0,117 |
+| SnapKV kaybı, ayrım ≤ 16 | 0,071 (37 çift) | 0,042 (13 çift) | |
+| Expected kaybı, ayrım ≤ 16 | 0,197 | 0,155 | |
+
+- **Ana karşılaştırma (önceden yazılan kurala göre): kararsız, (c).** Eşleşen aralıkta hal yeni kökten biraz fazla kaybediyor ama GA 0'ı içeriyor: SnapKV fark 0,029 [−0,048; 0,139], şablon p 0,028, çift p 0,17; Expected fark 0,042 [−0,170; 0,182], şablon p 0,14. (a) için GA'nın 0'ı dışlaması gerekiyordu; (b) için yeni kökün eski kökten belirgin çok kaybetmesi gerekiyordu, tersine biraz az kaybediyor (SnapKV −0,030, Expected −0,023). Güç düşük (13 çift, 11 şablon).
+- **"Az emin başlayan her şey kırılgan" açıklaması desteklenmiyor.** Yeni kökler eski köklerden çok daha az emin başlıyor ama daha çok kaybetmiyor. Yeni kök içinde güven ile kayıp ilişkisiz (Spearman ρ SnapKV +0,07, Expected −0,06). Regresyonda log ayrım_tam katsayısı ~0 (SnapKV +0,036, p 0,32; Expected +0,002, p 0,95). Expected'da yeni kök içinde ayrım ≤ 16 olanların medyanı daha yüksek (0,160'a 0,089), ama ilişki sürekli ölçüde görünmüyor.
+- **Regresyon (temel yeni kök, güven ve fark_tok kontrollü, şablon kümeli SH):** hal katsayısı SnapKV +0,094 (p 0,03), Expected +0,094 (p 0,065). Kontrolsüz: +0,075 (p 0,06) ve +0,097 (p 0,037).
+- **Mekanizma:** üst bütçede fark token'larının önbellekte kalma oranı gruplar arasında benzer (%78–91; hal %84–90). Halin fazla kaybı "fark token'ı daha çok silindi" diye açıklanmıyor; kayıp tutulan token'lara rağmen oluşuyor (bağlamın geri kalanı silindiği için).
+- **Önceden seçilen 4 çift (betimsel):** SnapKV medyan −0,05, Expected 0,135; çok az çift, yorum yok.
+- **Rapor için okuma:** Expected'daki hal kırılganlığı (§15, §27) başlangıç güveniyle açıklanmıyor gibi görünüyor, ama güveni eşleşen karşılaştırma için çift sayısı yetersiz; sonuç kararsız. SnapKV'de hal ile eski kök aynı, yeni kök ikisinden de az kaybediyor; burada hal ekine özgü bir kırılganlık yok (§27 ile uyumlu). Hepsi keşif.
 
