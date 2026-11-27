@@ -682,9 +682,11 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **Rapor için okuma:** Expected'daki hal kırılganlığı (§15, §27) başlangıç güveniyle açıklanmıyor gibi görünüyor, ama güveni eşleşen karşılaştırma için çift sayısı yetersiz; sonuç kararsız. SnapKV'de hal ile eski kök aynı, yeni kök ikisinden de az kaybediyor; burada hal ekine özgü bir kırılganlık yok (§27 ile uyumlu). Hepsi keşif.
 
 
-## 32. H6'yı düzeltilmiş zeyrek'le yeniden koşmak (27 Kasım; koşu bekliyor)
+## 32. H6'yı düzeltilmiş zeyrek'le yeniden koşmak (27 Kasım)
 
 §23 (ön kayıtlı H6) ve §28 (rastgele kontrol) zeyrek durum hatasıyla koşuldu (§29 sonu): kural bazı ekli kelimeleri ve fiilleri işaretlemedi. Bulutta deneme (`token_kayit` metinleri, basit token'layıcı): bir belge sıfırdan işaretlenince ekli_fiil 708 token, yamasız çözümleyicide aynı belge 685 (sıfırdan) ve 15 belgeden sonra 624 token işaretliyor; yamalıda ikisi de 708. Notebook `analiz/koruma_yamali.ipynb` aynı deneyi (test, hal + kök + olumsuzluk, SnapKV + Expected, 3 konum, 6 bütçe) yamalı kuralla tekrarlar: kurallar ekli_fiil, ekli, rastgele; çıktı `sonuclar/koruma_yamali.csv`. Taban satırları eski koşuyla aynı olmalı. Analiz: ön kayıtlı `koruma_test_analiz.py` değiştirilmeden, ayrıca `koruma_rastgele_analiz.py` (artık hangi kuralların koşulduğunu veriden okuyor; eski çıktı aynı). Ön kayıt hatalı araçla koşulduğu için, yeniden koşu ön kaydın uygulanması olarak raporlanır; eski sonuç ve fark birlikte verilir.
+
+**Sonuç (`sonuclar/koruma_yamali.csv`, `koruma_yamali_test_cikti.txt`, `koruma_yamali_rastgele_cikti.txt`; koşu 5faaefd, bir kez PC kapandı, kaldığı yerden devam etti).** Taban satırları H6 koşusuyla bire bir aynı (9 717 satır, fark 0); kural satırlarının %40–46'sı değişti. Yamalı kural bağlam başına token'ların %20,5'ini işaretliyor (eskisi %19,3). **H6 yine doğrulandı (Holm 2):** hal kayıp azalması SnapKV 0,035 [0,027; 0,057] (eskisi 0,045), Expected 0,134 [0,078; 0,203] (eskisi 0,136); medyan kayıp SnapKV 0,35 → 0,30, Expected 0,41 → 0,30. Kök ve olumsuzluk betimsel sonuçları aynı yönde (olumsuzlukta yardım yok; ekli kuralı Expected'da olumsuz eğilimi artırıyor, −0,19). **Rastgele kontrol (§28) de aynı:** kayıp(rastgele) − kayıp(ekli_fiil), hal: SnapKV 0,045 [0,026; 0,049], Expected 0,102 [0,064; 0,191], şablon p < 0,001; rastgele kelimeler hal kaybını azaltmıyor (0,349 → 0,336, 0,408 → 0,426). Raporda yamalı sayılar kullanılmalı; eski koşu ve hata dipnotta.
 
 ## 33. Madencilik özellikleri düzeltilmiş zeyrek'le yeniden üretildi (27 Kasım; CPU, bulut)
 
