@@ -611,6 +611,21 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **Rapora:** tavan sınırlılığı "giderildi, Expected sonucu küçülerek duruyor, SnapKV'de fark yok" diye yazılabilir.
 
 
-## 28. H6 rastgele kelime kontrolü (keşif, 25 Kasım; koşu bekliyor)
+## 28. H6 rastgele kelime kontrolü (keşif, 25–27 Kasım)
 
 **Ön kayıtlı değil.** §25'te açık kalan ikinci madde (inceleme B8). `deney/koruma.py`'ye `rastgele` kuralı eklendi: `ekli_fiil` ile aynı sayıda token'ı kapsayan rastgele kelimeler (tohum bağlam yazısından, tekrarlanabilir), aynı mekanizmayla (kelimenin en yüksek puanı) korunuyor. `kelime` (bütün kelimeler) ikinci kontrol. Kuralların işaretlediği token oranı `sonuclar/koruma_rastgele_oran.csv`. Koşu `analiz/koruma_rastgele.ipynb` (Qwen3-8B, test, hal + kök + olumsuzluk, SnapKV + Expected, ~3,5 saat), analiz `analiz/koruma_rastgele_analiz.py` → `sonuclar/koruma_rastgele_cikti.txt`. Taban ve `ekli_fiil` satırları `koruma_test.csv` ile karşılaştırılarak doğrulanır.
+
+**Sonuç (koşu 763b6d3, `sonuclar/koruma_rastgele_cikti.txt`; koşu üç oturumda, PC iki kez kapandı).**
+
+- **İşaretlenen oran:** `ekli_fiil` bağlam token'larının medyan %19,6'sını işaretliyor (%2,5–22,7); `rastgele` aynı oranı; `kelime` %87,5. Yani kural "kelime düzeyi gruplama"ya yaklaşmıyor (inceleme şüphe 1).
+
+| Kayıp azalması, kayıp(taban) − kayıp(kural), bütün bütçeler | SnapKV hal / kök | Expected hal / kök |
+| --- | --- | --- |
+| ekli_fiil | 0,045 / 0,009 | 0,136 / 0,016 |
+| rastgele (aynı token sayısı) | −0,006 / −0,008 | −0,006 / −0,025 |
+| kelime (bütün kelimeler) | −0,010 / −0,024 | 0,028 / −0,109 |
+
+- **ekli_fiil − rastgele (eşli, hal):** SnapKV 0,041 [0,024; 0,075], Expected 0,103 [0,074; 0,181], şablon düzeyi p < 0,001. Kökte de ekli_fiil rastgeleden iyi (0,012 / 0,047): iğne fiili korunuyor.
+- **Okuma:** H6 kazancı herhangi bir kelime kümesini bütün tutmaktan gelmiyor. Rastgele kelimeler ve bütün kelimeler kaybı azaltmıyor, kökte ve olumsuzlukta artırıyor. Kazanç kuralın seçtiği kelimelerden (hal ekli isim + çekimli fiil). İnceleme B8'deki "iğne tasarımına uygun" çekincesi duruyor: bu kelimeler tam olarak iğnenin taşıyıcıları. Doğal cümlelerle iğne seti hâlâ açık.
+- **Tekrarlanabilirlik sorunu (bulundu, nedeni açık):** Taban satırları (`snapkv`, `expected`, `tam`, `ignesiz`) H6 koşusuyla bire bir aynı. `~ekli_fiil` satırları ilk oturumda (dosyanın ilk 17 258 satırı) bire bir aynı, sonraki iki oturumda bağlamların hemen hepsinde biraz farklı (iğne tutulma oranı en çok 0,05 farklı, p_doğru en çok 0,41; 1538 / 8856 satırda fark > 0,002). Toplam etki değişmiyor (0,045 / 0,136 iki koşuda aynı). Neden bulunamadı: zeyrek işaretlemesi sıra, hash tohumu ve büyük/küçük harf testlerinde (iğne + soru kelimeleri, bulutta) değişmedi; samanlık dosyaları bulutta yok. Olası nedenler: samanlık kelimelerinde ilk görülen biçime bağlı önbellek ya da kelime düzeyi eşit puanlarda topk eşitlik bozma. Karşılaştırma (ekli_fiil − rastgele) her bağlamda aynı oturumdan, adil. Kuralın sunumu için tekrarlanabilirlik kontrolü gerekir (aynı bağlamı iki ayrı oturumda koşmak).
+
