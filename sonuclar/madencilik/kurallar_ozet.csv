@@ -1,5 +1,5 @@
 yontem,sonuc,taban_kesif,taban_dogrulama,kural,bicim_iceren,dogrulamada_kaldirac_1_ustu,kaldirac_spearman
-snapkv,ATILDI,0.534,0.534,27,25,1.0,0.835
-snapkv,TUTULDU,0.466,0.466,3,2,1.0,0.5
-expected,ATILDI,0.543,0.537,32,30,1.0,0.954
-expected,TUTULDU,0.457,0.463,10,8,1.0,0.976
+snapkv,ATILDI,0.534,0.534,32,30,1.0,0.87
+snapkv,TUTULDU,0.466,0.466,2,1,1.0,
+expected,ATILDI,0.543,0.537,36,34,1.0,0.942
+expected,TUTULDU,0.457,0.463,10,8,1.0,0.952

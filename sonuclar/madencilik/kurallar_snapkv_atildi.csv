@@ -1,13 +1,13 @@
 kosul,support,confidence,lift,dogrulama_destek,dogrulama_guven,dogrulama_kaldirac,bicim
-hal=ilgi & konum=ilk_%10,0.005,0.771,1.443,0.006,0.81,1.517,True
-konum=ilk_%10 & token_ekte,0.02,0.735,1.376,0.02,0.746,1.397,True
-konum=ilk_%10 & pos=Adj,0.009,0.727,1.361,0.009,0.745,1.394,True
-konum=orta & olumsuzluk_eki,0.005,0.704,1.317,0.004,0.62,1.16,True
+hal=ilgi & konum=ilk_%10,0.005,0.771,1.443,0.006,0.812,1.519,True
+konum=ilk_%10 & token_ekte,0.021,0.741,1.387,0.021,0.751,1.406,True
+konum=ilk_%10 & pos=Adj,0.009,0.73,1.366,0.01,0.756,1.414,True
+konum=orta & olumsuzluk_eki,0.006,0.708,1.325,0.004,0.621,1.163,True
 konum=ilk_%10,0.068,0.694,1.299,0.071,0.723,1.353,False
-konum=orta & pos=Pron,0.006,0.663,1.24,0.006,0.612,1.145,True
-konum=orta & pos=Adj & token_ekte,0.017,0.655,1.226,0.018,0.642,1.201,True
-olumsuzluk_eki,0.006,0.65,1.216,0.005,0.566,1.06,True
-hal=bulunma & konum=orta,0.028,0.642,1.201,0.027,0.604,1.131,True
-kelime_basi & konum=orta & pos=Verb,0.02,0.624,1.168,0.019,0.597,1.117,True
-pos=Pron,0.006,0.622,1.163,0.007,0.573,1.072,True
-hal=ayrılma & konum=orta,0.012,0.621,1.162,0.013,0.656,1.229,True
+konum=orta & pos=Adj & token_ekte,0.019,0.661,1.237,0.02,0.642,1.201,True
+konum=orta & pos=Num,0.008,0.654,1.224,0.005,0.701,1.311,True
+olumsuzluk_eki,0.006,0.651,1.219,0.005,0.57,1.067,True
+konum=orta & pos=Pron,0.007,0.645,1.206,0.006,0.611,1.144,True
+hal=bulunma & konum=orta,0.028,0.642,1.202,0.027,0.606,1.133,True
+kelime_basi & konum=orta & pos=Verb,0.023,0.626,1.172,0.022,0.601,1.125,True
+hal=ayrılma & konum=orta,0.012,0.621,1.163,0.013,0.657,1.23,True
