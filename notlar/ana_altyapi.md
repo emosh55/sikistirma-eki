@@ -681,3 +681,7 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **Önceden seçilen 4 çift (betimsel):** SnapKV medyan −0,05, Expected 0,135; çok az çift, yorum yok.
 - **Rapor için okuma:** Expected'daki hal kırılganlığı (§15, §27) başlangıç güveniyle açıklanmıyor gibi görünüyor, ama güveni eşleşen karşılaştırma için çift sayısı yetersiz; sonuç kararsız. SnapKV'de hal ile eski kök aynı, yeni kök ikisinden de az kaybediyor; burada hal ekine özgü bir kırılganlık yok (§27 ile uyumlu). Hepsi keşif.
 
+
+## 32. H6'yı düzeltilmiş zeyrek'le yeniden koşmak (27 Kasım; koşu bekliyor)
+
+§23 (ön kayıtlı H6) ve §28 (rastgele kontrol) zeyrek durum hatasıyla koşuldu (§29 sonu): kural bazı ekli kelimeleri ve fiilleri işaretlemedi. Bulutta deneme (`token_kayit` metinleri, basit token'layıcı): bir belge sıfırdan işaretlenince ekli_fiil 708 token, yamasız çözümleyicide aynı belge 685 (sıfırdan) ve 15 belgeden sonra 624 token işaretliyor; yamalıda ikisi de 708. Notebook `analiz/koruma_yamali.ipynb` aynı deneyi (test, hal + kök + olumsuzluk, SnapKV + Expected, 3 konum, 6 bütçe) yamalı kuralla tekrarlar: kurallar ekli_fiil, ekli, rastgele; çıktı `sonuclar/koruma_yamali.csv`. Taban satırları eski koşuyla aynı olmalı. Analiz: ön kayıtlı `koruma_test_analiz.py` değiştirilmeden, ayrıca `koruma_rastgele_analiz.py` (artık hangi kuralların koşulduğunu veriden okuyor; eski çıktı aynı). Ön kayıt hatalı araçla koşulduğu için, yeniden koşu ön kaydın uygulanması olarak raporlanır; eski sonuç ve fark birlikte verilir.

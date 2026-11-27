@@ -16,19 +16,23 @@ ESKI = sys.argv[2] if len(sys.argv) > 2 else "sonuclar/koruma_test.csv"
 YOL = "analiz/test_analiz.py"
 B, TOHUM = 2000, 0
 TUM = (2048, 7168)
-KURALLAR = ["ekli_fiil", "rastgele", "kelime"]
 ANAHTAR = ["cift_id", "surum", "konum", "yontem", "butce"]
 
-# --- 0. Yeniden üretim: taban ve ekli_fiil satırları H6 koşusuyla aynı mı?
+# --- 0. Yeniden üretim: taban satırları H6 koşusuyla aynı mı? (kural satırları zeyrek yamasından sonra farklı olabilir, §28)
 d = pd.read_csv(DOSYA, low_memory=False, usecols=ANAHTAR + ["p_dogru"])
 e = pd.read_csv(ESKI, low_memory=False, usecols=ANAHTAR + ["p_dogru"])
 for x in (d, e):
     x["butce"] = x.butce.fillna(0)
     x["konum"] = x.konum.fillna("")
     x["surum"] = x.surum.fillna("")
+KURALLAR = [k for k in ["ekli_fiil", "rastgele", "kelime"] if d.yontem.str.endswith("~" + k).any()]
 m = d.merge(e, on=ANAHTAR, suffixes=("", "_eski"))
-print(f"=== {DOSYA}\nYeniden üretim: {len(m)} satır H6 koşusuyla eşleşti; en büyük p_doğru farkı "
-      f"{(m.p_dogru - m.p_dogru_eski).abs().max():.4f} (0,0001 civarı olmalı)")
+fark = (m.p_dogru - m.p_dogru_eski).abs()
+taban = ~m.yontem.str.contains("~")
+print(f"=== {DOSYA}\nKurallar: {KURALLAR}\nYeniden üretim: {taban.sum()} taban satırı H6 koşusuyla eşleşti; en büyük p_doğru "
+      f"farkı {fark[taban].max():.4f} (0,0001 civarı olmalı)")
+for y, x in m[~taban].groupby("yontem"):
+    print(f"  {y:20s} {len(x):5d} satır eşleşti; p_doğru farkı > 0,001 olan %{100 * (fark[x.index] > 1e-3).mean():.0f}")
 
 DUYARLILIK = 'hipotezler(aralik_A3=ALT, kosul=lambda x: x.ayrim_tam >= 15, baslik="Duyarlılık: yalnız tam önbellekte ayrım >= 15 (betimsel, Holm dışı)")'
 KAYNAK = open(YOL, encoding="utf-8").read()
@@ -85,7 +89,7 @@ print("\n=== Kural mı, rastgele mi: kayıp(rastgele) − kayıp(ekli_fiil); > 0
 sat = []
 for y in YONTEMLER:
     for grup in ["hal", "kok", "olumsuzluk"]:
-        for karsi in ["rastgele", "kelime"]:
+        for karsi in [k for k in ["rastgele", "kelime"] if k in KURALLAR]:
             f, s = esli(f"{y}~{karsi}", f"{y}~ekli_fiil", grup)
             ga = boot(f, s, rng)
             sat.append(dict(yontem=y, karsilastirma=f"{karsi} − ekli_fiil", grup=grup, n=len(f), medyan=f.median(),
