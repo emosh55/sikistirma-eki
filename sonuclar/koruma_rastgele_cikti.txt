@@ -1,0 +1,57 @@
+=== sonuclar/koruma_rastgele.csv
+Yeniden üretim: 18573 satır H6 koşusuyla eşleşti; en büyük p_doğru farkı 0.4069 (0,0001 civarı olmalı)
+=== sonuclar/koruma_rastgele.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    39      19              0
+hal_yakin          5           2     5       2              0
+kok               36          13    36      13              0
+olumsuzluk        33          11    31      11              2
+
+=== Kayıp azalması: kayıp(taban) − kayıp(kural), bütün bütçeler, çift medyanı [şablon bootstrap GA]
+  yontem     kural       grup  n  medyan  ga_alt  ga_ust p_cift p_sablon
+  snapkv ekli_fiil        hal 39   0.045   0.029   0.059      0        0
+  snapkv ekli_fiil        kok 36   0.009   0.001   0.028  0.004    0.027
+  snapkv ekli_fiil olumsuzluk 31   0.002  -0.013   0.008    0.9     0.64
+  snapkv  rastgele        hal 39  -0.006  -0.015   0.017   0.99     0.98
+  snapkv  rastgele        kok 36  -0.008  -0.014  -0.005  0.088     0.17
+  snapkv  rastgele olumsuzluk 31  -0.002  -0.015   0.002    0.3      0.7
+  snapkv    kelime        hal 39  -0.010  -0.030   0.037   0.79     0.89
+  snapkv    kelime        kok 36  -0.024  -0.035  -0.000   0.03     0.08
+  snapkv    kelime olumsuzluk 31  -0.024  -0.041  -0.013  0.003    0.019
+expected ekli_fiil        hal 39   0.136   0.093   0.207      0        0
+expected ekli_fiil        kok 36   0.016  -0.004   0.025   0.03    0.021
+expected ekli_fiil olumsuzluk 31  -0.021  -0.035  -0.003  0.046      0.1
+expected  rastgele        hal 39  -0.006  -0.025   0.037   0.48     0.54
+expected  rastgele        kok 36  -0.025  -0.036  -0.014      0    0.001
+expected  rastgele olumsuzluk 31  -0.032  -0.039  -0.012      0    0.007
+expected    kelime        hal 39   0.028  -0.019   0.049   0.22     0.29
+expected    kelime        kok 36  -0.109  -0.129  -0.080      0        0
+expected    kelime olumsuzluk 31  -0.141  -0.162  -0.117      0    0.001
+
+=== Kural mı, rastgele mi: kayıp(rastgele) − kayıp(ekli_fiil); > 0 ise ekli_fiil rastgeleden iyi
+  yontem        karsilastirma       grup  n  medyan  ga_alt  ga_ust p_cift p_sablon
+  snapkv rastgele − ekli_fiil        hal 39   0.041   0.024   0.075      0        0
+  snapkv   kelime − ekli_fiil        hal 39   0.051   0.030   0.061      0        0
+  snapkv rastgele − ekli_fiil        kok 36   0.012   0.007   0.031      0    0.002
+  snapkv   kelime − ekli_fiil        kok 36   0.044   0.034   0.052      0        0
+  snapkv rastgele − ekli_fiil olumsuzluk 31   0.001  -0.002   0.018   0.56     0.77
+  snapkv   kelime − ekli_fiil olumsuzluk 31   0.027   0.010   0.031      0    0.003
+expected rastgele − ekli_fiil        hal 39   0.103   0.074   0.181      0        0
+expected   kelime − ekli_fiil        hal 39   0.125   0.084   0.157      0        0
+expected rastgele − ekli_fiil        kok 36   0.047   0.032   0.052      0        0
+expected   kelime − ekli_fiil        kok 36   0.117   0.108   0.134      0        0
+expected rastgele − ekli_fiil olumsuzluk 31   0.009   0.002   0.038   0.02      0.1
+expected   kelime − ekli_fiil olumsuzluk 31   0.130   0.108   0.147      0    0.001
+
+=== Grup medyanı kayıp (çift başına, bütün bütçeler)
+grup                  hal  hal_yakin    kok  olumsuzluk
+snapkv              0.349      0.627  0.243       0.273
+snapkv~ekli_fiil    0.286      0.581  0.232       0.272
+snapkv~rastgele     0.346      0.681  0.251       0.284
+snapkv~kelime       0.318      0.649  0.284       0.311
+expected            0.408      0.521  0.274       0.295
+expected~ekli_fiil  0.281      0.382  0.242       0.326
+expected~rastgele   0.438      0.540  0.312       0.332
+expected~kelime     0.401      0.509  0.364       0.436
