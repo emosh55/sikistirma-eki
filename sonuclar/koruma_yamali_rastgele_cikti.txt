@@ -1,0 +1,48 @@
+=== sonuclar/koruma_yamali.csv
+Kurallar: ['ekli_fiil', 'rastgele']
+Yeniden üretim: 9717 taban satırı H6 koşusuyla eşleşti; en büyük p_doğru farkı 0.0000 (0,0001 civarı olmalı)
+  expected~ekli         4428 satır eşleşti; p_doğru farkı > 0,001 olan %44
+  expected~ekli_fiil    4428 satır eşleşti; p_doğru farkı > 0,001 olan %46
+  snapkv~ekli           4428 satır eşleşti; p_doğru farkı > 0,001 olan %40
+  snapkv~ekli_fiil      4428 satır eşleşti; p_doğru farkı > 0,001 olan %43
+=== sonuclar/koruma_yamali.csv
+Eleme (iğnesiz + K3; kalan = en az bir konumda):
+            cift_bas  sablon_bas  cift  sablon  ignesiz_cikan
+grup                                                         
+hal               49          19    39      19              0
+hal_yakin          5           2     5       2              0
+kok               36          13    36      13              0
+olumsuzluk        33          11    31      11              2
+
+=== Kayıp azalması: kayıp(taban) − kayıp(kural), bütün bütçeler, çift medyanı [şablon bootstrap GA]
+  yontem     kural       grup  n  medyan  ga_alt  ga_ust p_cift p_sablon
+  snapkv ekli_fiil        hal 39   0.035   0.027   0.057      0        0
+  snapkv ekli_fiil        kok 36   0.009   0.000   0.021  0.003    0.027
+  snapkv ekli_fiil olumsuzluk 31   0.002  -0.010   0.014   0.71     0.97
+  snapkv  rastgele        hal 39  -0.001  -0.013   0.009   0.96     0.62
+  snapkv  rastgele        kok 36  -0.007  -0.016  -0.002   0.13     0.22
+  snapkv  rastgele olumsuzluk 31  -0.005  -0.012   0.000   0.15     0.47
+expected ekli_fiil        hal 39   0.134   0.078   0.203      0        0
+expected ekli_fiil        kok 36   0.016  -0.012   0.032  0.048    0.027
+expected ekli_fiil olumsuzluk 31  -0.021  -0.038  -0.003  0.016    0.054
+expected  rastgele        hal 39   0.003  -0.020   0.040   0.72      0.8
+expected  rastgele        kok 36  -0.025  -0.035  -0.013      0    0.001
+expected  rastgele olumsuzluk 31  -0.032  -0.049  -0.024      0    0.003
+
+=== Kural mı, rastgele mi: kayıp(rastgele) − kayıp(ekli_fiil); > 0 ise ekli_fiil rastgeleden iyi
+  yontem        karsilastirma       grup  n  medyan  ga_alt  ga_ust p_cift p_sablon
+  snapkv rastgele − ekli_fiil        hal 39   0.045   0.026   0.049      0        0
+  snapkv rastgele − ekli_fiil        kok 36   0.014   0.006   0.029      0    0.002
+  snapkv rastgele − ekli_fiil olumsuzluk 31   0.002  -0.000   0.018   0.23     0.77
+expected rastgele − ekli_fiil        hal 39   0.102   0.064   0.191      0        0
+expected rastgele − ekli_fiil        kok 36   0.044   0.031   0.058      0        0
+expected rastgele − ekli_fiil olumsuzluk 31   0.015   0.000   0.046  0.016      0.1
+
+=== Grup medyanı kayıp (çift başına, bütün bütçeler)
+grup                  hal  hal_yakin    kok  olumsuzluk
+snapkv              0.349      0.627  0.243       0.273
+snapkv~ekli_fiil    0.295      0.565  0.234       0.271
+snapkv~rastgele     0.336      0.677  0.248       0.287
+expected            0.408      0.521  0.274       0.295
+expected~ekli_fiil  0.298      0.366  0.247       0.317
+expected~rastgele   0.426      0.497  0.311       0.332
