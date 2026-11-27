@@ -227,6 +227,8 @@ def belge_ata(ciftler, havuzlar, model, baglam, seed):
         c["belge_id"], c["samanlik"] = b, yollar[b]
     for bolum in sorted(havuzlar):
         bs = Counter(c["belge_id"] for c in ciftler if c["bolum"] == bolum)
+        if not bs:          # bu bölümde çift yok (ör. yalnız test şablonları)
+            continue
         print(f"belge ataması, {bolum}: {sum(bs.values())} çift, {len(bs)} belge, belge başına en çok {max(bs.values())}")
 
 
