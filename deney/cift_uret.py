@@ -147,6 +147,8 @@ class Denetci:
         logging.disable(logging.CRITICAL)
         try:
             import zeyrek
+            from ozellik import zeyrek_yama   # zeyrek durum hatası (27 Kasım)
+            zeyrek_yama()
             self.an = zeyrek.MorphAnalyzer().analyzer
         except ImportError:
             self.an = None

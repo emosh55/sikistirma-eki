@@ -43,10 +43,39 @@ def metni_kur(d):
     return "".join(harf.get(i, " ") for i in range(n))
 
 
+def zeyrek_yama():
+    """zeyrek 0.1.3'teki durum hatasını düzeltir (27 Kasım, analiz/tekrar_kontrol2.ipynb).
+
+    SearchPath.initial kök geçişinin ses özellikleri kümesini kopyalamadan yola veriyor; çözümleme sırasında bu küme
+    değiştiriliyor (add/discard) ve sözlükteki kök kalıcı olarak bozuluyor. Ayrıca lru_cache'li
+    calculate_phonetic_attributes değiştirilebilir bir küme döndürüyor. Sonuç: aynı kelime, önce hangi kelimelerin
+    çözümlendiğine göre farklı (çoğu zaman boş) çözümleniyor. 30 000 kelimelik denemede yamasız 18 kelimenin 10'u
+    bozuldu, yamalı hiçbiri. MorphAnalyzer kurulmadan önce çağrılmalı; birden çok çağrı zararsız."""
+    import functools
+    from zeyrek import attributes, morphotactics, rulebasedanalyzer
+    if getattr(attributes, "_yamali", False):
+        return
+    saf = attributes.calculate_phonetic_attributes.__wrapped__
+    onb = functools.lru_cache(maxsize=4096)(lambda w, p=None: frozenset(saf(w, p)))
+
+    def kopya(word, predecessor_attrs=None):
+        return set(onb(word, predecessor_attrs))
+
+    for m in (attributes, morphotactics, rulebasedanalyzer):
+        m.calculate_phonetic_attributes = kopya
+
+    def initial(cls, st, tail):
+        return cls(tail, st.to_, [morphotactics.SurfaceTransition(st.surface, st)], set(st.attrs), st.to_.terminal)
+
+    morphotactics.SearchPath.initial = classmethod(initial)
+    attributes._yamali = True
+
+
 class Cozumleyici:
     def __init__(self):
         logging.disable(logging.CRITICAL)  # zeyrek her sonucu log'a yazıyor
         import zeyrek
+        zeyrek_yama()
         self.an = zeyrek.MorphAnalyzer().analyzer
         self.onbellek = {}
 
