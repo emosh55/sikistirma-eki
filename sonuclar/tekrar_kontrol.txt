@@ -1,0 +1,31 @@
+Hedef bağlamlar (fark = en büyük p_doğru + tutulma farkı):
+    cift_id surum konum   fark  sira
+ana-hal-158    v2   bas 0.0185 17271
+ana-hal-158    v2  orta 0.0532 17320
+ana-hal-158    v2   son 0.0544 17369
+ana-hal-016    v1   bas 0.0000    14
+geçmişli işaretleme: 31 sn
+('ana-hal-016', 'v1', 'bas'): işaretli token sıfırdan 1571, geçmişli 1571, farklı token 0; örnek: []
+('ana-hal-158', 'v2', 'bas'): işaretli token sıfırdan 1742, geçmişli 1723, farklı token 89; örnek: ['abil', 'acakt', 'acaktır', 'ad', 'akt', 'ama', 'amas', 'ar', 'at', 'ay', 'açıl', 'bil', 'bö', 'ed', 'ekte']
+    abil | sıfırdan: None | geçmişli: None
+    acakt | sıfırdan: None | geçmişli: None
+    acaktır | sıfırdan: None | geçmişli: None
+    ad | sıfırdan: None | geçmişli: None
+    akt | sıfırdan: None | geçmişli: None
+('ana-hal-158', 'v2', 'orta'): işaretli token sıfırdan 1742, geçmişli 1723, farklı token 89; örnek: ['abil', 'acakt', 'acaktır', 'ad', 'akt', 'ama', 'amas', 'ar', 'at', 'ay', 'açıl', 'bil', 'bö', 'ed', 'ekte']
+    abil | sıfırdan: None | geçmişli: None
+    acakt | sıfırdan: None | geçmişli: None
+    acaktır | sıfırdan: None | geçmişli: None
+    ad | sıfırdan: None | geçmişli: None
+    akt | sıfırdan: None | geçmişli: None
+('ana-hal-158', 'v2', 'son'): işaretli token sıfırdan 1742, geçmişli 1723, farklı token 89; örnek: ['abil', 'acakt', 'acaktır', 'ad', 'akt', 'ama', 'amas', 'ar', 'at', 'ay', 'açıl', 'bil', 'bö', 'ed', 'ekte']
+    abil | sıfırdan: None | geçmişli: None
+    acakt | sıfırdan: None | geçmişli: None
+    acaktır | sıfırdan: None | geçmişli: None
+    ad | sıfırdan: None | geçmişli: None
+    akt | sıfırdan: None | geçmişli: None
+A testi okuma: farklı token 0 ise işaretleme geçmişe bağlı değil.
+B testi, ana-hal-158 v2 bas: iki koşu arası en büyük p_doğru farkı 0.0000, tutulma farkı 0.0000
+   bu koşu − eski H6 (ekli_fiil): en büyük p_doğru farkı 0.0185
+   bu koşu − yeni koşu (ekli_fiil): en büyük p_doğru farkı 0.0000
+B testi okuma: iki koşu arası fark 0 değilse GPU'daki eşit puan sırası her seferinde değişiyor.
