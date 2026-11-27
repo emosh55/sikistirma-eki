@@ -629,3 +629,17 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - **Okuma:** H6 kazancı herhangi bir kelime kümesini bütün tutmaktan gelmiyor. Rastgele kelimeler ve bütün kelimeler kaybı azaltmıyor, kökte ve olumsuzlukta artırıyor. Kazanç kuralın seçtiği kelimelerden (hal ekli isim + çekimli fiil). İnceleme B8'deki "iğne tasarımına uygun" çekincesi duruyor: bu kelimeler tam olarak iğnenin taşıyıcıları. Doğal cümlelerle iğne seti hâlâ açık.
 - **Tekrarlanabilirlik sorunu (bulundu, nedeni açık):** Taban satırları (`snapkv`, `expected`, `tam`, `ignesiz`) H6 koşusuyla bire bir aynı. `~ekli_fiil` satırları ilk oturumda (dosyanın ilk 17 258 satırı) bire bir aynı, sonraki iki oturumda bağlamların hemen hepsinde biraz farklı (iğne tutulma oranı en çok 0,05 farklı, p_doğru en çok 0,41; 1538 / 8856 satırda fark > 0,002). Toplam etki değişmiyor (0,045 / 0,136 iki koşuda aynı). Neden bulunamadı: zeyrek işaretlemesi sıra, hash tohumu ve büyük/küçük harf testlerinde (iğne + soru kelimeleri, bulutta) değişmedi; samanlık dosyaları bulutta yok. Olası nedenler: samanlık kelimelerinde ilk görülen biçime bağlı önbellek ya da kelime düzeyi eşit puanlarda topk eşitlik bozma. Karşılaştırma (ekli_fiil − rastgele) her bağlamda aynı oturumdan, adil. Kuralın sunumu için tekrarlanabilirlik kontrolü gerekir (aynı bağlamı iki ayrı oturumda koşmak).
 
+
+## 29. Token sayısı ve başlangıç güveni: mevcut veriyle bakış (keşif, 27 Kasım; CPU)
+
+**Ön kayıtlı değil.** 3. açık madde (inceleme B2) için yeni çift üretmeden önce mevcut veriye bakıldı (`tavan_ham.csv`, yuvarlanmamış ölçü, üst bütçe, çift başına).
+
+| Grup | Fark token'ı (ort.) | Seçenek benzerliği (difflib) | Tam önbellekte ayrım, medyan [min; max] |
+| --- | --- | --- | --- |
+| hal | 1,38 | 0,86 | 9,2 [4,7; 25,0] |
+| olumsuzluk | 1,41 | 0,90 | 27,6 [13,7; 37,2] |
+| kök | 2,85 | 0,31 | 27,7 [7,3; 43,9] |
+
+- **Olumsuzluk, token sayısı ve yüzey benzerliği bakımından halin eşi**, ama kırılgan değil (H-A2 hiçbir ölçüde yok). Yani "kısa ayırt edici parça kolay kaybolur" tek başına hal sonucunu açıklamıyor.
+- **Asıl karışan değişken başlangıç güveni.** Hal tam önbellekte bile düşük güvenle başlıyor; öteki iki grupla neredeyse hiç örtüşmüyor (ayrım 8–16 aralığında 19 hal, 1 kök, 1 olumsuzluk çifti). Grup içinde göreli kayıp başlangıç güveniyle ilişkili değil (Spearman ρ hal 0,08 / −0,05, kök −0,04 / −0,18, olumsuzluk −0,25 / −0,03; Expected / SnapKV). Regresyonda log(ayrım_tam) eklenince Expected hal katsayısı 0,106'dan (p 0,02) 0,083'e iniyor ve anlamlılığı kayboluyor (p 0,17): örtüşme olmadığı için iki etki ayrılamıyor.
+- **Sonuç:** Yeni çiftlerin hedefi yalnız "tek token farklı kök" değil, **halin güven aralığında (ayrım ~5–16) başlayan, tek token farklı hal dışı çiftler.** Literatür: Başar ve Bisazza (SIGTURK 2026) Türkçe minimal çiftlerde karakter, alt kelime ve biçimbirim sayısı farklarını regresyonla kontrol ediyor ve biçimbirim dengelemeyi öneriyor; yeni çiftler biçimbirim sayısında eşit, alt kelimede 1 farklı olmalı.
