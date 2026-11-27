@@ -1,0 +1,43 @@
+=== sonuclar/kokmin_tarama.csv: 36 çift
+              ayrim_ham  ayrim_ham_min  k3_konum  fark_tok_v1  fark_tok_v2  ignesiz_cikti  tek_token  secildi
+cift_id                                                                                                      
+ana-kmin-018       0.33          -0.24         0          2.0          1.0          False      False    False
+ana-kmin-031       1.00           0.16         0          1.0          1.0          False       True    False
+ana-kmin-016       1.09           0.73         0          1.0          1.0          False       True    False
+ana-kmin-001       1.30           0.69         0          1.0          2.0          False      False    False
+ana-kmin-004       8.96           8.96         0          2.0          1.0          False      False    False
+ana-kmin-015       9.85           2.90         2          1.0          1.0          False       True     True
+ana-kmin-010      11.30           4.49         3          1.0          1.0          False       True     True
+ana-kmin-023      12.23          10.71         2          3.0          2.0          False      False    False
+ana-kmin-035      12.86           9.96         2          1.0          1.0          False       True     True
+ana-kmin-029      13.33          10.68         3          1.0          2.0          False      False    False
+ana-kmin-013      15.44          10.42         3          1.0          2.0          False      False    False
+ana-kmin-028      15.52           8.60         3          1.0          1.0          False       True     True
+ana-kmin-034      15.59          13.65         3          2.0          1.0          False      False    False
+ana-kmin-033      15.76          11.76         3          1.0          1.0          False       True     True
+ana-kmin-003      16.65          15.83         3          1.0          1.0          False       True    False
+ana-kmin-027      17.39          15.84         3          1.0          1.0          False       True    False
+ana-kmin-017      17.47          11.82         3          1.0          2.0          False      False    False
+ana-kmin-006      18.46          17.09         3          1.0          1.0          False       True    False
+ana-kmin-032      18.48          14.20         3          2.0          1.0          False      False    False
+ana-kmin-026      19.75          15.15         3          2.0          3.0          False      False    False
+ana-kmin-036      19.94          14.82         3          3.0          2.0          False      False    False
+ana-kmin-019      20.54          17.20         3          1.0          1.0          False       True    False
+ana-kmin-025      20.83          18.14         3          2.0          3.0          False      False    False
+ana-kmin-030      21.68          13.91         3          1.0          2.0          False      False    False
+ana-kmin-024      23.59          21.11         3          2.0          3.0          False      False    False
+ana-kmin-008      23.63          21.67         3          1.0          1.0          False       True    False
+ana-kmin-014      23.80          18.01         3          1.0          2.0          False      False    False
+ana-kmin-005      23.98          18.68         3          2.0          2.0          False      False    False
+ana-kmin-002      25.35          18.74         3          2.0          3.0          False      False    False
+ana-kmin-021      26.18          20.28         3          1.0          1.0          False       True    False
+ana-kmin-020      26.31          19.53         3          2.0          2.0          False      False    False
+ana-kmin-022      26.86          17.19         3          1.0          2.0          False      False    False
+ana-kmin-007      26.99          23.99         3          2.0          1.0          False      False    False
+ana-kmin-011      27.28          19.58         3          1.0          1.0          False       True    False
+ana-kmin-009      27.89          25.55         3          1.0          2.0          False      False    False
+ana-kmin-012      28.21          18.65         3          1.0          2.0          False      False    False
+
+tek token farklı: 14, iğnesizde çıkan: 0, K3'ten geçen (en az bir konum): 31
+tam önbellek ayrımı (yuvarlanmamış), çeyrekler: [0.3, 13.2, 18.5, 23.8, 28.2] | hal (test, §29): [4,7; 7,6; 9,2; 12,6; 25,0]
+SEÇİLEN: 5 çift -> ana-kmin-015, ana-kmin-010, ana-kmin-035, ana-kmin-028, ana-kmin-033
