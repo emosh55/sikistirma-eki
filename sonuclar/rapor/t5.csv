@@ -1,8 +1,8 @@
 belge,bölüm,Isolation Forest skoru,sayı payı,büyük harf payı,IQR'a göre aykırı sütunlar
-tbmm-28-2-038,kesif,0.778,0.142,0.41,"atilma_expected, atilma_knorm, pay_noktalama, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
-tbmm-28-4-032,dogrulama,0.751,0.132,0.393,"atilma_expected, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
-tbmm-28-4-008,dogrulama,0.659,0.008,0.25,"atilma_knorm, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
-tbmm-28-2-043,kesif,0.63,0.069,0.199,"atilma_expected, pay_sayi, pay_buyuk_harf"
-tbmm-28-2-039,kesif,0.628,0.021,0.239,"atilma_snapkv, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
+tbmm-28-2-038,kesif,0.786,0.142,0.41,"atilma_expected, atilma_knorm, pay_noktalama, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
+tbmm-28-4-032,dogrulama,0.759,0.132,0.393,"atilma_expected, pay_sayi, pay_buyuk_harf, ort_ek_sayisi, zeyrek_cozemedi"
+tbmm-28-4-008,dogrulama,0.651,0.008,0.25,"atilma_knorm, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
+tbmm-28-2-043,kesif,0.65,0.069,0.199,"atilma_expected, pay_sayi, pay_buyuk_harf, ort_ek_sayisi"
+tbmm-28-2-039,kesif,0.627,0.021,0.239,"atilma_snapkv, pay_noktalama, pay_buyuk_harf, ort_ek_sayisi"
 tbmm-28-2-004,kesif,0.573,0.005,0.219,"pay_noktalama, pay_buyuk_harf"
 (bütün belgelerin medyanı),,,0.019,0.112,

@@ -13,5 +13,5 @@ H5-2,SnapKV,"rastgele − ayırt edici geri, kayıp",39,0.222,"[0.153, 0.268]",1
 H5-2,ExpectedAttention,"rastgele − ayırt edici geri, kayıp",39,0.169,"[0.126, 0.241]",1.1e-11,1.9e-06,doğrulandı
 H5-3,SnapKV,eğilim: ayırt edici geri − taban (alt),31,0.286,"[-0.079, 0.653]",0.051,0.051,zayıf
 H5-3,ExpectedAttention,eğilim: ayırt edici geri − taban (alt),31,0.852,"[0.280, 1.131]",0.00015,0.0024,doğrulandı
-H6,SnapKV,hal: kayıp(taban) − kayıp(koruma kuralı),39,0.045,"[0.032, 0.063]",4.7e-07,1.9e-05,doğrulandı
-H6,ExpectedAttention,hal: kayıp(taban) − kayıp(koruma kuralı),39,0.136,"[0.081, 0.207]",6.1e-08,1.9e-06,doğrulandı
+H6,SnapKV,"hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32)",39,0.035,"[0.027, 0.057]",9.4e-06,1.9e-05,doğrulandı
+H6,ExpectedAttention,"hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32)",39,0.134,"[0.078, 0.203]",7.9e-08,1.9e-06,doğrulandı

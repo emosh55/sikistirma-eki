@@ -11,12 +11,12 @@ TR,2,rastgele token geri,snapkv,olumsuzluk,31,0.277,0.189,0.353
 TR,2,rastgele token geri,expected,hal,39,0.418,0.389,0.475
 TR,2,rastgele token geri,expected,kok,36,0.273,0.229,0.31
 TR,2,rastgele token geri,expected,olumsuzluk,31,0.293,0.225,0.341
-TR,3,ek koruma kuralı,snapkv,hal,39,0.296,0.233,0.414
-TR,3,ek koruma kuralı,snapkv,kok,36,0.23,0.208,0.394
-TR,3,ek koruma kuralı,snapkv,olumsuzluk,31,0.272,0.195,0.331
-TR,3,ek koruma kuralı,expected,hal,39,0.276,0.256,0.339
-TR,3,ek koruma kuralı,expected,kok,36,0.241,0.206,0.303
-TR,3,ek koruma kuralı,expected,olumsuzluk,31,0.32,0.249,0.336
+TR,3,ek koruma kuralı,snapkv,hal,39,0.295,0.231,0.42
+TR,3,ek koruma kuralı,snapkv,kok,36,0.234,0.209,0.403
+TR,3,ek koruma kuralı,snapkv,olumsuzluk,31,0.271,0.195,0.33
+TR,3,ek koruma kuralı,expected,hal,39,0.298,0.256,0.34
+TR,3,ek koruma kuralı,expected,kok,36,0.247,0.209,0.313
+TR,3,ek koruma kuralı,expected,olumsuzluk,31,0.317,0.25,0.339
 TR,4,ayırt edici token geri,snapkv,hal,39,0.159,0.087,0.226
 TR,4,ayırt edici token geri,snapkv,kok,36,0.063,0.037,0.099
 TR,4,ayırt edici token geri,snapkv,olumsuzluk,31,0.131,0.07,0.171

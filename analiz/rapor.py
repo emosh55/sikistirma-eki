@@ -241,9 +241,9 @@ BASAMAKLAR = [("hiçbir şey (taban)", "geri", ""), ("rastgele token geri", "ger
 
 
 def mudahale():
-    """Bütün bütçelerde (2048–7168) çift medyanı ayrım kaybı, müdahaleye göre. Türkçe: geri.csv + koruma_test.csv;
+    """Bütün bütçelerde (2048–7168) çift medyanı ayrım kaybı, müdahaleye göre. Türkçe: geri.csv + koruma_yamali.csv (yamalı zeyrek, §32);
     İngilizce: ingilizce_geri.csv (koruma kuralı yalnız Türkçe). Taban iki dosyada aynıdır (aynı koşu kodu, aynı çiftler)."""
-    kaynak = {("TR", "geri"): on_islem("sonuclar/geri.csv"), ("TR", "koruma"): on_islem("sonuclar/koruma_test.csv"),
+    kaynak = {("TR", "geri"): on_islem("sonuclar/geri.csv"), ("TR", "koruma"): on_islem("sonuclar/koruma_yamali.csv"),
               ("EN", "geri"): on_islem("sonuclar/ingilizce_geri.csv")}
     sat, rng = [], np.random.default_rng(TOHUM)
     for dil in ["TR", "EN"]:
@@ -335,7 +335,7 @@ def t2_hipotezler():
                                    "H-A4": "halde eğilim kayması medyanı (üst bütçe)"})
     # H5 (geri yükleme) ve H6 (koruma): kilitli betiklerin r tablosu; şablon p eşli farkın şablon ortalamalarıyla
     gg = kilitli("analiz/geri_analiz.py", "sonuclar/geri.csv")
-    gk = kilitli("analiz/koruma_test_analiz.py", "sonuclar/koruma_test.csv")
+    gk = kilitli("analiz/koruma_test_analiz.py", "sonuclar/koruma_yamali.csv")  # yamalı zeyrek (§32)
     ek = []
     for kod, gr, ar, col, a, b, ad in [("H5-1", "hal", TUM, "kayip", "", "+fark", "taban − ayırt edici token geri, kayıp"),
                                        ("H5-2", "hal", TUM, "kayip", "+rastgele", "+fark", "rastgele − ayırt edici geri, kayıp"),
@@ -354,7 +354,7 @@ def t2_hipotezler():
         assert abs(f.median() - r.etki) < 1e-9
         ek.append(dict(hipotez="H6", yontem=y, n=r.n, etki=r.etki, ga_alt=r.ga_alt, ga_ust=r.ga_ust, p=r.p, p_holm=r.p_holm,
                        karar=r.karar, p_sablon=_sablon_p(pd.DataFrame({"f": f, "sablon_id": s}), col="f"),
-                       olcu="hal: kayıp(taban) − kayıp(koruma kuralı)"))
+                       olcu="hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32)"))
     t = pd.concat([ana, pd.DataFrame(ek)], ignore_index=True)
     t["yontem"] = t.yontem.map(AD)
     t["ga"] = [f"[{a:.3f}, {b:.3f}]" for a, b in zip(t.ga_alt, t.ga_ust)]
