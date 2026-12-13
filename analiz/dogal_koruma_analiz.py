@@ -11,8 +11,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
 
-DOSYA = sys.argv[1] if len(sys.argv) > 1 else "sonuclar/dogal_koruma.csv"
-SABLON = sys.argv[2] if len(sys.argv) > 2 else "sonuclar/koruma_yamali.csv"
+_arg = [a for a in sys.argv[1:] if not a.startswith("--")]
+DOSYA = _arg[0] if len(_arg) > 0 else "sonuclar/dogal_koruma.csv"
+SABLON = _arg[1] if len(_arg) > 1 else "sonuclar/koruma_yamali.csv"
 KAPSAM = "sonuclar/dogal_koruma_kapsam.csv"
 E, ESIK_AYRIM, ESIK_IGNESIZ = 1e-4, 4.4, 0.9
 TUM, UST, ALT = (2048, 7168), (5120, 7168), (2048, 4096)
@@ -33,7 +34,13 @@ def hazirla(yol, kume):
 
 dg = hazirla(DOSYA, "dogal")
 print(f"=== {DOSYA}: {dg.cift_id.nunique()} doğal çift, {len(dg)} satır")
-# Doğal olmayan çiftler şablon dosyasında "cikar" ile işaretlenir ve hiç üretilmez (veri/sablon_dogal.jsonl).
+# Doğal olmayan çiftler şablon dosyasında "cikar" ile işaretlenir (veri/sablon_dogal.jsonl). Koşu 42 çiftin hepsiyle
+# yapıldı (işaretler koşudan sonra geldi, 13 Aralık), bu yüzden burada sablon_id ile çıkarılır. --hepsi: çıkarma yok.
+import json
+if "--hepsi" not in sys.argv:
+    _cikar = {j["sablon_id"] for j in map(json.loads, open("veri/sablon_dogal.jsonl", encoding="utf-8")) if j.get("cikar")}
+    dg = dg[~dg.sablon_id.isin(_cikar)].copy()
+    print(f"Doğallık kontrolünde H (çıkarıldı): {len(_cikar)} şablon; kalan {dg.cift_id.nunique()} doğal çift")
 sb = hazirla(SABLON, "sablon")
 d = pd.concat([dg, sb], ignore_index=True)
 

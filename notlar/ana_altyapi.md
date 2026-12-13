@@ -709,3 +709,13 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 - Expected: taban − ekli_fiil 0,038 [0,000; 0,074] (p .10; yuvarlanmamış [−0,002; 0,070]), rastgele − ekli_fiil 0,049 [0,016; 0,079] (şablon 0,134 ve 0,102). Kural rastgeleden ayrılıyor ama tabana karşı GA sınırda; büyüklük şablonun ~üçte biri. Rastgele koruma doğal iğnede tabandan biraz kötü (−0,019, p .06).
 - Kapsam: kural doğal iğnenin token'larının %33'ünü işaretliyor (şablonda %57; doğal iğne medyan 45 token, şablon 10); kritik kelime her iki kümede ~%98–99 işaretli. Taban kaybı doğal iğnede daha yüksek (SnapKV 0,49, Expected 0,51; şablon 0,35/0,41).
 **Okuma: (c) kısmi.** Kural doğal cümlelerde de kaybı azaltıyor ve rastgele korumadan iyi (iki yöntemde de); kazanç şablona özgü değil. Ama Expected'deki büyük şablon etkisi (0,13) doğal iğnede ~0,04'e iniyor, yani H6'nın büyüklüğünün bir kısmı kısa şablon biçiminden (kuralın iğnenin çoğunu kapsaması) geliyor. Rapor cümlesi: "Gerçek TBMM cümleleriyle yapılan keşif testinde kural kazancı yön olarak sürdü ve rastgele korumadan ayrıldı, ancak etki şablonlu iğnelere göre belirgin biçimde küçüktü (22 çift)." Keşif; aynı test belgeleri; 22 çift.
+
+**Doğallık elemesiyle (13 Aralık, `sonuclar/dogal_koruma_cikti_dogal.txt`; 42 çiftlik çıktı `dogal_koruma_cikti.txt` olduğu gibi kaldı).** Doğallık kontrolü koşudan sonra geldi: 12 şablon H (s07, s09, s10, s11, s12, s21, s24, s25, s28, s31, s33, s38; gerekçeler şablonun `cikar` alanında), 30 E. Koşu yeniden yapılmadı; `dogal_koruma_analiz.py` H şablonları `sablon_id` ile çıkarır (`--hepsi` ile eski çıktı). K3'ten geçen doğal çift 22 → 17 (ayrım medyanı 8,2). Yuvarlanmış ölçü, bütün bütçeler:
+
+| | taban − ekli_fiil | rastgele − ekli_fiil |
+| --- | --- | --- |
+| SnapKV doğal (17) | 0,019 [−0,003; 0,059], p 0,02 | 0,013 [0,001; 0,035], p 0,027 |
+| Expected doğal (17) | 0,045 [−0,004; 0,087], p 0,21 | 0,056 [−0,006; 0,085], p 0,027 |
+
+- Etki büyüklükleri 42 çiftlik analizle aynı (SnapKV 0,019, Expected 0,038 → 0,045); güven aralıkları genişledi. Okuma kuralına göre yine **(c) kısmi**: yön her yerde kural lehine, ama yalnız SnapKV'de kural − rastgele GA'sı 0'ı dışlıyor. Şablondaki etkiye göre küçük (Expected 0,134). Kapsam tablosu (iğnenin %33'ü işaretleniyor) 42 çiftin hepsinden.
+
