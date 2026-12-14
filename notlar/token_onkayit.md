@@ -60,6 +60,8 @@ Token düzeyi analizde (`analiz/token_ek.ipynb`) 54 belgenin hepsine bakılarak 
 - Düzeltme: `analiz/dogrulama.ipynb` içinde eski biçim için ikinci bir bağlantı deseni eklendi. Analiz kodu, hipotezler, eşikler ve örneklem (SEED 1) değişmedi.
 - Raporlama: ön kayıttaki doğrulama seti iki yılı kapsadığı için **birincil sonuç iki yılın birlikte olduğu set**. 28/4'ten gelen 27 belgelik ara sonuç da aşağıda olduğu gibi raporlanır.
 
+**S2 (14 Aralık, sonuçlar görüldükten sonra).** Olumsuzluk etiketi kuralı değişti: zeyrek eşit ekli çözümlemelerde -ma/-me isim-fiillerine (ödeme, açılma) önce olumsuz kip öneriyordu ve ilk öneri alınıyordu; yeni kural eşitlikte olumsuzluksuz, sonra isim-fiilli çözümlemeyi seçer (`deney/ozellik.py`, `analiz/olumsuzluk_duzelt.py`). Ayrıca doğrulama dosyasının sıklık sütunları keşiften sayıldı (bu testler sıklık kullanmıyor). Test kodu, hipotezler ve eşikler değişmedi. Yeni etiketle sonuç `sonuclar/token_dogrulama_duzeltilmis.txt`: beşi yine doğrulandı; doğrulamada H-T2 −0,038 [−0,066, −0,010], H-T3 −0,115 [−0,130, −0,100], H-T4 −0,079, H-T5 −0,050, H-T1 −0,097. Aşağıdaki tablolar kayıttaki (eski) etiketle; ikisi de raporlanır. Ayrıntı: `notlar/ana_altyapi.md` §35.
+
 **Ara sonuç: yalnız 28/4, 27 belge, 4096 bütçe.**
 
 | Hipotez | Fark [%95 GA] | Eksi belge | p (Holm) | Karar |

@@ -1,22 +1,22 @@
 yontem,set,model,ic_ayar_auc,dogrulama_auc,ga_alt,ga_ust,dogrulama_pr_auc,dogruluk,pozitif_orani,parametre,sure_sn,ic_ice_kesif_auc
-snapkv,konum,lojistik,0.8197,0.8261,0.8135,0.8394,0.7738,0.7663,0.525,{'logisticregression__C': 10},24.0,
-snapkv,konum,agac,0.8451,0.8534,0.8424,0.8649,0.8305,0.7855,0.525,"{'min_samples_leaf': 20, 'max_iter': 100, 'max_depth': 6, 'learning_rate': 0.1}",27.0,
-snapkv,+yüzey,lojistik,0.839,0.8379,0.8239,0.8533,0.8108,0.7742,0.525,{'logisticregression__C': 10},30.0,
-snapkv,+yüzey,agac,0.8637,0.8645,0.8534,0.8777,0.8523,0.7886,0.525,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': None, 'learning_rate': 0.1}",47.0,
-snapkv,+biçimbilim,lojistik,0.8413,0.8389,0.8247,0.8543,0.8139,0.7735,0.525,{'logisticregression__C': 10},35.0,
-snapkv,+biçimbilim,agac,0.866,0.8668,0.8555,0.88,0.8561,0.7899,0.525,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': None, 'learning_rate': 0.1}",66.0,0.8641
+snapkv,konum,lojistik,0.8197,0.8261,0.8135,0.8394,0.7738,0.7663,0.525,{'logisticregression__C': 10},17.0,
+snapkv,konum,agac,0.8451,0.8534,0.8424,0.8649,0.8305,0.7855,0.525,"{'min_samples_leaf': 20, 'max_iter': 100, 'max_depth': 6, 'learning_rate': 0.1}",19.0,
+snapkv,+yüzey,lojistik,0.839,0.8373,0.8234,0.8527,0.81,0.7739,0.525,{'logisticregression__C': 10},22.0,
+snapkv,+yüzey,agac,0.8637,0.8671,0.8557,0.8801,0.8553,0.7897,0.525,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': None, 'learning_rate': 0.1}",29.0,
+snapkv,+biçimbilim,lojistik,0.8412,0.8384,0.824,0.8534,0.8134,0.7734,0.525,{'logisticregression__C': 10},25.0,
+snapkv,+biçimbilim,agac,0.8659,0.8682,0.8564,0.8811,0.8571,0.7913,0.525,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': None, 'learning_rate': 0.1}",39.0,0.8638
 snapkv,taban (Dummy),-,,0.5,,,,0.5248,0.525,,,
-expected,konum,lojistik,0.813,0.8148,0.8099,0.821,0.7694,0.7559,0.522,{'logisticregression__C': 0.1},23.0,
-expected,konum,agac,0.8309,0.8346,0.8267,0.8413,0.8011,0.7692,0.522,"{'min_samples_leaf': 100, 'max_iter': 200, 'max_depth': 3, 'learning_rate': 0.1}",29.0,
-expected,+yüzey,lojistik,0.858,0.8592,0.854,0.8647,0.8446,0.7828,0.522,{'logisticregression__C': 10},32.0,
-expected,+yüzey,agac,0.8982,0.8857,0.8809,0.8903,0.8754,0.8075,0.522,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",49.0,
-expected,+biçimbilim,lojistik,0.8707,0.8702,0.8651,0.8758,0.8601,0.7893,0.522,{'logisticregression__C': 10},40.0,
-expected,+biçimbilim,agac,0.9054,0.9002,0.8956,0.9046,0.8948,0.8178,0.522,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",71.0,0.9013
+expected,konum,lojistik,0.813,0.8148,0.8099,0.821,0.7694,0.7559,0.522,{'logisticregression__C': 0.1},16.0,
+expected,konum,agac,0.8309,0.8346,0.8267,0.8413,0.8011,0.7692,0.522,"{'min_samples_leaf': 100, 'max_iter': 200, 'max_depth': 3, 'learning_rate': 0.1}",19.0,
+expected,+yüzey,lojistik,0.858,0.8575,0.8525,0.8631,0.8428,0.782,0.522,{'logisticregression__C': 10},23.0,
+expected,+yüzey,agac,0.8982,0.8961,0.8917,0.9013,0.8926,0.8134,0.522,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",30.0,
+expected,+biçimbilim,lojistik,0.8707,0.8687,0.8635,0.8743,0.8587,0.7887,0.522,{'logisticregression__C': 10},28.0,
+expected,+biçimbilim,agac,0.9052,0.9034,0.8991,0.9084,0.9024,0.8187,0.522,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",38.0,0.9013
 expected,taban (Dummy),-,,0.5,,,,0.5223,0.522,,,
-knorm,konum,lojistik,0.6552,0.667,0.662,0.6729,0.6119,0.6189,0.483,{'logisticregression__C': 0.01},24.0,
-knorm,konum,agac,0.6609,0.6698,0.6653,0.675,0.6126,0.6207,0.483,"{'min_samples_leaf': 100, 'max_iter': 200, 'max_depth': 3, 'learning_rate': 0.1}",30.0,
-knorm,+yüzey,lojistik,0.7784,0.7855,0.783,0.7884,0.7683,0.7124,0.483,{'logisticregression__C': 0.1},32.0,
-knorm,+yüzey,agac,0.8309,0.8063,0.8021,0.8103,0.7902,0.7282,0.483,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",53.0,
-knorm,+biçimbilim,lojistik,0.7929,0.7999,0.7975,0.8027,0.7889,0.7239,0.483,{'logisticregression__C': 10},35.0,
-knorm,+biçimbilim,agac,0.841,0.8307,0.8269,0.8344,0.8205,0.7471,0.483,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",66.0,0.8365
+knorm,konum,lojistik,0.6552,0.667,0.662,0.6729,0.6119,0.6189,0.483,{'logisticregression__C': 0.01},17.0,
+knorm,konum,agac,0.6609,0.6698,0.6653,0.675,0.6126,0.6207,0.483,"{'min_samples_leaf': 100, 'max_iter': 200, 'max_depth': 3, 'learning_rate': 0.1}",19.0,
+knorm,+yüzey,lojistik,0.7784,0.7832,0.7806,0.7863,0.7668,0.7096,0.483,{'logisticregression__C': 0.1},24.0,
+knorm,+yüzey,agac,0.8309,0.8342,0.8295,0.8385,0.8248,0.754,0.483,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",31.0,
+knorm,+biçimbilim,lojistik,0.7928,0.7973,0.7947,0.8003,0.7869,0.72,0.483,{'logisticregression__C': 10},26.0,
+knorm,+biçimbilim,agac,0.8414,0.8439,0.8398,0.8481,0.8367,0.7635,0.483,"{'min_samples_leaf': 20, 'max_iter': 200, 'max_depth': 6, 'learning_rate': 0.2}",38.0,0.8352
 knorm,taban (Dummy),-,,0.5,,,,0.5166,0.483,,,

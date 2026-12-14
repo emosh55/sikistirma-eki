@@ -13,13 +13,15 @@ Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değ
 | Bulgu | Sayı | Nerede |
 | --- | --- | --- |
 | Token'ın atılmasını çoğunlukla konumu belirliyor | Yalnız konumla AUC 0,85 (SnapKV), doğrulama belgelerinde | `analiz/madencilik.ipynb`, `sonuclar/madencilik/` |
-| Biçimbilimin katkısı küçük ama yeni belgelerde de var | AUC kazancı SnapKV +0,002, ExpectedAttention +0,015, Knorm +0,024 (GA sıfırın üstünde) | aynı |
-| -den eki -e ekinden sık atılıyor | Ek token'ının atılma oranı SnapKV 0,64 / 0,53, ExpectedAttention 0,66 / 0,49 | aynı |
-| Keşifte bulunan kurallar yeni belgelerde de tutuyor | Kuralların hepsi doğrulamada kaldıraç > 1 (Spearman 0,87 / 0,94) | aynı |
+| Biçimbilimin katkısı küçük ama yeni belgelerde de var | AUC kazancı SnapKV +0,001, ExpectedAttention +0,007, Knorm +0,010 (GA sıfırın üstünde) | aynı |
+| -den eki -e ekinden, olumsuzluk eki ortalamadan sık atılıyor | Ek token'ının atılma oranı SnapKV 0,64 / 0,53, ExpectedAttention 0,66 / 0,50; ön kayıtlı token testleri H-T1–H-T5 doğrulandı | aynı, `sonuclar/token_dogrulama_duzeltilmis.txt` |
+| Keşifte bulunan kurallar yeni belgelerde de tutuyor | Kuralların hepsi doğrulamada kaldıraç > 1 (Spearman 0,91 / 0,97) | aynı |
 | Sıkıştırma altında olumlu cümle olumsuzundan daha kırılgan | Ön kayıtlı H-A3 iki yöntemde doğrulandı; iki dilde ve üç modelde aynı yön | `sonuclar/test_analiz_cikti.txt` |
 | Hal eki kökten fazla bozuluyor, yalnız ExpectedAttention'da | Ön kayıtlı ölçüde 0,12 (p_Holm 0,001); yuvarlanmamış ölçüde 0,08; SnapKV'de fark yok | `sonuclar/test_analiz_cikti.txt`, `sonuclar/tavan_ham_cikti.txt` |
 | Kayıp, ayırt edici token'ların atılmasından geliyor | Onları geri koymak hal kaybını yarıya indiriyor; rastgele token koymak etkisiz | `sonuclar/geri_analiz_cikti.txt` |
 | Soruyu görmeyen ek koruma kuralı hal kaybını azaltıyor | SnapKV 0,035, ExpectedAttention 0,134; rastgele korumadan iyi; gerçek TBMM cümlelerinde etki küçülüyor (0,019 / 0,045) | `sonuclar/koruma_yamali_*.txt`, `sonuclar/dogal_koruma_cikti_dogal.txt` |
+
+Olumsuzluk etiketi: zeyrek eşit çözümlemelerde olumsuzluksuz, isim-fiilli olanı seçer (ödeme, açılma olumsuz sayılmaz); üç tutanakta elle denetlendi, 101 işaretten 100'ü doğru. Doğrulama belgelerinin sıklık özellikleri keşif belgelerinden sayılır. Aykırı belge ve keşif–test ortak cümle duyarlılıkları sonucu değiştirmiyor. Ayrıntı: notlar/ana_altyapi.md §35.
 
 **Söyleyemediklerimiz:** SnapKV'de hal ekinin kökten fazla bozulduğu; bulgunun Türkçeye özgü olduğu (İngilizcede to / from da aynı davranıyor); hal kırılganlığının sebebinin kesin olarak ek olduğu (başlangıç güveniyle ayırmaya çift sayısı yetmedi); Llama ve Qwen3-4B'de hal tarafının doğrulandığı (orada betimsel).
 
@@ -71,8 +73,9 @@ GPU sütunu: koşu GPU ister mi (deneyler tek bir RTX 4090, 24 GB ile koşuldu).
 
 GPU gerektirmeyen her şey eldeki sonuç dosyalarından yeniden üretilir:
 
-- `analiz/rapor.ipynb`: rapordaki bütün tabloları ve şekil verilerini (`sonuclar/rapor/`) üretir ve 13 kayıtlı analiz çıktısının bire bir aynı çıktığını kontrol eder (son kontrol 13 Aralık: hepsi aynı).
+- `analiz/rapor.ipynb`: rapordaki bütün tabloları ve şekil verilerini (`sonuclar/rapor/`) üretir ve 13 kayıtlı analiz çıktısının bire bir aynı çıktığını kontrol eder (son kontrol 14 Aralık: hepsi aynı).
 - `analiz/madencilik.ipynb`: madencilik bölümünün tamamı (CPU'da ~30 dakika).
+- Token özellikleri: `deney/ozellik.py` (zeyrek 0.1.3 + yama) üretir; olumsuzluk eşitlik kuralı `analiz/olumsuzluk_duzelt.py`, keşif sıklıkları `analiz/siklik_kesif.py` ile kayıtlı dosyalara uygulandı (§35). Duyarlılık: `analiz/aykiri_duyarlilik.py`, `analiz/ortak_cumle_duyarlilik.py`, `analiz/token_dogrulama_duzeltilmis.py`.
 
 Ham TBMM metinleri depoda yok (`veri/ham/`, `veri/html/`); `analiz/tbmm_onisleme.ipynb` onları TBMM'nin sitesinden yeniden indirir ve temizler.
 

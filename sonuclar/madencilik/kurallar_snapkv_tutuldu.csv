@@ -1,3 +1,3 @@
 kosul,support,confidence,lift,dogrulama_destek,dogrulama_guven,dogrulama_kaldirac,bicim
 konum=son_%10,0.1,0.997,2.141,0.101,0.997,2.14,False
-pos=Noun & token_kokte,0.2,0.504,1.083,0.189,0.48,1.032,True
+pos=Noun & token_kokte,0.202,0.503,1.08,0.191,0.48,1.032,True

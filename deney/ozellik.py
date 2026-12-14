@@ -8,7 +8,7 @@ kökte mi ekte mi olduğu ve hangi eklere denk geldiği yazılır.
 analizde token_kayit ile birleştirilir.
 
 Sınırlılık: zeyrek bağlamdan anlam ayrımı yapmaz; birden çok çözümleme varsa en az ekli olan alınır
-(eşitlikte ilki; n_analiz kaydedilir).
+(eşitlikte olumsuzluksuz, sonra isim-fiilli çözümleme, sonra ilki; n_analiz kaydedilir).
 
 Örnek:
     pip install zeyrek
@@ -92,8 +92,14 @@ class Cozumleyici:
             except Exception:
                 cozum = []
             if cozum:
-                # en az ekli çözümleme (ör. Mardin: 'Mardin' > 'Mardi+n'); eşitlikte zeyrek'in ilk önerisi
-                a = min(cozum, key=lambda x: sum(1 for _, s in x.morphemes[1:] if s))
+                # en az ekli çözümleme (ör. Mardin: 'Mardin' > 'Mardi+n'). Eşitlikte olumsuzluksuz çözümleme, sonra
+                # isim-fiil (-ma/-me, Inf2) tercih edilir, sonra zeyrek'in ilk önerisi (14 Aralık): -ma/-me hem isim-fiil
+                # hem olumsuzluk olabiliyor ("ödeme", "açılma", "satmaya") ve zeyrek çoğu zaman önce Neg+Imp / Neg+Opt
+                # öneriyor; TBMM metninde bu kelimelerin neredeyse hepsi isim-fiil (elle denetim: notlar/ana_altyapi.md §35).
+                a = min(cozum, key=lambda x: (sum(1 for _, s in x.morphemes[1:] if s),
+                                              any(m.id_ == "Neg" for m, _ in x.morphemes),
+                                              not any(m.id_ == "Inf2" for m, _ in x.morphemes),
+                                              str(x)))  # son anahtar: sıra süreçten sürece değişmesin
                 yuzey = [(m.id_, s) for m, s in a.morphemes]
                 parcalar, k = [], 0
                 if "".join(s for _, s in yuzey) == norm:
@@ -156,16 +162,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--klasor", default="sonuclar/token_kayit")
     ap.add_argument("--cikti", default="sonuclar/token_ozellik.csv.gz")
+    ap.add_argument("--siklik_klasor", default=None,
+                    help="sıklıkların sayılacağı klasör (doğrulama için sonuclar/token_kayit: sayaç keşifte kurulur)")
     args = ap.parse_args()
 
     dosyalar = sorted(glob.glob(f"{args.klasor}/*.csv.gz"))
     belgeler = [pd.read_csv(f, usecols=["belge_id", "belge_poz", "token_id", "metin", "kar_bas", "kar_son"],
                             keep_default_na=False) for f in dosyalar]
-    # derlem sıklıkları (54 belge)
+    # derlem sıklıkları: varsayılan işlenen belgeler; doğrulamada --siklik_klasor sonuclar/token_kayit (keşif)
+    kaynak = belgeler if not args.siklik_klasor else [
+        pd.read_csv(f, usecols=["belge_id", "belge_poz", "token_id", "metin", "kar_bas", "kar_son"], keep_default_na=False)
+        for f in sorted(glob.glob(f"{args.siklik_klasor}/*.csv.gz"))]
     siklik = Counter()
-    for d in belgeler:
+    for d in kaynak:
         siklik.update(kucuk(m.group()) for m in KELIME.finditer(metni_kur(d)))
-    tok_siklik = Counter(t for d in belgeler for t in d["token_id"])
+    tok_siklik = Counter(t for d in kaynak for t in d["token_id"])
 
     coz = Cozumleyici()
     parcalar = []

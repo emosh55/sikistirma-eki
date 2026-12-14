@@ -1,0 +1,37 @@
+== Sınıflandırma (gradyan artırmalı ağaç, aynı hiperparametreler), doğrulama AUC
+veri                                                 hepsi  aykırısız
+yontem   set                                                         
+snapkv   konum                                      0.8534     0.8548
+         +yüzey                                     0.8671     0.8670
+         +biçimbilim                                0.8682     0.8679
+         biçimbilim kazancı (+biçimbilim − +yüzey)  0.0011     0.0009
+expected konum                                      0.8346     0.8379
+         +yüzey                                     0.8961     0.8952
+         +biçimbilim                                0.9034     0.9021
+         biçimbilim kazancı (+biçimbilim − +yüzey)  0.0073     0.0068
+knorm    konum                                      0.6698     0.6704
+         +yüzey                                     0.8342     0.8325
+         +biçimbilim                                0.8439     0.8420
+         biçimbilim kazancı (+biçimbilim − +yüzey)  0.0098     0.0096
+
+== Apriori snapkv: hepsi {'yontem': 'snapkv', 'sonuc': 'ATILDI', 'taban_kesif': np.float64(0.534), 'taban_dogrulama': np.float64(0.534), 'kural': 32, 'bicim_iceren': 30, 'dogrulamada_kaldirac_1_ustu': np.float64(1.0), 'kaldirac_spearman': np.float64(0.914)}
+== Apriori snapkv: aykırısız {'yontem': 'snapkv', 'sonuc': 'ATILDI', 'taban_kesif': np.float64(0.536), 'taban_dogrulama': np.float64(0.533), 'kural': 32, 'bicim_iceren': 30, 'dogrulamada_kaldirac_1_ustu': np.float64(1.0), 'kaldirac_spearman': np.float64(0.875)}
+== Apriori expected: hepsi {'yontem': 'expected', 'sonuc': 'ATILDI', 'taban_kesif': np.float64(0.543), 'taban_dogrulama': np.float64(0.537), 'kural': 34, 'bicim_iceren': 32, 'dogrulamada_kaldirac_1_ustu': np.float64(1.0), 'kaldirac_spearman': np.float64(0.975)}
+== Apriori expected: aykırısız {'yontem': 'expected', 'sonuc': 'ATILDI', 'taban_kesif': np.float64(0.546), 'taban_dogrulama': np.float64(0.537), 'kural': 33, 'bicim_iceren': 31, 'dogrulamada_kaldirac_1_ustu': np.float64(1.0), 'kaldirac_spearman': np.float64(0.971)}
+
+== Token testleri, Keşif, aykırı belgeler çıkarılmış
+hipotez  ort_fark  ga_alt  ga_ust  eksi_belge  n_belge       p_holm      karar
+   H-T1   -0.0914 -0.0940 -0.0886          50       50 4.440892e-15 doğrulandı
+   H-T2   -0.0752 -0.1079 -0.0417          35       50 8.143722e-05 doğrulandı
+   H-T3   -0.1310 -0.1507 -0.1114          48       50 5.062617e-14 doğrulandı
+   H-T4   -0.0838 -0.0967 -0.0713          49       50 2.486900e-14 doğrulandı
+   H-T5   -0.0514 -0.0728 -0.0310          41       50 1.045182e-05 doğrulandı
+
+== Token testleri, Doğrulama, aykırı belgeler çıkarılmış
+hipotez  ort_fark  ga_alt  ga_ust  eksi_belge  n_belge       p_holm      karar
+   H-T1   -0.0977 -0.1012 -0.0942          46       46 7.105427e-14 doğrulandı
+   H-T2   -0.0313 -0.0581 -0.0030          30       46 5.510733e-03 doğrulandı
+   H-T3   -0.1134 -0.1283 -0.0982          45       46 1.705303e-13 doğrulandı
+   H-T4   -0.0799 -0.0977 -0.0628          43       46 1.012523e-10 doğrulandı
+   H-T5   -0.0520 -0.0757 -0.0297          33       46 1.328424e-04 doğrulandı
+

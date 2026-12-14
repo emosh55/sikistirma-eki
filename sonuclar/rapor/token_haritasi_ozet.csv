@@ -1,4 +1,4 @@
 yontem,butce,hal_ekli_kelime,kok_tutuldu_ek_atildi,kok_atildi_ek_tutuldu,ikisi_tutuldu,ikisi_atildi
-snapkv,4096,67781,0.055,0.035,0.406,0.505
-expected,4096,67781,0.107,0.1,0.365,0.427
-knorm,4096,67781,0.481,0.007,0.203,0.308
+snapkv,4096,68487,0.055,0.035,0.405,0.506
+expected,4096,68487,0.108,0.099,0.364,0.429
+knorm,4096,68487,0.481,0.007,0.203,0.309

@@ -1,0 +1,16 @@
+== Keşif (54 belge), bütçe 4096, düzeltilmiş olumsuzluk etiketi
+hipotez  ort_fark  ga_alt  ga_ust  eksi_belge  n_belge       p_holm      karar
+   H-T1   -0.0914 -0.0951 -0.0878          54       54 4.064246e-10 doğrulandı
+   H-T2   -0.0709 -0.1045 -0.0369          36       54 2.819672e-04 doğrulandı
+   H-T3   -0.1277 -0.1470 -0.1076          52       54 5.382483e-10 doğrulandı
+   H-T4   -0.0794 -0.0935 -0.0653          51       54 2.437309e-09 doğrulandı
+   H-T5   -0.0507 -0.0726 -0.0293          44       54 2.407383e-05 doğrulandı
+
+== Doğrulama (48 belge), bütçe 4096, düzeltilmiş olumsuzluk etiketi
+hipotez  ort_fark  ga_alt  ga_ust  eksi_belge  n_belge       p_holm      karar
+   H-T1   -0.0974 -0.1013 -0.0934          48       48 1.776357e-14 doğrulandı
+   H-T2   -0.0378 -0.0655 -0.0098          32       48 2.099134e-03 doğrulandı
+   H-T3   -0.1153 -0.1302 -0.1000          47       48 4.263256e-14 doğrulandı
+   H-T4   -0.0788 -0.0954 -0.0618          45       48 3.970158e-11 doğrulandı
+   H-T5   -0.0496 -0.0714 -0.0274          34       48 1.611254e-04 doğrulandı
+

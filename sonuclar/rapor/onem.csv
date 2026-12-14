@@ -1,19 +1,19 @@
 yontem,aile,sutun,auc_dusus,sd
-snapkv,konum,4,0.3399,0.0021
-snapkv,yüzey,13,0.0268,0.0008
-snapkv,sözcük türü,9,0.0047,0.0001
-snapkv,öbür ekler,7,0.003,0.0003
-snapkv,hal eki,7,0.0003,0.0
-snapkv,olumsuzluk,2,0.0001,0.0
-expected,konum,4,0.3166,0.0023
-expected,yüzey,13,0.0944,0.0014
-expected,öbür ekler,7,0.0229,0.0006
-expected,sözcük türü,9,0.0166,0.0006
-expected,hal eki,7,0.0036,0.0001
-expected,olumsuzluk,2,0.0003,0.0
-knorm,yüzey,13,0.1868,0.0006
-knorm,konum,4,0.104,0.0009
-knorm,öbür ekler,7,0.0881,0.0008
-knorm,sözcük türü,9,0.008,0.0003
-knorm,hal eki,7,0.0072,0.0003
-knorm,olumsuzluk,2,0.0006,0.0001
+snapkv,konum,4,0.3392,0.0022
+snapkv,yüzey,13,0.0282,0.0006
+snapkv,sözcük türü,9,0.0037,0.0001
+snapkv,öbür ekler,7,0.0028,0.0003
+snapkv,hal eki,7,0.0004,0.0001
+snapkv,olumsuzluk,2,0.0,0.0
+expected,konum,4,0.3137,0.0024
+expected,yüzey,13,0.1015,0.0015
+expected,öbür ekler,7,0.0144,0.0003
+expected,sözcük türü,9,0.0142,0.0005
+expected,hal eki,7,0.0041,0.0001
+expected,olumsuzluk,2,0.0002,0.0001
+knorm,yüzey,13,0.1979,0.0004
+knorm,konum,4,0.1,0.0011
+knorm,öbür ekler,7,0.0787,0.0012
+knorm,hal eki,7,0.0067,0.0002
+knorm,sözcük türü,9,0.0063,0.0002
+knorm,olumsuzluk,2,0.0004,0.0

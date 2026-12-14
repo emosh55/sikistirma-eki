@@ -1,0 +1,25 @@
+yontem,set,veri,n_kesif_belge,n_dogrulama_belge,dogrulama_auc
+snapkv,konum,hepsi,54.0,48.0,0.8534
+snapkv,konum,aykırısız,50.0,46.0,0.8548
+snapkv,+yüzey,hepsi,54.0,48.0,0.8671
+snapkv,+yüzey,aykırısız,50.0,46.0,0.867
+snapkv,+biçimbilim,hepsi,54.0,48.0,0.8682
+snapkv,+biçimbilim,aykırısız,50.0,46.0,0.8679
+snapkv,biçimbilim kazancı (+biçimbilim − +yüzey),hepsi,,,0.0011
+snapkv,biçimbilim kazancı (+biçimbilim − +yüzey),aykırısız,,,0.0009
+expected,konum,hepsi,54.0,48.0,0.8346
+expected,konum,aykırısız,50.0,46.0,0.8379
+expected,+yüzey,hepsi,54.0,48.0,0.8961
+expected,+yüzey,aykırısız,50.0,46.0,0.8952
+expected,+biçimbilim,hepsi,54.0,48.0,0.9034
+expected,+biçimbilim,aykırısız,50.0,46.0,0.9021
+expected,biçimbilim kazancı (+biçimbilim − +yüzey),hepsi,,,0.0073
+expected,biçimbilim kazancı (+biçimbilim − +yüzey),aykırısız,,,0.0068
+knorm,konum,hepsi,54.0,48.0,0.6698
+knorm,konum,aykırısız,50.0,46.0,0.6704
+knorm,+yüzey,hepsi,54.0,48.0,0.8342
+knorm,+yüzey,aykırısız,50.0,46.0,0.8325
+knorm,+biçimbilim,hepsi,54.0,48.0,0.8439
+knorm,+biçimbilim,aykırısız,50.0,46.0,0.842
+knorm,biçimbilim kazancı (+biçimbilim − +yüzey),hepsi,,,0.0098
+knorm,biçimbilim kazancı (+biçimbilim − +yüzey),aykırısız,,,0.0096

@@ -48,14 +48,14 @@
 | yontem | set | gradyan artırmalı ağaç (doğrulama AUC) | lojistik regresyon (doğrulama AUC) |
 |---|---|---|---|
 | SnapKV | konum | 0.853 [0.842, 0.865] | 0.826 [0.814, 0.839] |
-| SnapKV | +yüzey | 0.865 [0.853, 0.878] | 0.838 [0.824, 0.853] |
-| SnapKV | +biçimbilim | 0.867 [0.856, 0.880] | 0.839 [0.825, 0.854] |
+| SnapKV | +yüzey | 0.867 [0.856, 0.880] | 0.837 [0.823, 0.853] |
+| SnapKV | +biçimbilim | 0.868 [0.856, 0.881] | 0.838 [0.824, 0.853] |
 | ExpectedAttention | konum | 0.835 [0.827, 0.841] | 0.815 [0.810, 0.821] |
-| ExpectedAttention | +yüzey | 0.886 [0.881, 0.890] | 0.859 [0.854, 0.865] |
-| ExpectedAttention | +biçimbilim | 0.900 [0.896, 0.905] | 0.870 [0.865, 0.876] |
+| ExpectedAttention | +yüzey | 0.896 [0.892, 0.901] | 0.858 [0.853, 0.863] |
+| ExpectedAttention | +biçimbilim | 0.903 [0.899, 0.908] | 0.869 [0.864, 0.874] |
 | Knorm | konum | 0.670 [0.665, 0.675] | 0.667 [0.662, 0.673] |
-| Knorm | +yüzey | 0.806 [0.802, 0.810] | 0.785 [0.783, 0.788] |
-| Knorm | +biçimbilim | 0.831 [0.827, 0.834] | 0.800 [0.797, 0.803] |
+| Knorm | +yüzey | 0.834 [0.830, 0.839] | 0.783 [0.781, 0.786] |
+| Knorm | +biçimbilim | 0.844 [0.840, 0.848] | 0.797 [0.795, 0.800] |
 
 ## T4. Apriori: en güçlü kurallar, keşifte bulunup doğrulamada ölçülen
 
@@ -63,12 +63,12 @@
 |---|---|---|---|---|---|---|
 | SnapKV | hal=ilgi & konum=ilk_%10 | 0.005 | 0.771 | 0.812 | 1.44 | 1.52 |
 | SnapKV | konum=ilk_%10 & token_ekte | 0.021 | 0.741 | 0.751 | 1.39 | 1.41 |
-| SnapKV | konum=ilk_%10 & pos=Adj | 0.009 | 0.73 | 0.756 | 1.37 | 1.41 |
-| SnapKV | konum=orta & olumsuzluk_eki | 0.006 | 0.708 | 0.621 | 1.32 | 1.16 |
+| SnapKV | konum=ilk_%10 & pos=Adj | 0.009 | 0.73 | 0.756 | 1.37 | 1.42 |
+| SnapKV | konum=ilk_%10 & pos=Verb | 0.007 | 0.72 | 0.704 | 1.35 | 1.32 |
 | ExpectedAttention | kelime_basi & konum=orta & pos=Num | 0.008 | 0.791 | 0.742 | 1.46 | 1.38 |
-| ExpectedAttention | kelime_ici & konum=orta & olumsuzluk_eki | 0.006 | 0.774 | 0.706 | 1.42 | 1.32 |
 | ExpectedAttention | konum=orta & pos=Num | 0.01 | 0.77 | 0.744 | 1.42 | 1.39 |
 | ExpectedAttention | konum=orta & pos=Pron | 0.008 | 0.758 | 0.743 | 1.4 | 1.38 |
+| ExpectedAttention | pos=Pron & token_ekte | 0.005 | 0.749 | 0.74 | 1.38 | 1.38 |
 
 ## T5. Aykırı belgeler (Isolation Forest, %5)
 

@@ -1,11 +1,10 @@
 kosul,support,confidence,lift,dogrulama_destek,dogrulama_guven,dogrulama_kaldirac,bicim
 konum=son_%10,0.1,0.998,2.184,0.101,0.998,2.155,False
-kelime_basi & pos=Noun & token_ekte,0.008,0.676,1.479,0.008,0.704,1.519,True
+kelime_basi & pos=Noun & token_ekte,0.008,0.677,1.481,0.008,0.703,1.517,True
 kelime_basi & token_ekte,0.014,0.544,1.191,0.014,0.569,1.227,True
-pos=Noun & token_kokte,0.208,0.524,1.147,0.206,0.523,1.13,True
+pos=Noun & token_kokte,0.21,0.522,1.144,0.208,0.523,1.128,True
 hal=ilgi & token_kokte,0.019,0.516,1.13,0.02,0.528,1.14,True
 hal=ilgi & kelime_basi,0.01,0.508,1.112,0.01,0.518,1.117,True
-pos=Noun,0.292,0.503,1.101,0.293,0.508,1.096,True
+pos=Noun,0.296,0.501,1.098,0.297,0.507,1.095,True
 kelime_ici & token_kokte,0.161,0.493,1.08,0.162,0.494,1.067,False
-hal=yönelme,0.027,0.485,1.062,0.027,0.494,1.066,True
 hal=ilgi,0.034,0.484,1.059,0.035,0.499,1.078,True
