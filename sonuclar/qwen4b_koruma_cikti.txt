@@ -5,46 +5,46 @@ grup
 hal               49          19    28      15              0
 hal_yakin          5           2     0       0              0
 kok               36          13    35      13              0
-olumsuzluk        33          11    32      11              0
+olumsuzluk        33          11    31      11              0
 yokluk             6           2     6       2              0
 UYARI: hal grubunda 30'dan az çift: bu grubu içeren hipotez yalnız betimsel.
 
 === H6 (Holm 2 test): kayıp(taban) − kayıp(ekli_fiil), hal eki, bütün bütçeler
 hipotez   yontem  n  etki  ga_alt  ga_ust     p p_holm           karar
-     H6   snapkv 28 0.027   0.002   0.111 0.004  0.004 betimsel (n<30)
+     H6   snapkv 28 0.027   0.002   0.111 0.008  0.008 betimsel (n<30)
      H6 expected 28 0.131   0.101   0.205     0      0 betimsel (n<30)
 
 === Betimsel eşli farklar (Holm dışı, iki yönlü p)
   yontem     kural       grup                               olcu  n  medyan     p
-  snapkv ekli_fiil        hal                kayıp azalması, tüm 28   0.027 0.008
-  snapkv ekli_fiil        kok                kayıp azalması, tüm 35   0.031     0
-  snapkv ekli_fiil olumsuzluk                kayıp azalması, tüm 32  -0.003   0.7
-  snapkv ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 32   0.045  0.91
-  snapkv      ekli        hal                kayıp azalması, tüm 28   0.028 0.004
-  snapkv      ekli        kok                kayıp azalması, tüm 35   0.014 0.004
-  snapkv      ekli olumsuzluk                kayıp azalması, tüm 32  -0.005  0.69
-  snapkv      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 32  -0.087  0.22
+  snapkv ekli_fiil        hal                kayıp azalması, tüm 28   0.027 0.016
+  snapkv ekli_fiil        kok                kayıp azalması, tüm 35   0.032     0
+  snapkv ekli_fiil olumsuzluk                kayıp azalması, tüm 31   0.002  0.99
+  snapkv ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 31   0.033  0.87
+  snapkv      ekli        hal                kayıp azalması, tüm 28   0.028 0.006
+  snapkv      ekli        kok                kayıp azalması, tüm 35   0.014 0.002
+  snapkv      ekli olumsuzluk                kayıp azalması, tüm 31  -0.004  0.59
+  snapkv      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.019  0.32
 expected ekli_fiil        hal                kayıp azalması, tüm 28   0.131     0
-expected ekli_fiil        kok                kayıp azalması, tüm 35   0.031     0
-expected ekli_fiil olumsuzluk                kayıp azalması, tüm 32   0.011  0.62
-expected ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 32   0.169  0.62
+expected ekli_fiil        kok                kayıp azalması, tüm 35   0.034     0
+expected ekli_fiil olumsuzluk                kayıp azalması, tüm 31   0.024  0.52
+expected ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 31   0.167  0.93
 expected      ekli        hal                kayıp azalması, tüm 28   0.078 0.003
-expected      ekli        kok                kayıp azalması, tüm 35   0.013 0.019
-expected      ekli olumsuzluk                kayıp azalması, tüm 32   0.003  0.67
-expected      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 32  -0.088  0.15
+expected      ekli        kok                kayıp azalması, tüm 35   0.014 0.014
+expected      ekli olumsuzluk                kayıp azalması, tüm 31   0.003  0.56
+expected      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.120 0.094
 kayıp azalması > 0: kural kaybı azaltıyor. Olumsuzlukta eğilim farkı > 0: 'olumsuz'a kayma azalıyor.
 
 === Betimsel: grup medyanı kayıp / eğilim kayması (çift başına; tüm = 2048–7168, alt = 2048–4096)
                                  hal           kok    olumsuzluk        yokluk
-snapkv tüm              0.43 / +0.78  0.36 / +0.00  0.25 / -0.70  0.33 / +0.11
-snapkv alt              0.57 / +1.15  0.60 / +0.03  0.49 / -1.33  0.55 / +0.76
-snapkv~ekli_fiil tüm    0.34 / +0.57  0.33 / +0.02  0.27 / -0.62  0.33 / +0.09
-snapkv~ekli_fiil alt    0.49 / +0.92  0.56 / +0.09  0.50 / -1.08  0.52 / +0.94
-snapkv~ekli tüm         0.33 / +0.61  0.33 / -0.00  0.26 / -0.72  0.33 / +0.19
-snapkv~ekli alt         0.45 / +0.98  0.57 / +0.12  0.49 / -0.99  0.56 / +1.00
-expected tüm            0.37 / +0.68  0.21 / +0.05  0.30 / -0.58  0.28 / -0.07
-expected alt            0.51 / +1.04  0.39 / +0.04  0.52 / -0.96  0.45 / +0.32
-expected~ekli_fiil tüm  0.26 / +0.52  0.19 / -0.16  0.29 / -0.68  0.28 / -0.32
-expected~ekli_fiil alt  0.40 / +0.97  0.30 / -0.08  0.51 / -1.09  0.48 / -0.24
-expected~ekli tüm       0.31 / +0.44  0.20 / -0.12  0.28 / -0.72  0.31 / -0.22
-expected~ekli alt       0.36 / +0.82  0.33 / +0.04  0.51 / -1.18  0.49 / +0.04
+snapkv tüm              0.43 / +0.78  0.36 / +0.21  0.25 / -0.80  0.33 / +0.11
+snapkv alt              0.57 / +1.15  0.60 / +0.14  0.51 / -1.52  0.55 / +0.76
+snapkv~ekli_fiil tüm    0.34 / +0.57  0.31 / +0.06  0.27 / -0.73  0.33 / +0.09
+snapkv~ekli_fiil alt    0.49 / +0.92  0.56 / +0.11  0.52 / -1.36  0.52 / +0.94
+snapkv~ekli tüm         0.33 / +0.61  0.33 / +0.12  0.26 / -0.82  0.33 / +0.19
+snapkv~ekli alt         0.45 / +0.98  0.57 / +0.20  0.49 / -1.53  0.56 / +1.00
+expected tüm            0.37 / +0.68  0.21 / +0.05  0.28 / -0.71  0.28 / -0.07
+expected alt            0.51 / +1.10  0.39 / +0.04  0.50 / -1.01  0.45 / +0.32
+expected~ekli_fiil tüm  0.26 / +0.52  0.19 / -0.16  0.26 / -0.79  0.28 / -0.32
+expected~ekli_fiil alt  0.40 / +0.97  0.31 / -0.08  0.49 / -1.18  0.48 / -0.24
+expected~ekli tüm       0.31 / +0.44  0.20 / -0.12  0.27 / -0.78  0.31 / -0.22
+expected~ekli alt       0.36 / +0.88  0.33 / +0.04  0.47 / -1.26  0.49 / +0.04

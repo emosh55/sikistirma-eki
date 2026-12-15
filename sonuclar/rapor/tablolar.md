@@ -18,30 +18,30 @@
 | kurulum | hal eki (-e/-den) | kök | olumsuzluk |
 |---|---|---|---|
 | Qwen3-8B, Türkçe | 39 / 49 | 36 / 36 | 31 / 33 |
-| Llama-3.1-8B, Türkçe | 4 / 49 | 22 / 36 | 29 / 33 |
-| Qwen3-4B, Türkçe | 28 / 49 | 35 / 36 | 32 / 33 |
-| Qwen3-8B, İngilizce | 42 / 49 | 34 / 36 | 31 / 33 |
+| Llama-3.1-8B, Türkçe | 4 / 49 | 21 / 36 | 29 / 33 |
+| Qwen3-4B, Türkçe | 28 / 49 | 35 / 36 | 31 / 33 |
+| Qwen3-8B, İngilizce | 41 / 49 | 34 / 36 | 31 / 33 |
 
 ## T2. Ön kayıtlı hipotezler (Qwen3-8B, Türkçe). p_holm: ön kayıtlı test; p_sablon: her şablon tek gözlem, düzeltilmemiş, tek yönlü
 
 | hipotez | yontem | olcu | n | etki | ga | p_holm | p_sablon | karar |
 |---|---|---|---|---|---|---|---|---|
-| H-A1 | SnapKV | hal − kök, ayrım kaybı medyanı (üst bütçe) | 39/36 | 0.034 | [-0.040, 0.110] | 0.49 | 0.046 | zayıf |
+| H-A1 | SnapKV | hal − kök, ayrım kaybı medyanı (üst bütçe) | 39/36 | 0.034 | [-0.040, 0.110] | 0.47 | 0.046 | zayıf |
 | H-A2 | SnapKV | olumsuzluk − kök, ayrım kaybı medyanı (üst bütçe) | 31/36 | -0.007 | [-0.088, 0.044] | 1 | 0.66 | doğrulanmadı |
 | H-A3 | SnapKV | olumsuzlukta eğilim kayması medyanı (alt bütçe) | 31 | -1.165 | [-1.659, -0.367] | 0.00014 | 0.00098 | doğrulandı |
-| H-A4 | SnapKV | halde eğilim kayması medyanı (üst bütçe) | 39 | 0.126 | [0.012, 0.217] | 0.093 | 0.02 | zayıf |
-| H-A1 | ExpectedAttention | hal − kök, ayrım kaybı medyanı (üst bütçe) | 39/36 | 0.116 | [0.048, 0.193] | 0.0014 | 0.0029 | doğrulandı |
+| H-A4 | SnapKV | halde eğilim kayması medyanı (üst bütçe) | 39 | 0.12 | [0.012, 0.212] | 0.11 | 0.02 | zayıf |
+| H-A1 | ExpectedAttention | hal − kök, ayrım kaybı medyanı (üst bütçe) | 39/36 | 0.135 | [0.055, 0.197] | 0.00075 | 0.0023 | doğrulandı |
 | H-A2 | ExpectedAttention | olumsuzluk − kök, ayrım kaybı medyanı (üst bütçe) | 31/36 | -0.019 | [-0.068, 0.015] | 1 | 0.88 | doğrulanmadı |
 | H-A3 | ExpectedAttention | olumsuzlukta eğilim kayması medyanı (alt bütçe) | 31 | -1.27 | [-1.967, -0.733] | 6.5e-06 | 0.00098 | doğrulandı |
-| H-A4 | ExpectedAttention | halde eğilim kayması medyanı (üst bütçe) | 39 | 0.087 | [-0.255, 0.387] | 0.88 | 0.62 | zayıf |
+| H-A4 | ExpectedAttention | halde eğilim kayması medyanı (üst bütçe) | 39 | 0.087 | [-0.255, 0.387] | 0.97 | 0.63 | zayıf |
 | H5-1 | SnapKV | taban − ayırt edici token geri, kayıp | 39 | 0.226 | [0.149, 0.282] | 1.5e-09 | 3.8e-06 | doğrulandı |
-| H5-1 | ExpectedAttention | taban − ayırt edici token geri, kayıp | 39 | 0.168 | [0.130, 0.232] | 1.1e-11 | 1.9e-06 | doğrulandı |
+| H5-1 | ExpectedAttention | taban − ayırt edici token geri, kayıp | 39 | 0.168 | [0.130, 0.232] | 2.2e-11 | 1.9e-06 | doğrulandı |
 | H5-2 | SnapKV | rastgele − ayırt edici geri, kayıp | 39 | 0.222 | [0.153, 0.268] | 1.5e-09 | 3.8e-06 | doğrulandı |
-| H5-2 | ExpectedAttention | rastgele − ayırt edici geri, kayıp | 39 | 0.169 | [0.126, 0.241] | 1.1e-11 | 1.9e-06 | doğrulandı |
+| H5-2 | ExpectedAttention | rastgele − ayırt edici geri, kayıp | 39 | 0.169 | [0.126, 0.241] | 2.2e-11 | 1.9e-06 | doğrulandı |
 | H5-3 | SnapKV | eğilim: ayırt edici geri − taban (alt) | 31 | 0.286 | [-0.079, 0.653] | 0.051 | 0.051 | zayıf |
 | H5-3 | ExpectedAttention | eğilim: ayırt edici geri − taban (alt) | 31 | 0.852 | [0.280, 1.131] | 0.00015 | 0.0024 | doğrulandı |
-| H6 | SnapKV | hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32) | 39 | 0.035 | [0.027, 0.057] | 9.4e-06 | 1.9e-05 | doğrulandı |
-| H6 | ExpectedAttention | hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32) | 39 | 0.134 | [0.078, 0.203] | 7.9e-08 | 1.9e-06 | doğrulandı |
+| H6 | SnapKV | hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32) | 39 | 0.035 | [0.023, 0.057] | 1.1e-05 | 1.9e-05 | doğrulandı |
+| H6 | ExpectedAttention | hal: kayıp(taban) − kayıp(koruma kuralı), yamalı zeyrek (§32) | 39 | 0.134 | [0.078, 0.203] | 1.6e-07 | 1.9e-06 | doğrulandı |
 
 ## T3. Token atılma sınıflandırması: doğrulama belgelerinde AUC [%95 GA, belge bootstrap]; taban (sabit tahmin) 0,5
 
@@ -86,12 +86,12 @@
 
 | hedef | özellik seti | eğitim / test satırı | testte pozitif oranı | PR-AUC | ROC-AUC |
 |---|---|---|---|---|---|
-| doğru değil | temel | 12264 / 7608 | 0.294 | 0.757 | 0.891 |
-| doğru değil | +kategori | 12264 / 7608 | 0.294 | 0.762 | 0.893 |
-| doğru değil | +ek türü | 12264 / 7608 | 0.294 | 0.769 | 0.896 |
-| karşı (ters okuma) | temel | 12264 / 7608 | 0.016 | 0.023 | 0.651 |
-| karşı (ters okuma) | +kategori | 12264 / 7608 | 0.016 | 0.033 | 0.741 |
-| karşı (ters okuma) | +ek türü | 12264 / 7608 | 0.016 | 0.035 | 0.745 |
+| doğru değil | temel | 12216 / 7584 | 0.292 | 0.753 | 0.89 |
+| doğru değil | +kategori | 12216 / 7584 | 0.292 | 0.762 | 0.894 |
+| doğru değil | +ek türü | 12216 / 7584 | 0.292 | 0.779 | 0.901 |
+| karşı (ters okuma) | temel | 12216 / 7584 | 0.016 | 0.027 | 0.681 |
+| karşı (ters okuma) | +kategori | 12216 / 7584 | 0.016 | 0.036 | 0.746 |
+| karşı (ters okuma) | +ek türü | 12216 / 7584 | 0.016 | 0.04 | 0.736 |
 
 ## T7. Ders kontrol listesi ve madencilik.ipynb'deki yeri
 

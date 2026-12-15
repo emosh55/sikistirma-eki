@@ -17,7 +17,7 @@ Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değ
 | -den eki -e ekinden, olumsuzluk eki ortalamadan sık atılıyor | Ek token'ının atılma oranı SnapKV 0,64 / 0,53, ExpectedAttention 0,66 / 0,50; ön kayıtlı token testleri H-T1–H-T5 doğrulandı | aynı, `sonuclar/token_dogrulama_duzeltilmis.txt` |
 | Keşifte bulunan kurallar yeni belgelerde de tutuyor | Kuralların hepsi doğrulamada kaldıraç > 1 (Spearman 0,91 / 0,97) | aynı |
 | Sıkıştırma altında olumlu cümle olumsuzundan daha kırılgan | Ön kayıtlı H-A3 iki yöntemde doğrulandı; iki dilde ve üç modelde aynı yön | `sonuclar/test_analiz_cikti.txt` |
-| Hal eki kökten fazla bozuluyor, yalnız ExpectedAttention'da | Ön kayıtlı ölçüde 0,12 (p_Holm 0,001); yuvarlanmamış ölçüde 0,08; SnapKV'de fark yok | `sonuclar/test_analiz_cikti.txt`, `sonuclar/tavan_ham_cikti.txt` |
+| Hal eki kökten fazla bozuluyor, yalnız ExpectedAttention'da | Ön kayıtlı ölçüde 0,135 (p_Holm < 0,001); yuvarlanmamış ölçüde 0,10; SnapKV'de fark yok | `sonuclar/test_analiz_cikti.txt`, `sonuclar/tavan_ham_cikti.txt` |
 | Kayıp, ayırt edici token'ların atılmasından geliyor | Onları geri koymak hal kaybını yarıya indiriyor; rastgele token koymak etkisiz | `sonuclar/geri_analiz_cikti.txt` |
 | Soruyu görmeyen ek koruma kuralı hal kaybını azaltıyor | SnapKV 0,035, ExpectedAttention 0,134; rastgele korumadan iyi; gerçek TBMM cümlelerinde etki küçülüyor (0,019 / 0,045) | `sonuclar/koruma_yamali_*.txt`, `sonuclar/dogal_koruma_cikti_dogal.txt` |
 

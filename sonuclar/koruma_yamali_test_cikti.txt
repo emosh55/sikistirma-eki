@@ -9,7 +9,7 @@ olumsuzluk        33          11    31      11              2
 
 === H6 (Holm 2 test): kayıp(taban) − kayıp(ekli_fiil), hal eki, bütün bütçeler
 hipotez   yontem  n  etki  ga_alt  ga_ust p p_holm      karar
-     H6   snapkv 39 0.035   0.027   0.057 0      0 doğrulandı
+     H6   snapkv 39 0.035   0.023   0.057 0      0 doğrulandı
      H6 expected 39 0.134   0.078   0.203 0      0 doğrulandı
 
 === Betimsel eşli farklar (Holm dışı, iki yönlü p)
@@ -18,7 +18,7 @@ hipotez   yontem  n  etki  ga_alt  ga_ust p p_holm      karar
   snapkv ekli_fiil        kok                kayıp azalması, tüm 36   0.009 0.003
   snapkv ekli_fiil olumsuzluk                kayıp azalması, tüm 31   0.002  0.71
   snapkv ekli_fiil olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.077  0.34
-  snapkv      ekli        hal                kayıp azalması, tüm 39   0.048     0
+  snapkv      ekli        hal                kayıp azalması, tüm 39   0.039     0
   snapkv      ekli        kok                kayıp azalması, tüm 36  -0.002  0.52
   snapkv      ekli olumsuzluk                kayıp azalması, tüm 31  -0.002  0.72
   snapkv      ekli olumsuzluk eğilim(kural) − eğilim(taban), alt 31  -0.159 0.017

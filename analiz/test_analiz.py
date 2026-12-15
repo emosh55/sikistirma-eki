@@ -31,9 +31,9 @@ ps1 = np.where(d.surum == "v1", d.p_karsi, d.p_dogru)
 d["L"] = np.log((ps0 + E) / (ps1 + E))
 d["karar"] = np.where(d[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) < 0.5, "kararsiz", d.cevap)
 
-# K3 (1): tam önbellekte doğru olmayan bağlam çıkar
+# K3 (1): tam önbellekte cevap türü "doğru" olmayan bağlam çıkar (§4: en yüksek olasılık 0,5 altındaysa kararsız; ana_deney_kayit.md Sapma 1)
 tam = d[d.yontem == "tam"]
-ok = tam[tam.cevap == "dogru"][["cift_id", "surum", "konum"]]
+ok = tam[(tam.cevap == "dogru") & (tam[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum"]]
 n_baglam0, d = d.groupby(["cift_id", "surum", "konum"]).ngroups, d.merge(ok, on=["cift_id", "surum", "konum"])
 
 w = d.pivot_table(index=["cift_id", "grup", "sablon_id", "konum", "yontem", "butce"], columns="surum", values="L").dropna().reset_index()
@@ -108,6 +108,10 @@ def hipotezler(aralik_A3=UST, kosul=None, baslik=""):
     r["p_holm"] = holm
     r["karar"] = np.where(~r.yon_dogru, "doğrulanmadı", np.where(r.p_holm < 0.05, "doğrulandı", "zayıf"))
     gecersiz = [g for g, v in yeterli.items() if not v]
+    if kosul is not None:  # alt kümede 30 çift şartı yeniden uygulanır (ana_deney_kayit.md Sapma 1)
+        tt = w[w.yontem == "tam"]
+        say = tt[kosul(tt)].groupby("grup").cift_id.nunique()
+        gecersiz = sorted(set(gecersiz) | {g for g in ["hal", "olumsuzluk", "kok"] if say.get(g, 0) < EN_AZ_CIFT})
     for g, kodlar in {"hal": ["H-A1", "H-A4"], "olumsuzluk": ["H-A2", "H-A3"], "kok": ["H-A1", "H-A2"]}.items():
         if g in gecersiz:
             r.loc[r.hipotez.isin(kodlar), "karar"] = "betimsel (n<30)"

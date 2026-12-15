@@ -746,3 +746,20 @@ Ek ön kayıt `notlar/ana_deney_kayit_qwen4b.md` (kilit 366f835; Sapma 1–2 yal
 **Simülasyon:** belge JSON'ları yeni etiketle yeniden üretildi (olm-002 belgesinde 30 işaret kalktı, 7'si hal eki oldu); bütün veri sayfaya gömüldü (tek dosya, `file://` ile açılıyor, ağ isteği yok); genel satıra payda notu (iğnesiz elemeden geçen bütün çiftlerin sürüm × konum bağlamları, H-A1'in K3 örneklemi değil). Kaynak `/mnt/project-files/sunum/simulasyon/` (`hazirla.py`, `tek_dosya.py`).
 
 **Rapor:** duzelt.py beşinci tur (yeni sayılar, etiket kuralı ve elle denetim yöntem olarak, keşif sıklıkları, lift evreni, aykırı ve ortak cümle duyarlılığı, Bölüm 5.2'deki Şekil 2 atfı, eksik Şekil 1/5/9 atıfları, 2.5'te özgün katkı). 26 sayfa.
+
+## 36. İkinci değerlendirme: K3 kararı, alt küme eşiği, demo kararı (16 Aralık; CPU, bulut)
+
+**Neden:** Aynı bağımsız değerlendirmenin 16 Aralık sürümü (89/100, 798d30b arşivi üzerinden) iki karar uyumsuzluğu ve birkaç teslim notu işaretledi. Ön kayıt tarafı `ana_deney_kayit.md` Sapma 1'de.
+
+**K3 tam önbellek kararı.** Kod `cevap == "dogru"` (en büyük olasılık) kullanıyordu; plan en yüksek olasılık 0,5 altını kararsız sayıyor. Düzeltildi: `test_analiz.py`, `llama_analiz_atla.py`, `llama_kesif_esiksiz.py`, `duyarlilik_tavan.py`, `tavan_ham_analiz.py`, `kokmin_sikistirma_analiz.py`, `dogal_koruma_analiz.py`, `bolme_analiz.py`, `madencilik.py` (kümeleme ve hata sınıflandırması). Etkilenen tam önbellek bağlamı: test 1 (ana-hal-100/v2/orta), Llama 44, Qwen3-4B 22, İngilizce 7, bölme 16, kuru koşu 5, doğal 0. Yeniden koşulan 20 analiz çıktısı + `rapor.ipynb` (13 çıktı yine bire bir) + madencilik kümeleme ve hata hücreleri. Önce bütün çıktıların eski kodla bire bir üretildiği doğrulandı; farklar yalnız bu düzeltmeden.
+- H-A1 Expected 0,116 → 0,135 [0,055; 0,197], p_Holm 0,00075; SnapKV 0,034 (zayıf). Yuvarlanmamış Expected 0,080 → 0,100 (şablon p 0,03); p_doğru düşüşü 0,015 (şablon p 0,046), SnapKV 0,005. Tavanda hal %7,2.
+- Ortak cümleli 14 çift çıkarılınca: Expected 0,135, p_Holm 0,006, ama kök 25 çift → **betimsel** (eşik artık alt kümede sayılıyor); yuvarlanmamış 0,104 (şablon p 0,022).
+- Güven eşleşmesi (13 yeni kök): SnapKV 0,029 [−0,048; 0,139], Expected 0,085 [−0,142; 0,191]; regresyon hal +0,095 (SnapKV p 0,029, Expected p 0,064).
+- H5, H6 neredeyse aynı: H6 SnapKV 0,035 [0,023; 0,057], Expected 0,134 [0,078; 0,203]; rastgele − kural SnapKV 0,043, Expected 0,102. Doğal set aynı.
+- Llama: kök 22 → 21; birincil hepsi betimsel (H-A1 0,08 / 0,13; H-A3 −0,31 / −0,49 değişmedi). Qwen3-4B: olumsuzluk 32 → 31; H-A3 −1,52 / −1,01 doğrulandı. İngilizce: hal 42 → 41; H-A1 0,076 / 0,075 doğrulandı (p_Holm 0,041), H-A3 −0,43 / −1,29 doğrulandı.
+- Kümeleme k = 3: dikkat çeken küme 18 çift, 15'i hal (Holm p < 0,001), tam önbellekte karşıya 0,26; kök çiftleri büyük "unutma" kümesinde toplanıyor (68'in 29'u, Holm p 0,001). k-means–Ward ARI k = 2'de 0,52, k = 3'te 0,28; grupla ARI 0,02–0,07.
+- Hata sınıflandırması (12 216 / 7 584 bağlam): doğru değil PR-AUC 0,753 → 0,779 (+ek türü); karşı 0,027 → 0,040 (pozitif %1,6).
+
+**Not defteri.** `analiz/dogrulama.ipynb` özellik üretim hücresine `--siklik_klasor sonuclar/token_kayit` eklendi (tek başına çalıştırılınca eski davranış geri gelmesin).
+
+**Değerlendirmenin öbür notları (rapor ve sunuma yansıtıldı):** sınıflandırmadaki "konum" tabanı kelime başını da içeriyor ("belge konumu + kelime başı"; salt belge konumu Knorm 0,6455, Expected 0,8337, SnapKV 0,8534); iç çapraz doğrulamada sıklıklar katlama ayrımından önce sayıldı (iç skorlar biraz iyimser olabilir, doğrulama ayrı); etiket denetimi yalnız işaretli kelimelere bakıyor (kaçan olumsuzluk ölçülmedi), olumsuz emir isim-fiil sayılıyor; "karşı" hedefinde sınıflandırıcı ters okumayı yakalayan bir araç değil. Simülasyonun kararı artık analizden geliyor (ana-hal-155'te 7 ayar 0,5001 / 0,4999 yüzünden "kararsız" görünüyordu).

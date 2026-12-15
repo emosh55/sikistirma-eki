@@ -4,7 +4,7 @@ Yeniden üretim: 10191 / 10191 satır eski koşuyla eşleşti; en büyük olası
 Boş log olasılık: 0 (en küçük değerle, -24.3, dolduruldu)
 
 === Tam önbellek, çift-konum başına ayrım (medyan [çeyrekler])
-hal         n= 84  eski ölçü medyan   9.7 (tavanda %7)  |  yuvarlanmamış medyan 10.3 [7.5; 14.0]
+hal         n= 83  eski ölçü medyan   9.7 (tavanda %7)  |  yuvarlanmamış medyan 10.3 [7.6; 14.0]
 kok         n=108  eski ölçü medyan  18.4 (tavanda %56)  |  yuvarlanmamış medyan 27.6 [22.0; 32.7]
 olumsuzluk  n= 90  eski ölçü medyan  18.4 (tavanda %61)  |  yuvarlanmamış medyan 27.1 [21.6; 32.1]
 
@@ -12,21 +12,21 @@ olumsuzluk  n= 90  eski ölçü medyan  18.4 (tavanda %61)  |  yuvarlanmamış m
             hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
        H-A1 hal>kök   snapkv  39/36    19/13     0.073       0.040  0.034  -0.040   0.110   0.12    0.046
 H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.033       0.040 -0.007  -0.088   0.044   0.81     0.66
-       H-A1 hal>kök expected  39/36    19/13     0.171       0.055  0.116   0.049   0.192      0    0.003
+       H-A1 hal>kök expected  39/36    19/13     0.189       0.055  0.135   0.056   0.196      0    0.002
 H-A2 olumsuzluk>kök expected  31/36    11/13     0.036       0.055 -0.019  -0.066   0.015   0.94     0.88
 
 === Yuvarlanmamış: göreli ayrım kaybı, 1 − ayrım / ayrım_tam
             hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
        H-A1 hal>kök   snapkv  39/36    19/13     0.081       0.085 -0.004  -0.091   0.069   0.54     0.38
 H-A2 olumsuzluk>kök   snapkv  31/36    11/13     0.038       0.085 -0.047  -0.130   0.018   0.93     0.88
-       H-A1 hal>kök expected  39/36    19/13     0.197       0.117  0.080  -0.033   0.166  0.023    0.039
+       H-A1 hal>kök expected  39/36    19/13     0.217       0.117  0.100  -0.014   0.174  0.013     0.03
 H-A2 olumsuzluk>kök expected  31/36    11/13     0.056       0.117 -0.061  -0.096   0.008   0.99     0.99
 
 === Yuvarlanmamış: mutlak ayrım kaybı, ayrım_tam − ayrım (log birimi)
             hipotez   yontem n_cift n_sablon  medyan_1  medyan_kok   fark  ga_alt  ga_ust p_cift p_sablon
        H-A1 hal>kök   snapkv  39/36    19/13     0.770       3.000 -2.230  -3.052  -0.745   0.99        1
 H-A2 olumsuzluk>kök   snapkv  31/36    11/13     1.065       3.000 -1.935  -3.240   0.276   0.94      0.9
-       H-A1 hal>kök expected  39/36    19/13     1.661       2.903 -1.242  -2.563   0.672   0.93     0.85
+       H-A1 hal>kök expected  39/36    19/13     1.699       2.903 -1.204  -2.481   0.819   0.91     0.82
 H-A2 olumsuzluk>kök expected  31/36    11/13     1.405       2.903 -1.498  -2.585   0.369   0.99     0.98
 
 === Eski ölçüde tavanda kalan bağlamlar (üst bütçe, sıkıştırmadan sonra da ayrım >= 18,3)

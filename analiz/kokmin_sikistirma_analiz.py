@@ -65,7 +65,7 @@ ps0, ps1 = np.where(v1, d.p_dogru, d.p_karsi), np.where(v1, d.p_karsi, d.p_dogru
 d["L"] = np.log((ps0 + E) / (ps1 + E))
 d["L_ham"] = np.where(v1, d.lp_dogru - d.lp_karsi, d.lp_karsi - d.lp_dogru)
 tam = d[d.yontem == "tam"]
-d = d.merge(tam[tam.cevap == "dogru"][["cift_id", "surum", "konum"]], on=["cift_id", "surum", "konum"])   # K3 (1)
+d = d.merge(tam[(tam.cevap == "dogru") & (tam[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum"]], on=["cift_id", "surum", "konum"])   # K3 (1)
 w = d.pivot_table(index=["cift_id", "grup", "sablon_id", "konum", "yontem", "butce"], columns="surum",
                   values=["L", "L_ham", "fark_tok", "fark_tutulan"]).dropna(subset=[("L", "v1"), ("L", "v2")]).reset_index()
 w.columns = ["_".join(c).strip("_") for c in w.columns]

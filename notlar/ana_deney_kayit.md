@@ -96,3 +96,8 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 ## Sapmalar
 
 Yok (3 Kasım). Test koşusu ve analiz kilitli kodla (46f1107) yapıldı; sonuçlar karar notu §15. Testten sonra yapılan her ek analiz "keşif" diye işaretlenir.
+
+**Sapma 1 (16 Aralık; kod plana uyduruldu, plan değişmedi).** Bağımsız bir değerlendirme iki uygulama farkı buldu (karar notu §36):
+1. K3'ün ilk şartı (§5: tam önbellekte cevap türü "doğru" değilse bağlam çıkar) kodda `cevap == "dogru"` ile, yani üç seçeneğin en büyüğüyle uygulanmıştı; §4'teki cevap türü tanımı (en yüksek olasılık 0,5'in altındaysa kararsız) atlanmıştı. Test verisinde bu tek bir bağlamı etkiliyor (ana-hal-100 / v2 / orta, en yüksek olasılık 0,4351). Kod plana göre düzeltildi (`test_analiz.py` ve aynı K3'ü kullanan bütün analizler). Birincil sonuç: H-A1 ExpectedAttention 0,116 → 0,135 [0,055; 0,197], p_Holm 0,0014 → 0,00075 (doğrulandı); SnapKV 0,034 (zayıf, aynı); H-A2, H-A3 aynı; H-A4 SnapKV 0,126 → 0,120 (zayıf). Hal 39 çift, 84 → 83 çift-konum.
+2. 30 çift eşiği (§5) yalnız bütün test verisinde sayılıyordu; ek filtreli duyarlılık analizlerinde (ör. ortak cümleli çiftler çıkarılınca kök 25 çift) yeniden sayılmıyordu. `hipotezler(kosul=...)` artık eşiği alt kümede yeniden uyguluyor; 30'un altına düşen grubu içeren hipotez "betimsel (n<30)" yazılıyor.
+

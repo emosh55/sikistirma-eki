@@ -4,43 +4,43 @@ Doğallık kontrolünde H (çıkarıldı): 12 şablon; kalan 30 doğal çift
 
 === K3'ten geçen (en az bir konumda) ve tam önbellek ayrımı (çift-konum medyanı)
 dogal   çift  17, şablon  17, çift-konum  38; ayrım medyanı 8.2 (yuvarlanmamış 8.3)
-sablon  çift  39, şablon  19, çift-konum  84; ayrım medyanı 9.7 (yuvarlanmamış 10.3)
+sablon  çift  39, şablon  19, çift-konum  83; ayrım medyanı 9.7 (yuvarlanmamış 10.3)
 
 === Kayıp farkları, bütün bütçeler (2048–7168), çift başına; yuvarlanmış ölçü (H6 ile aynı). > 0 ise soldaki daha çok kaybediyor
   yontem   kume        karsilastirma  n  medyan  ga_alt  ga_ust     p  taban_kayip
   snapkv  dogal    taban − ekli_fiil 17   0.019  -0.003   0.059  0.02        0.617
   snapkv  dogal rastgele − ekli_fiil 17   0.013   0.001   0.035 0.027          NaN
   snapkv  dogal     taban − rastgele 17   0.009  -0.006   0.021  0.28        0.617
-  snapkv sablon    taban − ekli_fiil 39   0.035   0.027   0.057     0        0.349
-  snapkv sablon rastgele − ekli_fiil 39   0.045   0.029   0.049     0          NaN
-  snapkv sablon     taban − rastgele 39  -0.001  -0.013   0.009  0.96        0.349
+  snapkv sablon    taban − ekli_fiil 39   0.035   0.023   0.057     0        0.349
+  snapkv sablon rastgele − ekli_fiil 39   0.043   0.026   0.049     0          NaN
+  snapkv sablon     taban − rastgele 39  -0.001  -0.013   0.009  0.86        0.349
 expected  dogal    taban − ekli_fiil 17   0.045  -0.004   0.087  0.21        0.472
 expected  dogal rastgele − ekli_fiil 17   0.056  -0.006   0.085 0.027          NaN
 expected  dogal     taban − rastgele 17  -0.026  -0.051   0.026 0.064        0.472
 expected sablon    taban − ekli_fiil 39   0.134   0.078   0.203     0        0.408
 expected sablon rastgele − ekli_fiil 39   0.102   0.063   0.191     0          NaN
-expected sablon     taban − rastgele 39   0.003  -0.020   0.045  0.72        0.408
+expected sablon     taban − rastgele 39   0.003  -0.020   0.045   0.7        0.408
 
 === Kayıp farkları, bütün bütçeler (2048–7168), çift başına; yuvarlanmamış ölçü. > 0 ise soldaki daha çok kaybediyor
   yontem   kume        karsilastirma  n  medyan  ga_alt  ga_ust     p  taban_kayip
   snapkv  dogal    taban − ekli_fiil 17   0.018  -0.007   0.038 0.031        0.625
   snapkv  dogal rastgele − ekli_fiil 17   0.011  -0.008   0.035  0.11          NaN
   snapkv  dogal     taban − rastgele 17   0.008  -0.009   0.012  0.35        0.625
-  snapkv sablon    taban − ekli_fiil 39   0.037   0.018   0.066     0        0.376
-  snapkv sablon rastgele − ekli_fiil 39   0.045   0.028   0.059     0          NaN
-  snapkv sablon     taban − rastgele 39  -0.001  -0.009   0.014  0.86        0.376
+  snapkv sablon    taban − ekli_fiil 39   0.037   0.017   0.066     0        0.376
+  snapkv sablon rastgele − ekli_fiil 39   0.045   0.034   0.059     0          NaN
+  snapkv sablon     taban − rastgele 39  -0.002  -0.010   0.014  0.99        0.376
 expected  dogal    taban − ekli_fiil 17   0.030  -0.002   0.073  0.19        0.503
 expected  dogal rastgele − ekli_fiil 17   0.057  -0.011   0.086 0.045          NaN
 expected  dogal     taban − rastgele 17  -0.019  -0.051   0.016  0.08        0.503
 expected sablon    taban − ekli_fiil 39   0.129   0.078   0.188     0        0.457
 expected sablon rastgele − ekli_fiil 39   0.121   0.045   0.187     0          NaN
-expected sablon     taban − rastgele 39   0.002  -0.023   0.035  0.79        0.457
+expected sablon     taban − rastgele 39   0.002  -0.023   0.035  0.82        0.457
 
 === Betimsel: kural kayıp azalması (taban − ekli_fiil), çift medyanı, yuvarlanmış ölçü
 snapkv    dogal   üst +0.028 (taban 0.35)  |  alt +0.013 (taban 0.83)
 snapkv    sablon  üst +0.027 (taban 0.07)  |  alt +0.043 (taban 0.63)
 expected  dogal   üst +0.042 (taban 0.16)  |  alt +0.045 (taban 0.71)
-expected  sablon  üst +0.078 (taban 0.17)  |  alt +0.158 (taban 0.72)
+expected  sablon  üst +0.078 (taban 0.19)  |  alt +0.158 (taban 0.72)
 
 === Kuralın işaretlediği iğne token'ı oranı (medyan [çeyrekler]) ve bağlamın tamamında oran
 dogal   n= 84  iğne token'ı 45, kuralın işaretlediği iğne oranı 0.33 [0.24; 0.39], kritik kelime işaretli %98, bağlamda oran 0.210

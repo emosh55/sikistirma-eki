@@ -31,7 +31,7 @@ d["L"] = np.log((ps0 + E) / (ps1 + E))
 d["p_olumsuz"] = ps1                      # olumsuzlukta s1 hep olumsuz seçenek
 d["fark_tok"] = pd.to_numeric(d.fark_tok, errors="coerce")
 tam = d[d.yontem == "tam"]
-ok = tam[tam.cevap == "dogru"][["cift_id", "surum", "konum"]]
+ok = tam[(tam.cevap == "dogru") & (tam[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum"]]
 d = d.merge(ok, on=["cift_id", "surum", "konum"])
 
 # bağlam düzeyinde tam önbellek değerleri

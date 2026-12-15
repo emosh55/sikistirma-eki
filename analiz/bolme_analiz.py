@@ -17,7 +17,7 @@ t = d[d.yontem == "tam"]
 print(t.groupby(["grup", "bolme"]).apply(lambda x: pd.Series({"dogru": (x.cevap == "dogru").mean(), "p_karsi": x.p_karsi.mean()}), include_groups=False).round(3).unstack().to_string())
 
 # K3 her bölmede kendi tam önbelleğine göre
-ok = t[t.cevap == "dogru"][["cift_id", "surum", "konum", "bolme"]]
+ok = t[(t.cevap == "dogru") & (t[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum", "bolme"]]
 d = d.merge(ok, on=["cift_id", "surum", "konum", "bolme"])
 w = d.pivot_table(index=["cift_id", "grup", "konum", "bolme", "yontem", "butce"], columns="surum", values="L").dropna().reset_index()
 w["ayrim"], w["egilim"] = w.v1 - w.v2, (w.v1 + w.v2) / 2

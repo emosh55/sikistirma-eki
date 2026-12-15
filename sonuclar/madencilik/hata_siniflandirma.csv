@@ -1,7 +1,7 @@
 hedef,set,egitim_satir,test_satir,test_pozitif,test_pr_auc,test_roc_auc
-dogru_degil,temel,12264,7608,0.294,0.757,0.891
-dogru_degil,+kategori,12264,7608,0.294,0.762,0.893
-dogru_degil,+ek türü,12264,7608,0.294,0.769,0.896
-karsi,temel,12264,7608,0.016,0.023,0.651
-karsi,+kategori,12264,7608,0.016,0.033,0.741
-karsi,+ek türü,12264,7608,0.016,0.035,0.745
+dogru_degil,temel,12216,7584,0.292,0.753,0.89
+dogru_degil,+kategori,12216,7584,0.292,0.762,0.894
+dogru_degil,+ek türü,12216,7584,0.292,0.779,0.901
+karsi,temel,12216,7584,0.016,0.027,0.681
+karsi,+kategori,12216,7584,0.016,0.036,0.746
+karsi,+ek türü,12216,7584,0.016,0.04,0.736

@@ -320,7 +320,7 @@ def cift_profilleri(dosya="sonuclar/test.csv", yontemler=("snapkv", "expected"),
     a["butce"] = a.butce.fillna(0)
     a = a[a.yontem != "ignesiz"]
     tam = a[a.yontem == "tam"]
-    tam = tam[tam.cevap == "dogru"][["cift_id", "surum", "konum", "p_karsi", "p_yok"]]
+    tam = tam[(tam.cevap == "dogru") & (tam[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum", "p_karsi", "p_yok"]]
     s = a[a.yontem.isin(yontemler) & a.butce.isin(butceler)].merge(tam, on=["cift_id", "surum", "konum"],
                                                                      suffixes=("", "_tam"))
     s["karsiya"] = s.p_karsi - s.p_karsi_tam
@@ -381,7 +381,7 @@ def hata_verisi(dosya):
     ps1 = np.where(a.surum == "v1", a.p_karsi, a.p_dogru)
     a["L"] = np.log((ps0 + E) / (ps1 + E))
     tam = a[a.yontem == "tam"]
-    ok = tam[tam.cevap == "dogru"][["cift_id", "surum", "konum"]]
+    ok = tam[(tam.cevap == "dogru") & (tam[["p_dogru", "p_karsi", "p_yok"]].max(axis=1) >= 0.5)][["cift_id", "surum", "konum"]]
     a = a.merge(ok, on=["cift_id", "surum", "konum"])
     t = tam.merge(ok).pivot_table(index=["cift_id", "konum"], columns="surum", values="L").dropna()
     gecen = (t.v1 - t.v2 >= 4.4)
