@@ -2,7 +2,7 @@
 
 Tarih: 5 Kasım 2026. **Durum: kilitli.** Plan Emre'nin onayıyla (5 Kasım, 16:36 UTC, "ver kodları"); içerik Llama ek kaydı (`ana_deney_kayit_llama.md`) ve H6 kaydının (`ana_deney_kayit_koruma.md`) kurallarının aynısı, yeni karar yok. Kilitten sonra koşu bir kez yapılır; kod bu kilit commit'indeki hâliyle geçerli.
 
-Neden: (1) model boyu: aynı aile, daha küçük model, 4090'a sığan boyut merdiveninin ilk basamağı (TÜBİTAK B planı); (2) H6 kuralı başka bir modelde de hal eki kaybını azaltıyor mu.
+Neden: (1) model boyu: aynı aile, daha küçük model, 4090'a sığan boyut merdiveninin ilk basamağı; (2) H6 kuralı başka bir modelde de hal eki kaybını azaltıyor mu.
 
 - **Model:** `Qwen/Qwen3-4B`, bf16, sdpa, `enable_thinking=False`. Tokenizer Qwen3-8B ile aynı.
 - **Veri ve koşullar:** ana test ile aynı (test çiftleri, aynı belgeler, 3 konum, cümle biçimi, 6 harf sırası, iğnesiz kontrol; SnapKV, ExpectedAttention, Knorm, StreamingLLM son konum; bütçeler 7168–2048) + `--koruma ekli,ekli_fiil` (SnapKV ve ExpectedAttention). Tek koşu, çıktı `sonuclar/qwen4b_test.csv`.

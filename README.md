@@ -1,10 +1,10 @@
 # Sıkıştırma Eki Siler mi?
 
-**Türkçede KV Önbellek Hatalarının Veri Madenciliğiyle Analizi** · Veri Madenciliği dersi projesi · Emre Gökdemir, Mert · Ekim–Aralık 2026
+**Türkçede KV Önbellek Hatalarının Veri Madenciliğiyle Analizi** · Veri Madenciliği dersi projesi · Mert Kayadelen, Muhammed Emre Gökdemir · Danışman: Dr. Öğr. Üyesi Kerem Gencer · Ekim–Aralık 2026
 
 Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değer" (KV) kaydı tutar. Bellek yetmeyince bu önbellek sıkıştırılır, yani kayıtların bir kısmı atılır. Bu projede, Türkçede anlamı değiştiren küçük parçaların (hal eki, olumsuzluk: "merkez**e** / merkez**den**", "öden**di** / öden**medi**") bu sıkıştırmada kaybolup kaybolmadığını inceledik. Ana veri seti 102 TBMM tutanağından çıkarılan 816 bin token'lık bir kayıt: her token için üç sıkıştırma yönteminin onu tutup tutmadığı ve token'ın biçimbilim özellikleri. Bu kayıt üzerinde sınıflandırma, birliktelik kuralları, aykırı değer analizi ve kümeleme yaptık. Bulguların cevaba etkisini, tek ekle ayrılan cümle çiftlerini uzun metinlere gizleyip sıkıştırmadan sonra soru sorarak ölçtük (ana model Qwen3-8B).
 
-> **Durum (13 Aralık 2026):** Deneyler ve analizler bitti. Rapor ve sunum hazırlanıyor.
+> **Durum (21 Aralık 2026):** Proje tamamlandı; deneyler, analizler, rapor ve sunum bitti.
 
 ---
 
@@ -18,7 +18,7 @@ Büyük dil modelleri uzun bir metni okurken her token için bir "anahtar–değ
 | Keşifte bulunan kurallar yeni belgelerde de tutuyor | Kuralların hepsi doğrulamada kaldıraç > 1 (Spearman 0,91 / 0,97) | aynı |
 | Sıkıştırma altında olumlu cümle olumsuzundan daha kırılgan | Ön kayıtlı H-A3 iki yöntemde doğrulandı; iki dilde ve üç modelde aynı yön | `sonuclar/test_analiz_cikti.txt` |
 | Hal eki kökten fazla bozuluyor, yalnız ExpectedAttention'da | Ön kayıtlı ölçüde 0,135 (p_Holm < 0,001); yuvarlanmamış ölçüde 0,10; SnapKV'de fark yok | `sonuclar/test_analiz_cikti.txt`, `sonuclar/tavan_ham_cikti.txt` |
-| Kayıp, ayırt edici token'ların atılmasından geliyor | Onları geri koymak hal kaybını yarıya indiriyor; rastgele token koymak etkisiz | `sonuclar/geri_analiz_cikti.txt` |
+| Kayıp, ayırt edici token'ların atılmasından geliyor | Onları geri koymak hal kaybının SnapKV'de yaklaşık yarısını, ExpectedAttention'da üçte birinden fazlasını kurtarıyor; rastgele token koymak etkisiz | `sonuclar/geri_analiz_cikti.txt` |
 | Soruyu görmeyen ek koruma kuralı hal kaybını azaltıyor | SnapKV 0,035, ExpectedAttention 0,134; rastgele korumadan iyi; gerçek TBMM cümlelerinde etki küçülüyor (0,019 / 0,045) | `sonuclar/koruma_yamali_*.txt`, `sonuclar/dogal_koruma_cikti_dogal.txt` |
 
 Olumsuzluk etiketi: zeyrek eşit çözümlemelerde olumsuzluksuz, isim-fiilli olanı seçer (ödeme, açılma olumsuz sayılmaz); üç tutanakta elle denetlendi, 101 işaretten 100'ü doğru. Doğrulama belgelerinin sıklık özellikleri keşif belgelerinden sayılır. Aykırı belge ve keşif–test ortak cümle duyarlılıkları sonucu değiştirmiyor. Ayrıntı: notlar/ana_altyapi.md §35.
@@ -105,7 +105,7 @@ Sürümler: kvpress 0.5.5, transformers 5.2.0, torch 2.14.1. Qwen3-8B, 8K bağla
 
 ## Yapay zekâ kullanımı
 
-Projede Anthropic'in Claude modelini araştırma asistanı olarak kullandık: deney ve analiz kodunun büyük kısmı, şablon ve İngilizce çeviri taslakları, sonuç özetleri ve rapor metin taslağı. Araştırma sorularının seçimi, deneylerin koşturulması, bütün çiftlerin elle kontrolü, sonuçların yorumuna dair kararlar ve şekiller ekibe ait. Ayrıntı raporun Ek B'sinde.
+Projede Anthropic'in Claude modelini araştırma asistanı olarak kullandık: deney ve analiz kodunun büyük kısmı, şablon ve İngilizce çeviri taslakları, sonuç özetleri ve rapor metin taslağı. Araştırma sorularının seçimi, deneylerin koşturulması, bütün çiftlerin elle kontrolü, sonuçların yorumuna dair kararlar ekibe ait.
 
 ## Kaynaklar
 
