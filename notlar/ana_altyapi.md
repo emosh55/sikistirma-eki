@@ -105,7 +105,7 @@ Hal ekinde ses değişkenleri: -a/-e/-ya/-ye ve -da/-de/-ta/-te, -dan/-den/-tan/
 2. Fiilin olağan yönü (`fiil_yonu`: e / den / notr) doğru mu? Bu, -den → -e kaymasını açıklayan özellik olacak. Pilotta 13 hatanın çoğu "gönderildi / getirildi" fiillerindeydi.
 3. Soru iki seçeneği de doğal soruyor mu?
 
-Düzeltme `veri/sablon_taslak.jsonl`'da yapılır ve `cift_uret.py` yeniden çalıştırılır. Belge ataması Korkut'ta: `python deney/cift_uret.py --belge-ata` (seçenek kelimeleri ve gövde samanlıkta geçmeyen bir belge seçer).
+Düzeltme `veri/sablon_taslak.jsonl`'da yapılır ve `cift_uret.py` yeniden çalıştırılır. Belge ataması: `python deney/cift_uret.py --belge-ata` (seçenek kelimeleri ve gövde samanlıkta geçmeyen bir belge seçer).
 
 **Bölümler.** Şablonlar kategori × ek türü × fiil yönü grubu içinde eğitim / geliştirme / test olarak ayrıldı (~%60/20/20, tohum 0). Bir şablonun üç çifti hep aynı bölümde.
 
@@ -113,7 +113,7 @@ Düzeltme `veri/sablon_taslak.jsonl`'da yapılır ve `cift_uret.py` yeniden çal
 
 ## 7. Sıradaki adımlar
 
-1. ~~Emre Korkut'ta `analiz/k2_esdegerlik.ipynb`'yi çalıştırır.~~ Yapıldı, bkz. bölüm 8.
+1. ~~Emre `analiz/k2_esdegerlik.ipynb`'yi çalıştırır.~~ Yapıldı, bkz. bölüm 8.
 2. `analiz/soru_sirasi.ipynb` (~5 dk): A4'ün etkisini ölçer.
 3. Şablon gözden geçirme (Emre + Mert), sonra `--belge-ata`.
 4. H3: ana deney ön kaydı. Bu nottaki A1–A4 ve şablon kuralları oraya taşınır.
@@ -375,7 +375,7 @@ Köşeli parantez: şablon düzeyinde küme bootstrap %95 GA.
 
 ## 16. Veri madenciliği (H-3): ilk tam çalıştırma (3 Kasım)
 
-`analiz/madencilik.ipynb` (Emre çalıştırdı, Korkut), tablolar `sonuclar/madencilik.xlsx`. Veri: kuru koşu + test, sıkıştırma satırları (SnapKV, ExpectedAttention, Knorm), K3 sonrası 35.928 satır, 338 çift, 122 şablon, 102 belge. Ders kontrol listesinin 16 adımı notebook'ta işaretli.
+`analiz/madencilik.ipynb` (Emre çalıştırdı), tablolar `sonuclar/madencilik.xlsx`. Veri: kuru koşu + test, sıkıştırma satırları (SnapKV, ExpectedAttention, Knorm), K3 sonrası 35.928 satır, 338 çift, 122 şablon, 102 belge. Ders kontrol listesinin 16 adımı notebook'ta işaretli.
 
 **Set karşılaştırması (PR-AUC, gruplu 5 kat × 3 tekrar, kazanç %95 GA):**
 

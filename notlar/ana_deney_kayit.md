@@ -88,7 +88,7 @@ Analiz birimi **çift**: önce her çift için konumlar üzerinden ortalama alı
 - [x] 2. ve 3. parti gözden geçirmesi (Emre)
 - [x] Kök şablonlarının gözden geçirmesi (Emre, 3 Kasım): 66 çiftten 7'si H, `cikar`; 3. parti 2 kök şablonu (6 çift)
 - [x] 3. parti kök çiftlerinin gözden geçirmesi (Emre, 3 Kasım): 6/6 E
-- [x] `cift_uret.py --belge-ata` (Korkut); çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
+- [x] `cift_uret.py --belge-ata`; çift dosyası `veri/ana_ciftler_taslak.jsonl` (belge atanmış)
 - [x] Eğitim + geliştirme ile kuru koşu (155 dk, karar notu §12) ve kuru koşu 2 (soru önce, serbest; §13)
 - [x] Kilit öncesi denetim (karar notu §14), H-A3 alt bütçeye
 - [x] Emre onayı → kilit commit'i (3 Kasım)

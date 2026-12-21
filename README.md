@@ -43,7 +43,7 @@ Hipotezler, ölçüler ve analiz kodu deneyden önce yazılıp donduruldu (ön k
 
 ## Hangi dosya neyi üretiyor
 
-GPU sütunu: koşu GPU ister mi (deneyler tek bir RTX 4090, 24 GB ile koşuldu). Analiz betikleri ve madencilik CPU'da çalışır.
+GPU sütunu: koşu GPU ister mi (deneyler RTX 4090'lı, 24 GB'lık bir sistemde yürütüldü). Analiz betikleri ve madencilik CPU'da çalışır.
 
 | Rapor bölümü | Koşu (notebook) | GPU | Analiz | Çıktı | Tür |
 | --- | --- | --- | --- | --- | --- |

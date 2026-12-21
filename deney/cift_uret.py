@@ -10,12 +10,12 @@ olduğu denetlenir.
     veri/sablon_kontrol.csv         gözden geçirme tablosu: her çift bir satır, dogal_mi ve not sütunları boş
 
 Şablonlar önce eğitim / geliştirme / test olarak ayrılır (README H3, sızıntı önlemi); bir şablonun bütün çiftleri
-aynı bölümde kalır. Belge ataması (--belge-ata) Korkut'ta yapılır: seçenek kelimeleri samanlıkta geçmeyen bir
+aynı bölümde kalır. Belge ataması (--belge-ata) deney sisteminde yapılır: seçenek kelimeleri samanlıkta geçmeyen bir
 belge seçilir.
 
 Örnek:
     python deney/cift_uret.py
-    python deney/cift_uret.py --belge-ata     (Korkut'ta; tokenizer ve veri/ham gerekir)
+    python deney/cift_uret.py --belge-ata     (tokenizer ve veri/ham gerekir)
 """
 
 import argparse

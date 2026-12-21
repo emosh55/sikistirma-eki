@@ -6,7 +6,7 @@ Seçim (sabit, tohum 2026): başlığı "List of / Timeline of / Index of / Outl
 olan makaleler; bunlardan rastgele 48 tanesi. Belgeler veri/en_ham/en-00.txt ... en-47.txt (git'e girmez,
 betikle yeniden üretilir), liste veri/en_belgeler.csv (git'e girer).
 
-Çalıştır (Korkut, kvp):  python deney/ingilizce_samanlik.py --model Qwen/Qwen3-8B
+Çalıştır (kvp ortamında):  python deney/ingilizce_samanlik.py --model Qwen/Qwen3-8B
 """
 import argparse
 import csv
