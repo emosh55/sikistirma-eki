@@ -99,7 +99,7 @@ Risk: deney satırlarında hatayı bütçe ve yöntemle tahmin etmek zaten belli
 
 **Zincir.** Biçimbilim → tutulma (token düzeyi) → anlam hatası (iğne düzeyi). Üç halka ayrı ayrı ölçülür. Rapor "ne atılıyor" ile "atılınca ne bozuluyor"u birbirine bağlar.
 
-**Bonus: ek koruma.** Pitfalls makalesinde önemli token'ları koruma listesine almak (whitelist) bozulmayı azalttı. Biz de ek token'larını ya da iğne cümlesini koruyan basit bir kural deneriz ve hatanın düşüp düşmediğine bakarız. Bu uygulamaya dönük bir katkı olur; 2209'daki "yaygın etki" bölümü için de iyi.
+**Bonus: ek koruma.** Pitfalls makalesinde önemli token'ları koruma listesine almak (whitelist) bozulmayı azalttı. Biz de ek token'larını ya da iğne cümlesini koruyan basit bir kural deneriz ve hatanın düşüp düşmediğine bakarız. Bu uygulamaya dönük bir katkı olur.
 
 ## 4. Önerilen sıra
 
